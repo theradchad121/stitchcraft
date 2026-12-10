@@ -29,7 +29,8 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q18 | Verified | The iPhone setup guide matches the live app and its install, offline, backup and update flow. |
 | Q19 | Verified | The iPhone pattern toolbar controls are at least 44 px at 390 px, with no overflow or overlap. |
 | Q20 | Verified | The iPhone first screen shows the at least 44 px install summary and the pattern heading; the guide opens on one tap. |
-| Q21 | Verified | The main iPhone pattern-editor controls and Hide guide are at least 44 px, and the full jump row fits the first screen, with output unchanged; the My patterns entry and library controls remain open. |
+| Q21 | Verified | The main iPhone pattern-editor controls and Hide guide are at least 44 px, and the full jump row fits the first screen, with output unchanged; Q21 left the My patterns entry and library controls open for Q22. |
+| Q22 | Verified | The My patterns entry and all library dialog controls are at least 44 px in every state; the backup actions are reachable and the Q21 jump row still ends at 843 px. |
 
 ## Pattern quality
 
@@ -345,10 +346,9 @@ not the installed iPhone app. It outranks the My patterns backup dialog: its
 summary is 22 px and export/import are 40 px, but the Studio Backups & recovery
 view already has 44 px backup buttons, so the classic dialog is a secondary
 path. The main editor controls are used on every pattern and have no 44 px
-alternative. The My patterns entry itself is 40 px, and the library close and
-backup controls are 40 px, 22 px and 40 px; they remain open as the next item
-(Q22), not part of Q21. The physical iPhone test is a test gap, not a layout
-defect.  
+alternative. The My patterns entry itself was 40 px, and the library close and
+backup controls were 40 px, 22 px and 40 px; Q21 left them open for Q22. The
+physical iPhone test is a test gap, not a layout defect.  
 **Change:** In the iPhone build only, give the page-heading buttons, jump chips,
 generator buttons, generator selects and inputs a 44 px minimum. Give every
 generator summary a 44 px minimum row with 12 px vertical padding and its native
@@ -366,11 +366,71 @@ jump-chip bottom at 843 px (Gauge 799–843, inside the 844 px screen), no contr
 outside 390 px, no overlaps and no sideways scroll. Before the spacing fix
 Gauge was 816–860; before Q21 it was 806–840 with 34 px chips. The check runs as
 “iPhone pattern-studio controls are at least 44 px without overflow or overlap”
-in `tests/studio.cjs`; the suite now has 120 checks. The old controls measured
-34 px for the jump chips, 38–40 px for the prompt and quiet actions, 43 px for
-selects and inputs, 21–22 px for the summaries, and 19 px for Hide this guide.
-The Q20 first-screen heading, primary control and install panel checks still
-pass; the shared desktop file and the frozen output stay unchanged.
+in `tests/studio.cjs`; the suite then had 120 checks. Q22 later tightened the
+page-heading margin from 7 to 3 px after the My patterns entry grew; the Gauge
+bottom remains 843 px. The old controls measured 34 px for the jump chips,
+38–40 px for the prompt and quiet actions, 43 px for selects and inputs,
+21–22 px for the summaries, and 19 px for Hide this guide. The Q20 first-screen
+heading, primary control and install panel checks still pass; the shared desktop
+file and the frozen output stay unchanged.
+
+### Q22 — Raise the My patterns entry and library controls
+
+**Priority:** High  
+**Where:** `src/iphone/iphone.css`, `tests/studio.cjs`  
+**Problem:** At 390×844 the My patterns entry was 40 px. The full library dialog
+showed 6 controls with “Backups & recovery” closed: Close 40 px, search 43 px,
+Status 43 px, the summary 22 px, Open 40 px and Delete 40 px. Opening the backup
+section added Export backup and Import backup at 40 px each, for 8 controls.
+The dialog was 352 px wide and 624 px tall closed or 745 px tall open, at
+x 19–371, with no sideways scroll or overlap; the defect was target size, not
+overflow. The entry plus six or eight dialog controls are the path to saved
+patterns and the backup/restore actions. They outrank the remaining single
+controls: the help button is 21 px, and “Undo”, “Technique guide” and “Yarn &
+gauge notebook” are 40 px, but those are one secondary help or working tool. A
+missed Close, summary or Export/Import can hide the path to a backup. The brand
+and setup links are navigation, not buttons, and the physical iPhone test is a
+test gap.  
+**Why it matters on iPhone:** Seven targets are below 44 px with the backup
+section closed and nine with it open, including the only Export/Import controls
+in My patterns. A missed Close leaves the user in the dialog; a missed summary
+hides the backup controls; a missed Export button can delay a portable copy.
+This is the Q21-named next item, not the Q21 workspace set; Q21 fixed the main
+editor and left this set open.  
+**Change:** In the iPhone build only, give the My patterns entry a 44 px minimum,
+and give every library dialog button, summary, select and non-file input a 44 px
+minimum. Give the “Backups & recovery” summary a 44 px row with 12 px vertical
+padding and its native disclosure marker. The 44 px entry adds 4 px to the
+classic topbar and moved the Q21 jump row to 847 px, so reduce the page-heading
+bottom margin from 7 to 3 px; Gauge returns to 843 px. The heading and primary
+control sit 4 px lower but stay in the first screen, and the full jump row still
+fits. No copy, colors, order, pattern output, engine behavior or desktop layout
+changes.  
+**Check:** The Studio browser suite opens a fresh first-load iPhone page at
+390×844, measures the entry, generates a pattern to fill the list, opens My
+patterns and measures only the `#library-dialog` root. It asserts the entry is
+44 px; the closed dialog has 0 visible controls; the default dialog has exactly
+6 controls, all at least 44 px (Close 44, search 44, Status 44, summary 46,
+Open 44, Delete 44); opening the summary gives exactly 8, adding Export backup
+and Import backup at 44 px; collapsing gives 6 again; the dialog closes and the
+entry remains 44 px. The open dialog measures 352×654 px at y 95–749, and
+expanded 352×778 px at y 33–811; both stay inside 844, with no control outside
+the dialog or 390 px, no overlaps, no sideways scroll and the summary at
+list-item with disclosure-closed or disclosure-open. It scrolls to 0 before the
+first-screen proof and asserts scrollY 0, the Q21 jump row ends at exactly
+843 px, and the heading and primary control measure 517–747 and 670–720 px. The
+check uses one `#library-dialog` root and the entry rather than
+widening the Q21 workspace roots. It runs as “iPhone My patterns entry and
+library controls are at least 44 px in every state” in `tests/studio.cjs`; the
+suite now has 121 checks. The old controls measured 40 px for the entry and
+Close/Open/Delete, 43 px for search and Status, 22 px for the summary, and
+40 px for Export/Import. The Q20 and Q21 checks, the shared desktop file and the
+frozen output stay unchanged.  
+**Still open:** the `#help-button` is 21 px; “Undo”, “Technique guide” and
+“Yarn & gauge notebook” are 40 px; the brand, iPhone setup and install-panel
+links measure 36, 16 and 19 px; the physical iPhone test remains a test gap.
+These are single secondary tools or links, not the saved-pattern and backup
+path. The My patterns set is closed.
 
 ## Cleanup
 
@@ -382,5 +442,5 @@ pass; the shared desktop file and the frozen output stay unchanged.
 uses an identity map, and two finishing-index rewriters duplicate logic.  
 **Change:** Update the count, use the existing size check, and merge the index
 rewriters.  
-**Check:** Studio browser suite and `npm test`. The current Studio suite has 120
+**Check:** Studio browser suite and `npm test`. The current Studio suite has 121
 checks and the full suite also runs `tests/iphone.cjs`.
