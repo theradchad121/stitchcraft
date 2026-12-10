@@ -21,5 +21,8 @@
  #library-button{min-height:44px;min-width:44px}
  #library-dialog button,#library-dialog summary,#library-dialog select,#library-dialog input:not([type=file]){min-height:44px}
  #library-dialog summary{padding:12px 0;display:list-item}
+ #notebook-open{min-height:44px}
+ #notebook-dialog button,#notebook-dialog summary,#notebook-dialog select,#notebook-dialog input,#notebook-dialog textarea{min-height:44px}
+ #notebook-dialog summary{padding:12px 0;display:list-item}
 }
 @media print{.phone-install{display:none!important}}

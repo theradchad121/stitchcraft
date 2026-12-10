@@ -31,6 +31,7 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q20 | Verified | The iPhone first screen shows the at least 44 px install summary and the pattern heading; the guide opens on one tap. |
 | Q21 | Verified | The main iPhone pattern-editor controls and Hide guide are at least 44 px, and the full jump row fits the first screen, with output unchanged; Q21 left the My patterns entry and library controls open for Q22. |
 | Q22 | Verified | The My patterns entry and all library dialog controls are at least 44 px in every state; the backup actions are reachable and the Q21 jump row still ends at 843 px. |
+| Q23 | Verified | The iPhone Yarn & gauge notebook entry and all 16 dialog controls are at least 44 px in every state; the 3/6/0 state counts and Q20–Q22 geometry remain. |
 
 ## Pattern quality
 
@@ -422,15 +423,74 @@ first-screen proof and asserts scrollY 0, the Q21 jump row ends at exactly
 check uses one `#library-dialog` root and the entry rather than
 widening the Q21 workspace roots. It runs as “iPhone My patterns entry and
 library controls are at least 44 px in every state” in `tests/studio.cjs`; the
-suite now has 121 checks. The old controls measured 40 px for the entry and
+suite then had 121 checks. The old controls measured 40 px for the entry and
 Close/Open/Delete, 43 px for search and Status, 22 px for the summary, and
 40 px for Export/Import. The Q20 and Q21 checks, the shared desktop file and the
 frozen output stay unchanged.  
-**Still open:** the `#help-button` is 21 px; “Undo”, “Technique guide” and
-“Yarn & gauge notebook” are 40 px; the brand, iPhone setup and install-panel
-links measure 36, 16 and 19 px; the physical iPhone test remains a test gap.
-These are single secondary tools or links, not the saved-pattern and backup
-path. The My patterns set is closed.
+**Still open after Q22:** the `#help-button` is 21 px; “Undo” and “Technique
+guide” are 40 px; the Yarn & gauge notebook was 40 px at Q22 and Q23 now raises
+its entry and dialog; the brand, iPhone setup and install-panel links measure
+36, 16 and 19 px; the physical iPhone test remains a test gap. These are single
+secondary tools or links, not the saved-pattern and backup path. The My patterns
+set is closed.
+
+### Q23 — Raise the Yarn & gauge notebook entry and dialog
+
+**Priority:** High  
+**Where:** `src/iphone/iphone.css`, `tests/studio.cjs`  
+**Problem:** At 390×844 the Yarn & gauge notebook entry was 40 px. Its dialog
+showed 16 controls: Close 40 px, New sample 40 px, the “Add or edit a sample”
+summary 26 px, eleven fields and the yarn select at 43 px each, Save sample
+44 px and the notes area 64 px. Fourteen controls were below 44 px. The dialog
+was 362×820 px at y 12–832; its content scrolled with no horizontal overflow or
+overlap. The notebook surface has 17 targets (entry plus 16 dialog controls) and
+15 were below 44 px. The Technique guide surface has 13 targets (entry plus 12
+dialog controls); the help surface has 2, the restore review has 1, and the
+links are 3. The notebook outranks the Technique guide because 17 is more than
+13 and because measured gauge and yarn use feed pattern quality. The help
+button and links are secondary.  
+**Why it matters on iPhone:** Fifteen targets below 44 px sit on the gauge and
+yarn record that supports later patterns. A missed field or a 26 px summary row
+makes a measured swatch harder to enter, and the notebook is the only place to
+keep those measurements offline. Q22 named the notebook button at 40 px; the
+audit found the full dialog set behind it.  
+**Change:** In the iPhone build only, give the notebook entry a 44 px minimum,
+and give every notebook dialog button, summary, select, input and textarea a
+44 px minimum. Give the “Add or edit a sample” summary a 44 px row with 12 px
+vertical padding and its native disclosure marker. The notebook sits below the
+first screen, so the Q20 heading 517–747, primary control 670–720 and Gauge row
+ending at 843 stay unchanged. Q21’s 60 workspace controls and Q22’s 6-closed /
+8-expanded library set stay unchanged. No copy, colors, order, pattern output,
+engine behavior or desktop layout changes.  
+**Check:** The Studio browser suite opens a fresh first-load iPhone page at
+390×844, scrolls to 0, and measures the notebook entry and only the
+`#notebook-dialog` root. The entry is 44 px; the closed dialog has 0 visible
+controls; the open dialog has exactly 16 controls, all at least 44 px (the
+summary 50, the eleven fields 44, Close and New sample 44, Save sample 44 and
+notes 64; 14 were undersized before); collapsing the sample
+summary gives exactly 3; reopening gives 16; filling a sample name and saving
+gives exactly 6 with one sample card and 44 px Edit / Apply / Delete buttons;
+closing gives 0 and the entry remains 44 px. Every dialog state has no
+under-44 control, no out-of-width control, no overlap and no sideways scroll.
+The dialog stays 362 px wide and inside 844; its content scrolls (scrollHeight
+is greater than clientHeight). The open
+summary is list-item with disclosure-open and the collapsed state is
+list-item with disclosure-closed. The check scrolls to 0 and asserts the
+heading 517–747, primary control 670–720 and Gauge row 843. It uses one
+`#notebook-dialog` root and the entry rather than widening the Q21 or Q22
+roots. It runs as “iPhone Yarn & gauge notebook entry and dialog are at least
+44 px in every state” in `tests/studio.cjs`; the suite now has 122 checks. The
+old notebook controls measured 40 px for Close and New sample, 26 px for the
+summary, 43 px for the eleven fields and yarn select, 44 px for Save sample and
+64 px for notes; the summary now measures 50 px. The Q20, Q21 and Q22 checks, the shared desktop file and the
+frozen output stay unchanged.  
+**Still open:** the `#help-button` is 21 px and the help dialog Close is 40 px;
+“Undo” and “Technique guide” are 40 px; the Technique guide button is 40 px
+with 12 dialog controls at 40 px; the restore review Cancel is 40 px; the
+brand, iPhone setup and install-panel links measure 36, 16 and 19 px; the
+physical iPhone test remains a test gap. The notebook set is closed. The next
+highest remaining surface is the Technique guide at 13 targets, so Q24 is next;
+the final cleanup pass waits.
 
 ## Cleanup
 
@@ -442,5 +502,5 @@ path. The My patterns set is closed.
 uses an identity map, and two finishing-index rewriters duplicate logic.  
 **Change:** Update the count, use the existing size check, and merge the index
 rewriters.  
-**Check:** Studio browser suite and `npm test`. The current Studio suite has 121
+**Check:** Studio browser suite and `npm test`. The current Studio suite has 122
 checks and the full suite also runs `tests/iphone.cjs`.
