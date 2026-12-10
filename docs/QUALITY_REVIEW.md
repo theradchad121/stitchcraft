@@ -15,7 +15,7 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q4 | Verified | Quantity adds the matching rounds, yarn and piece totals. |
 | Q5 | Verified | Duplicate assembly removal counts only added parts. |
 | Q6 | Verified | Custom parts keep their identity in Change. |
-| Q7 | Partial | Single-part text is clearer. Main engine text stays frozen by parity. |
+| Q7 | Rejected (shared engine) | Single-part text is clearer. The shared engine text cannot change without breaking the frozen 5,532-case parity gate. |
 | Q8 | Verified | Materials show the overall stitch total. |
 | Q9 | Verified | `main` resolves to the real color in yarn totals. |
 | Q10 | Verified | Classic app and setup page use iPhone safe areas. |
@@ -23,6 +23,7 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q12 | Verified | Bare repository navigation falls back to the cached index. |
 | Q13 | Verified | `dist/iphone` and a Pages workflow ship the installable app. |
 | Q14 | Verified | Small redundancies and stale counts are fixed. |
+| Q15 | Verified | Installed panel starts collapsed; served PWA has PNG 192/512 and maskable icons. |
 
 ## Pattern quality
 
@@ -92,10 +93,12 @@ safely.
 **Where:** `src/engine/12-text-and-api.js`  
 **Problem:** Text says `worsted yarn` and internal size keys, and it always lists
 stuffing, even for flat pieces. It also omits a total stitch count.  
-**Change:** Single-part text now uses the readable yarn and size labels and adds an
-overall stitch total. The shared engine text stays unchanged because the frozen
-parity gate hashes every preserved pattern text.  
-**Check:** Studio single-part tests and the preservation gate.
+**Rejected for the shared engine.** Single-part text now uses readable yarn and
+size labels and adds an overall stitch total. Changing `E.toText` would break the
+frozen reference, which hashes all 5,532 preserved pattern texts; the preservation
+fixture was not weakened or silently changed.  
+**Check:** Studio single-part tests pass and the preservation gate still matches
+the frozen reference.
 
 ### Q8 — Show per-color yarn and one stitch total in the app
 
@@ -127,7 +130,8 @@ show `main` instead of the real color.
 main content and setup page do not pad for the notch, rounded corners or home
 indicator.  
 **Change:** Add `env(safe-area-inset-*)` spacing without changing desktop layout.  
-**Check:** iPhone shell/browser check and CSS review.
+**Check:** `tests/iphone.cjs` asserts the top, right, bottom and left insets in
+`dist/iphone/setup.html`, plus top and bottom insets in the built app shell.
 
 ### Q11 — Make update actions safer
 
@@ -136,8 +140,10 @@ indicator.
 **Problem:** **Apply downloaded update** reloads with one tap. A failed update
 check does not refresh the offline status.  
 **Change:** Ask for confirmation before reload and recheck offline status after a
-failed update check.  
-**Check:** Build and syntax check; no physical iPhone test.
+failed update check. The installed panel now starts collapsed and changes its
+summary to “Offline status & updates”; the Safari panel stays open for setup.  
+**Check:** `tests/iphone.cjs` checks the confirmation, the offline recheck and the
+installed panel state. A physical iPhone is still needed for the native Safari UI.
 
 ### Q12 — Make offline navigation work at a bare repository URL
 
@@ -145,8 +151,12 @@ failed update check.
 **Where:** `src/iphone/sw.js`, `src/pwa/sw.js`  
 **Problem:** `/repo` and `/repo/` can be treated differently. A navigation request
 can miss the cached index page.  
-**Change:** Normalize the path and fall back to the cached index for navigation.  
-**Check:** Service-worker build and browser PWA checks.
+**Change:** Normalize the path before the scope guard and fall back to the cached
+index for navigation. The first test run failed on this exact bare path; the
+guard was then fixed.  
+**Check:** `tests/iphone.cjs` executes both built service workers in a VM. A bare
+`https://example.test/stitchcraft` navigation must resolve to the cached
+`StitchCraft.html` and `index.html` respectively.
 
 ### Q13 — Ship the iPhone bundle with the repository
 
@@ -158,6 +168,19 @@ does not include the installable app.
 `--out` still supports another folder.  
 **Check:** Build, inspect tracked files, and confirm the Pages artifact path.
 
+### Q15 — Close the install panel after installation and add PNG install icons
+
+**Priority:** High  
+**Where:** `src/iphone/mobile.js`, `src/pwa/manifest.webmanifest`, `scripts/build.cjs`  
+**Problem:** The install panel stayed open after the app was opened from the Home
+Screen. The served PWA manifest listed only an SVG icon, so some install surfaces
+could not use a PNG or maskable icon.  
+**Change:** Collapse the details panel once when the app is standalone and change
+its summary. Add real PNG 192 and 512 icons, a maskable entry and service-worker
+cache entries; copy the icons into `dist`.  
+**Check:** `tests/iphone.cjs` reads the built panel and manifest, verifies the PNG
+headers and dimensions, and asserts the maskable entry.  
+
 ## Cleanup
 
 ### Q14 — Remove small redundancies and stale counts
@@ -168,4 +191,5 @@ does not include the installable app.
 uses an identity map, and two finishing-index rewriters duplicate logic.  
 **Change:** Update the count, use the existing size check, and merge the index
 rewriters.  
-**Check:** Studio browser suite and `npm test`.
+**Check:** Studio browser suite and `npm test`. The current Studio suite has 114
+checks and the full suite also runs `tests/iphone.cjs`.

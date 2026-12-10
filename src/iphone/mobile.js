@@ -1,9 +1,9 @@
 /* Installation and caching only. Crochet data remains in the app's local store. */
 (() => {
  const el=id=>document.getElementById(id),standalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
- let registration=null,reloadApproved=false;
+ let registration=null,reloadApproved=false,panelInitialized=false;
  const setStatus=text=>{el('phone-offline').textContent=text;};
- function installation(){el('phone-installed').textContent=standalone()?'Opened from Home Screen':'In Safari, choose Share → Add to Home Screen → Open as Web App → Add. Then open the new icon while online.';}
+ function installation(){const installed=standalone(),details=document.querySelector('#phone-install details');el('phone-installed').textContent=installed?'Opened from Home Screen':'In Safari, choose Share → Add to Home Screen → Open as Web App → Add. Then open the new icon while online.';if(details&&!panelInitialized){details.open=!installed;const summary=details.querySelector('summary');if(summary)summary.textContent=installed?'Offline status & updates':'Install, update & protect your projects';panelInitialized=true;}}
  async function checkOffline(){
   const worker=navigator.serviceWorker?.controller;
   if(!worker){setStatus('Preparing offline copy… Keep this app open online.');return;}

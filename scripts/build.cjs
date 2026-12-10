@@ -11,7 +11,7 @@ const before=`<!-- STUDIO PRE START --><script id="st-studio-data">${studioPre}<
 const ocr={encoding:'gzip',...Object.fromEntries([['main','tesseract.min.js'],['worker','worker.min.js'],['core','core.wasm.js'],['english','eng.traineddata']].map(([key,file])=>[key,packed(path.join(root,'vendor/ocr',file))]))};
 const packageJson=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
 const digest=crypto.createHash('sha256');
-for(const part of [fs.readFileSync(__filename),fs.readFileSync(path.join(root,'package.json')),read('shell.html'),studioPre,studioPost,read('studio/studio.css'),...manifest.styles.map(read),...manifest.engine.map(read),...manifest.ui.map(read),fs.readFileSync(path.join(src,'pwa/sw.js')),fs.readFileSync(path.join(src,'pwa/manifest.webmanifest')),fs.readFileSync(path.join(src,'pwa/icon.svg')),JSON.stringify(pdf),JSON.stringify(ocr)]){digest.update(part);digest.update('\0');}
+for(const part of [fs.readFileSync(__filename),fs.readFileSync(path.join(root,'package.json')),read('shell.html'),studioPre,studioPost,read('studio/studio.css'),...manifest.styles.map(read),...manifest.engine.map(read),...manifest.ui.map(read),fs.readFileSync(path.join(src,'pwa/sw.js')),fs.readFileSync(path.join(src,'pwa/manifest.webmanifest')),fs.readFileSync(path.join(src,'pwa/icon.svg')),fs.readFileSync(path.join(src,'pwa/icon-192.png')),fs.readFileSync(path.join(src,'pwa/icon-512.png')),JSON.stringify(pdf),JSON.stringify(ocr)]){digest.update(part);digest.update('\0');}
 const buildInfo={id:digest.digest('hex').slice(0,16),version:packageJson.version};
 const after=`<!-- STUDIO POST START --><script>globalThis.STITCHCRAFT_BUILD=${JSON.stringify(buildInfo)}</script><style>${read('studio/studio.css')}</style><script type="application/json" id="st-pdf-code">${JSON.stringify(pdf)}</script><script type="application/json" id="st-ocr-code">${JSON.stringify(ocr)}</script><script id="st-studio-app">${studioPost}</script><!-- STUDIO POST END -->`;
 html=html.replace('<script>@@STITCHCRAFT_UI@@',()=>before+'<script>@@STITCHCRAFT_UI@@').replace('</body>',()=>after+'</body>');
@@ -19,7 +19,7 @@ for(const group of ['engine','ui']){const code=manifest[group].map(read).join(''
 manifest.styles.forEach((file,i)=>{html=html.replace(`@@STITCHCRAFT_STYLE_${i+1}@@`,()=>read(file));});
 if(/@@STITCHCRAFT_/.test(html))throw Error('Unresolved build marker');
 fs.mkdirSync(path.join(root,'dist'),{recursive:true});fs.writeFileSync(path.join(root,'dist/StitchCraft.html'),html);
-for(const file of ['manifest.webmanifest','icon.svg'])fs.copyFileSync(path.join(src,'pwa',file),path.join(root,'dist',file));
+for(const file of ['manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'])fs.copyFileSync(path.join(src,'pwa',file),path.join(root,'dist',file));
 const worker=fs.readFileSync(path.join(src,'pwa/sw.js'),'utf8').replaceAll('@@STITCHCRAFT_BUILD@@',buildInfo.id);
 if(/@@STITCHCRAFT_/.test(worker))throw Error('Unresolved service worker marker');
 fs.writeFileSync(path.join(root,'dist/sw.js'),worker);
