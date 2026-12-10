@@ -116,6 +116,7 @@
     "iPhone install panel expands with visible controls and no overflow",
     "iPhone install panel dismisses back to the compact first screen",
     "iPhone pattern toolbar controls are at least 44 px without overflow or clipping",
+    "iPhone pattern-studio controls are at least 44 px without overflow or overlap",
     "recent searches are reusable",
     "large libraries stay responsive for Parts, Projects, filtering and global search",
     "second tab cannot write Studio records",

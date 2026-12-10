@@ -89,7 +89,7 @@ Safari or equivalent); the rest of the app still works without it.
 ## Tests
 
 The current suite was run with Playwright 1.62.1 and the installed Edge executable:
-**38 legacy browser checks, 45 app browser checks, 16 catalog round-trip checks and 119 offline Studio checks**
+**38 legacy browser checks, 45 app browser checks, 16 catalog round-trip checks and 120 offline Studio checks**
 pass, along with 5,532 preserved engine cases, 64 Pig checks, 431 catalog-gap
 checks, 32 standalone single-part checks and the preservation gate. The iPhone packaging check also covers the install panel (first-load and installed), PNG icons, safe areas and bare-URL offline navigation. Other browsers and physical crochet samples have not been release-tested.
 
