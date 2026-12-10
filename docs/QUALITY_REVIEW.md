@@ -265,8 +265,9 @@ and desktop layout do not change.
 a pattern, opens the export details and measures the rendered boxes: five
 controls, every height at least 44 px, at least 8 px between controls, no overlap,
 no control outside the viewport, and no sideways scroll in the page or toolbar.
-It runs as “iPhone pattern toolbar controls are at least 44 px without overflow”
-in `tests/studio.cjs`; the suite now has 116 checks. The audit measured the old
+It runs as “iPhone pattern toolbar controls are at least 44 px without overflow
+or clipping” in `tests/studio.cjs`; the suite now has 116 checks. The audit
+measured the old
 controls at 33 px and the summary at 21 px.
 
 ## Cleanup
