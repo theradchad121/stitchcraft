@@ -56,6 +56,21 @@ async function main(){
   await page.waitForFunction(()=>document.querySelector('#single-part-form [name=requestedLengthCm]').value==='12'&&/About \d+ cm wide × 12 cm tall/.test(document.getElementById('single-output').textContent));
   const directLength=await page.evaluate(()=>{const out=document.getElementById('single-output'),preview=document.getElementById('single-request-preview'),form=document.getElementById('single-part-form');return {value:form.querySelector('[name=requestedLengthCm]').value,height:Number(/About \d+ cm wide × (\d+) cm tall/.exec(out.textContent)?.[1]),text:out.textContent,stale:/Read the request again/.test(preview.textContent),type:!!preview.querySelector('[data-request-type]')};});
   ok('cm length input edits an applied target without reading the request again',directLength.value==='12'&&directLength.height===12&&/12 cm target/.test(directLength.text)&&directLength.stale&&!directLength.type);
+  const unreachableTarget=await page.evaluate(async()=>{
+    const S=StitchStudio,form=document.getElementById('single-part-form'),out=document.getElementById('single-output');
+    const set=(name,value)=>{const field=form.querySelector(`[name=${name}]`);field.value=value;field.dispatchEvent(new Event('change',{bubbles:true}));};
+    set('part','head');set('requestedLengthCm','1');
+    const warning=/cannot be built at 1 cm/i.test(out.textContent),save=out.querySelector('[data-st=single-save-part]'),before=S.list('component').length;
+    let saveRejected=false;try{await S.actions['single-save-part']();}catch(error){saveRejected=/cannot be built at 1 cm/i.test(error.message);}
+    const after=S.list('component').length;
+    const pattern=StitchEngine.generate('A small bear',{size:'small',yarn:'worsted',hook:4,terms:'US',gauge:18,rowGauge:20,units:'cm',construction:'standard',bodyStyle:'default',fleeceTexture:false,partColors:{}}),target={schemaVersion:2,id:'unreachable-attach-target',name:'Unreachable attach target',pattern,checked:[],edited:null,sourceInput:'test',designMode:'prompt',updatedAt:new Date().toISOString(),projectStatus:'planned'},priorCurrent=current?.id||null,priorLibrary=library.slice();
+    library=[target,...library];saveStore(library,current);
+    let attachRejected=false;try{await S.singlePartAttach('guided:'+target.id);}catch(error){attachRejected=/cannot be built at 1 cm/i.test(error.message);}
+    library=priorLibrary;current=library.find(item=>item.id===priorCurrent)||library[0]||null;saveStore(library,current);
+    set('part','leg');set('requestedLengthCm','12');
+    return {saveDisabled:save?.disabled,warning,saveRejected,unchanged:after===before,attachRejected};
+  });
+  ok('unreachable target disables save and rejects both save and attach',unreachableTarget.saveDisabled&&unreachableTarget.warning&&unreachableTarget.saveRejected&&unreachableTarget.unchanged&&unreachableTarget.attachRejected);
   await page.evaluate(()=>{const part=document.querySelector('#single-part-form [name=part]');part.value='head';part.dispatchEvent(new Event('change',{bubbles:true}));});
   await page.waitForFunction(()=>document.querySelector('#single-output h2')?.textContent==='Generic head');
   const requestCleared=await page.evaluate(()=>{const preview=document.getElementById('single-request-preview');return {applied:/Choices applied/.test(preview.textContent),type:!!preview.querySelector('[data-request-type]'),hint:/Read the request again/.test(preview.textContent),title:document.querySelector('#single-output h2')?.textContent};});

@@ -36,7 +36,7 @@ Part library** and **Save a project copy** still work. The saved name can say
 “12 cm target” while the pattern reports a different height.  
 **Change:** Disable both actions and reject them in code with the closest height.
 Keep the request-preview rule consistent.  
-**Check:** Studio single-part tests and the browser Single-parts checks.
+**Check:** `tests/studio-single-parts.cjs` check “An unreachable cm target is blocked and the closest height is reported honestly”, plus Studio browser check “unreachable target disables save and rejects both save and attach” in `tests/studio.cjs`.
 
 ### Q2 — Do not attach parts to a personally edited guided project
 
@@ -45,7 +45,7 @@ Keep the request-preview rule consistent.
 **Problem:** A guided project with personal text is offered as a target. The copy
 then uses the edited text, so the added part and its progress are invisible.  
 **Change:** Leave edited guided projects out of the target list and explain why.  
-**Check:** Browser guided attach checks.
+**Check:** Studio browser check “edited guided targets stay out and main colors resolve in yarn totals” in `tests/studio.cjs`.
 
 ### Q3 — Show the full part plan before attaching
 
@@ -54,7 +54,7 @@ then uses the edited text, so the added part and its progress are invisible.
 **Problem:** The preview shows gauge and yarn, but not the requested length, row
 count, stitch total or yarn allowance. A maker cannot check the output first.  
 **Change:** Add the target length, rows, stitches and allowance to the preview.  
-**Check:** Browser attach preview text.
+**Check:** Studio browser check “single part attaches to a Studio project copy with matched gauge, yarn and text-only join notes”, which reads the preview and asserts rows, stitch total, yarn allowance and join notes.
 
 ### Q4 — Represent quantity above one in a guided copy
 
@@ -64,7 +64,7 @@ count, stitch total or yarn allowance. A maker cannot check the output first.
 while the notes say quantity 2.  
 **Change:** Add one guided piece and one make step for each physical part. Use the
 same quantity for totals, yarn and progress.  
-**Check:** Browser guided attach/change/remove checks with quantity 2.
+**Check:** Studio browser checks “guided attach makes one progress sequence and yarn allowance per piece” and “both quantity pieces keep their checked progress after reload”.
 
 ### Q5 — Remove the correct duplicate assembly block
 
@@ -74,7 +74,7 @@ same quantity for totals, yarn and progress.
 name, including original pieces. Adding a second head after an original head can
 leave the added block behind.  
 **Change:** Count only earlier added pieces.  
-**Check:** Browser change/remove/restore check.
+**Check:** Studio browser check “guided added part can be changed and removed with preserved progress and a restore revision”.
 
 ### Q6 — Do not silently replace a custom part on Change
 
@@ -85,7 +85,7 @@ the first built-in part selected, so saving replaces it without a custom choice.
 **Change:** Show the custom part as the selected option and keep its name,
 category and shape. Disable Change with a clear note if it cannot be edited
 safely.  
-**Check:** Browser added-part check.
+**Check:** The Change path inside Studio browser check “guided added part can be changed and removed with preserved progress and a restore revision”.
 
 ### Q7 — Make text output readable and honest
 
@@ -109,7 +109,7 @@ per-color allowance that text output already has. There is no single stitch
 total.  
 **Change:** Add a short per-color list and `N stitches in total` to the materials
 section.  
-**Check:** Browser guided and generated-pattern checks.
+**Check:** Studio browser check “single part attaches to a guided project copy and adds its rounds to guided progress without changing the original”, which asserts the stitch total and per-color yarn list.
 
 ### Q9 — Normalize `main` in per-color yarn totals
 
@@ -118,7 +118,7 @@ section.
 **Problem:** Older or imported pieces can store `main` as the color. The list can
 show `main` instead of the real color.  
 **Change:** Resolve `main` to `pattern.spec.main` before grouping.  
-**Check:** Studio single-part tests.
+**Check:** Studio browser check “edited guided targets stay out and main colors resolve in yarn totals”.
 
 ## Everyday use and iPhone
 
@@ -166,7 +166,7 @@ guard was then fixed.
 does not include the installable app.  
 **Change:** Write the bundle to tracked `dist/iphone` and add a Pages workflow.
 `--out` still supports another folder.  
-**Check:** Build, inspect tracked files, and confirm the Pages artifact path.
+**Check:** `tests/iphone.cjs` asserts the eight tracked `dist/iphone` files, including `.nojekyll`; `.github/workflows/pages.yml` uploads `dist/iphone`.
 
 ### Q15 — Close the install panel after installation and add PNG install icons
 
@@ -191,5 +191,5 @@ headers and dimensions, and asserts the maskable entry.
 uses an identity map, and two finishing-index rewriters duplicate logic.  
 **Change:** Update the count, use the existing size check, and merge the index
 rewriters.  
-**Check:** Studio browser suite and `npm test`. The current Studio suite has 114
+**Check:** Studio browser suite and `npm test`. The current Studio suite has 115
 checks and the full suite also runs `tests/iphone.cjs`.

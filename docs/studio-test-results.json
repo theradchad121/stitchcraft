@@ -20,6 +20,7 @@
     "single-part workspace makes a standalone head pattern",
     "offline part request previews the choices first and applies the 8 cm DK leg",
     "cm length input edits an applied target without reading the request again",
+    "unreachable target disables save and rejects both save and attach",
     "a form change clears stale request choices",
     "a size change keeps the requested height",
     "cm requests preview and build the stated height",
