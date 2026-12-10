@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='edbd3e6e98b5dc2d',PREFIX='stitchcraft-iphone:'+self.registration.scope+':',CACHE=PREFIX+BUILD;
+const BUILD='aa911deb7c84532a',PREFIX='stitchcraft-iphone:'+self.registration.scope+':',CACHE=PREFIX+BUILD;
 const FILES=["./index.html","./mobile.js","./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png","./setup.html","./.nojekyll"];
 const urls=FILES.map(path=>new URL(path,self.registration.scope).href);
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(urls.map(url=>new Request(url,{cache:'reload'})));}catch(error){await caches.delete(CACHE);throw error;}})());});

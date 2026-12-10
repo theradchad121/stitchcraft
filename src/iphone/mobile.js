@@ -3,7 +3,7 @@
  const el=id=>document.getElementById(id),standalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
  let registration=null,reloadApproved=false,panelInitialized=false;
  const setStatus=text=>{el('phone-offline').textContent=text;};
- function installation(){const installed=standalone(),details=document.querySelector('#phone-install details');el('phone-installed').textContent=installed?'Opened from Home Screen':'In Safari, choose Share → Add to Home Screen → Open as Web App → Add. Then open the new icon while online.';if(details&&!panelInitialized){details.open=false;const summary=details.querySelector('summary');if(summary)summary.textContent=installed?'Offline status & updates':'Install, update & protect your projects';panelInitialized=true;}}
+ function installation(){const installed=standalone(),details=document.querySelector('#phone-install details');el('phone-installed').textContent=installed?'Opened from Home Screen':'In Safari, choose Share → Add to Home Screen → Open as Web App → Add. Then open the new icon while online.';if(details&&!panelInitialized){details.open=false;const summary=details.querySelector('summary');if(summary&&installed)summary.textContent='Offline status & updates';panelInitialized=true;}}
  async function checkOffline(){
   const worker=navigator.serviceWorker?.controller;
   if(!worker){setStatus('Preparing offline copy… Keep this app open online.');return;}

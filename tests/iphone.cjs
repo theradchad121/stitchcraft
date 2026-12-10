@@ -49,7 +49,7 @@ async function navigate(test,url){
  assert.ok(shell.includes("if(offlineDownload)offlineDownload.href=location.href.split('#')[0]"),'footer download update must tolerate a missing link');
  assert.match(mobile,/details\.open=false/,'install panel must start collapsed');
  assert.ok(mobile.includes('Offline status & updates'),'installed panel summary must change');
- assert.ok(mobile.includes('Install, update & protect your projects'),'install panel summary must be discoverable');
+ assert.ok(panel.includes('Install, update &amp; protect your projects'),'install panel summary must be discoverable');
  assert.ok(mobile.includes("confirm('Apply the downloaded update and reload now?"),'update must ask first');
  assert.match(mobile,/Could not check for updates[^]*await checkOffline\(\)/,'failed update check must refresh offline status');
  assert.doesNotMatch(panel,/<details[^>]*\bopen\b/,'panel must not force open in markup');
