@@ -1,0 +1,9 @@
+.phone-install{margin:12px auto;padding:12px 16px;max-width:1160px;border:1px solid #ddd1e3;border-radius:12px;background:#faf6fc;color:#503564}
+.phone-install p{font-size:14px;margin:8px 0}
+.phone-install button{min-height:44px}
+.phone-install summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.phone-install nav{display:flex;gap:8px;flex-wrap:wrap}
+.phone-install strong{color:#503564}
+.phone-install a{overflow-wrap:anywhere}
+@media(max-width:760px){.phone-install{margin:10px max(10px,env(safe-area-inset-left,0px));padding:11px 13px}}
+@media print{.phone-install{display:none!important}}

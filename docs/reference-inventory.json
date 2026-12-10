@@ -1,0 +1,2900 @@
+{
+  "sha256": "4e608b32dc0a5047b7d4682bccb159127930d2dd6a79f80013332658361e0385",
+  "bytes": 467601,
+  "lines": 1836,
+  "scripts": [
+    {
+      "bytes": 184203,
+      "line": 182
+    },
+    {
+      "bytes": 229960,
+      "line": 1038
+    }
+  ],
+  "counts": {
+    "bases": 89,
+    "traits": 11,
+    "outfits": 26,
+    "accessories": 18,
+    "prototypes": 6
+  },
+  "storageKeys": [
+    "stitchcraft.projects.v2",
+    "stitchcraft.builderDraft",
+    "stitchcraft.library.v1",
+    "stitchcraft.current.v1",
+    "stitchcraft.json",
+    "stitchcraft.projects.v2:editor",
+    "stitchcraft.ui.v1"
+  ],
+  "functions": [
+    {
+      "name": "accessoryCompatibility",
+      "line": 324
+    },
+    {
+      "name": "parsePrompt",
+      "line": 358
+    },
+    {
+      "name": "recipe",
+      "line": 412
+    },
+    {
+      "name": "positive",
+      "line": 413
+    },
+    {
+      "name": "roundLine",
+      "line": 414
+    },
+    {
+      "name": "transitionRound",
+      "line": 422
+    },
+    {
+      "name": "makePiece",
+      "line": 432
+    },
+    {
+      "name": "makeRectangle",
+      "line": 442
+    },
+    {
+      "name": "makeShapedRows",
+      "line": 448
+    },
+    {
+      "name": "convert",
+      "line": 461
+    },
+    {
+      "name": "edgeCount",
+      "line": 462
+    },
+    {
+      "name": "edgeIsOpen",
+      "line": 463
+    },
+    {
+      "name": "attachmentEdgeCapacity",
+      "line": 464
+    },
+    {
+      "name": "naturalAttachmentSpan",
+      "line": 468
+    },
+    {
+      "name": "featureContactSpan",
+      "line": 472
+    },
+    {
+      "name": "crownFeaturePlan",
+      "line": 473
+    },
+    {
+      "name": "openingRound",
+      "line": 492
+    },
+    {
+      "name": "openingFrameRound",
+      "line": 496
+    },
+    {
+      "name": "addCrownOpeningRows",
+      "line": 500
+    },
+    {
+      "name": "applyConstruction",
+      "line": 504
+    },
+    {
+      "name": "prepareConstructionOrder",
+      "line": 576
+    },
+    {
+      "name": "visit",
+      "line": 579
+    },
+    {
+      "name": "validatePattern",
+      "line": 612
+    },
+    {
+      "name": "generate",
+      "line": 643
+    },
+    {
+      "name": "toText",
+      "line": 1035
+    },
+    {
+      "name": "notify",
+      "line": 1043
+    },
+    {
+      "name": "load",
+      "line": 1044
+    },
+    {
+      "name": "constructionValue",
+      "line": 1045
+    },
+    {
+      "name": "activePartColors",
+      "line": 1046
+    },
+    {
+      "name": "options",
+      "line": 1047
+    },
+    {
+      "name": "restoreGeneratedInputs",
+      "line": 1048
+    },
+    {
+      "name": "renderGenerated",
+      "line": 1049
+    },
+    {
+      "name": "contentCounts",
+      "line": 1073
+    },
+    {
+      "name": "countSummary",
+      "line": 1074
+    },
+    {
+      "name": "constructionLabel",
+      "line": 1075
+    },
+    {
+      "name": "updateConstructionStatus",
+      "line": 1076
+    },
+    {
+      "name": "updateDesignPreview",
+      "line": 1077
+    },
+    {
+      "name": "pretty",
+      "line": 1079
+    },
+    {
+      "name": "colorHex",
+      "line": 1094
+    },
+    {
+      "name": "currentVisualSpec",
+      "line": 1095
+    },
+    {
+      "name": "visibleColorParts",
+      "line": 1096
+    },
+    {
+      "name": "defaultPartColors",
+      "line": 1097
+    },
+    {
+      "name": "syncPartColors",
+      "line": 1098
+    },
+    {
+      "name": "visualName",
+      "line": 1099
+    },
+    {
+      "name": "renderPartColorControls",
+      "line": 1100
+    },
+    {
+      "name": "legacyVisualArtwork",
+      "line": 1101
+    },
+    {
+      "name": "renderArtwork",
+      "line": 1138
+    },
+    {
+      "name": "renderVisualizer",
+      "line": 1139
+    },
+    {
+      "name": "accessoryKeys",
+      "line": 1140
+    },
+    {
+      "name": "addGroup",
+      "line": 1141
+    },
+    {
+      "name": "populateBuilder",
+      "line": 1142
+    },
+    {
+      "name": "selectedAccessories",
+      "line": 1143
+    },
+    {
+      "name": "builderSpec",
+      "line": 1144
+    },
+    {
+      "name": "candidateSpec",
+      "line": 1145
+    },
+    {
+      "name": "accessoryCompatibility",
+      "line": 1146
+    },
+    {
+      "name": "compatibilityCopy",
+      "line": 1147
+    },
+    {
+      "name": "builderPrompt",
+      "line": 1148
+    },
+    {
+      "name": "updateAccessoryState",
+      "line": 1149
+    },
+    {
+      "name": "constrainBuilder",
+      "line": 1150
+    },
+    {
+      "name": "card",
+      "line": 1151
+    },
+    {
+      "name": "populateCatalog",
+      "line": 1153
+    },
+    {
+      "name": "updateCatalogState",
+      "line": 1154
+    },
+    {
+      "name": "showCatalog",
+      "line": 1155
+    },
+    {
+      "name": "filterCatalog",
+      "line": 1156
+    },
+    {
+      "name": "syncBuilderFromSpec",
+      "line": 1157
+    },
+    {
+      "name": "syncBuilderFromPrompt",
+      "line": 1158
+    },
+    {
+      "name": "uid",
+      "line": 1169
+    },
+    {
+      "name": "setDesignMode",
+      "line": 1170
+    },
+    {
+      "name": "errorHelp",
+      "line": 1171
+    },
+    {
+      "name": "validateRecordSchema",
+      "line": 1172
+    },
+    {
+      "name": "normalizeRecord",
+      "line": 1181
+    },
+    {
+      "name": "titleOf",
+      "line": 1205
+    },
+    {
+      "name": "saveStore",
+      "line": 1206
+    },
+    {
+      "name": "persist",
+      "line": 1211
+    },
+    {
+      "name": "createPattern",
+      "line": 1212
+    },
+    {
+      "name": "restoreInputs",
+      "line": 1218
+    },
+    {
+      "name": "render",
+      "line": 1219
+    },
+    {
+      "name": "patternText",
+      "line": 1234
+    },
+    {
+      "name": "renderLibrary",
+      "line": 1235
+    },
+    {
+      "name": "download",
+      "line": 1250
+    },
+    {
+      "name": "snapshotBuilder",
+      "line": 1252
+    },
+    {
+      "name": "saveBuilder",
+      "line": 1253
+    },
+    {
+      "name": "restoreBuilder",
+      "line": 1254
+    },
+    {
+      "name": "scheduleBuilder",
+      "line": 1255
+    },
+    {
+      "name": "initializeApp",
+      "line": 1259
+    },
+    {
+      "name": "acquireEditorLock",
+      "line": 1280
+    },
+    {
+      "name": "applyReadOnly",
+      "line": 1284
+    },
+    {
+      "name": "switchDesignMode",
+      "line": 1289
+    },
+    {
+      "name": "renderProjectTools",
+      "line": 1290
+    },
+    {
+      "name": "workSteps",
+      "line": 1300
+    },
+    {
+      "name": "renderWork",
+      "line": 1301
+    },
+    {
+      "name": "normalizeWorkspace",
+      "line": 1320
+    },
+    {
+      "name": "mergeWorkspace",
+      "line": 1321
+    },
+    {
+      "name": "refreshBackupStatus",
+      "line": 1322
+    },
+    {
+      "name": "updateTemplateControls",
+      "line": 1323
+    },
+    {
+      "name": "revisionSnapshot",
+      "line": 1325
+    },
+    {
+      "name": "checkpoint",
+      "line": 1326
+    },
+    {
+      "name": "renderStudio",
+      "line": 1327
+    },
+    {
+      "name": "renderComponents",
+      "line": 1343
+    },
+    {
+      "name": "diagramSVG",
+      "line": 1345
+    },
+    {
+      "name": "attachmentList",
+      "line": 1352
+    },
+    {
+      "name": "anatomicalTemplate",
+      "line": 1361
+    },
+    {
+      "name": "exactHostReference",
+      "line": 1370
+    },
+    {
+      "name": "landmarkRegion",
+      "line": 1375
+    },
+    {
+      "name": "landmarksFor",
+      "line": 1391
+    },
+    {
+      "name": "anatomySVG",
+      "line": 1409
+    },
+    {
+      "name": "landmarkDetail",
+      "line": 1420
+    },
+    {
+      "name": "renderDiagram",
+      "line": 1423
+    },
+    {
+      "name": "renderPalettes",
+      "line": 1438
+    },
+    {
+      "name": "renderPaletteInfo",
+      "line": 1439
+    },
+    {
+      "name": "yarnReference",
+      "line": 1440
+    },
+    {
+      "name": "renderYarnReference",
+      "line": 1441
+    },
+    {
+      "name": "enhanceWork",
+      "line": 1447
+    },
+    {
+      "name": "oldPrototypeArtwork",
+      "line": 1457
+    },
+    {
+      "name": "scheduleDesignSummary",
+      "line": 1473
+    },
+    {
+      "name": "renderDesignSummary",
+      "line": 1474
+    },
+    {
+      "name": "refreshCompatibility",
+      "line": 1493
+    },
+    {
+      "name": "manualSelectionChanged",
+      "line": 1504
+    },
+    {
+      "name": "saveSectionPreferences",
+      "line": 1510
+    },
+    {
+      "name": "sectionBox",
+      "line": 1511
+    },
+    {
+      "name": "identifySections",
+      "line": 1512
+    },
+    {
+      "name": "restoreSectionPreferences",
+      "line": 1516
+    },
+    {
+      "name": "setupGuidanceLayout",
+      "line": 1517
+    },
+    {
+      "name": "dailyState",
+      "line": 1548
+    },
+    {
+      "name": "recordDaily",
+      "line": 1549
+    },
+    {
+      "name": "updateDailyUndo",
+      "line": 1555
+    },
+    {
+      "name": "undoDaily",
+      "line": 1556
+    },
+    {
+      "name": "dailyContext",
+      "line": 1562
+    },
+    {
+      "name": "setupDaily",
+      "line": 1563
+    },
+    {
+      "name": "helpKeys",
+      "line": 1588
+    },
+    {
+      "name": "helpButtons",
+      "line": 1589
+    },
+    {
+      "name": "showTechnique",
+      "line": 1590
+    },
+    {
+      "name": "readinessItems",
+      "line": 1591
+    },
+    {
+      "name": "updateReadinessCount",
+      "line": 1592
+    },
+    {
+      "name": "renderReadiness",
+      "line": 1593
+    },
+    {
+      "name": "stitchValue",
+      "line": 1594
+    },
+    {
+      "name": "repeatDescription",
+      "line": 1595
+    },
+    {
+      "name": "renderCounter",
+      "line": 1596
+    },
+    {
+      "name": "validSamples",
+      "line": 1606
+    },
+    {
+      "name": "setupNotebook",
+      "line": 1610
+    },
+    {
+      "name": "resetSample",
+      "line": 1619
+    },
+    {
+      "name": "commitSamples",
+      "line": 1620
+    },
+    {
+      "name": "saveSample",
+      "line": 1621
+    },
+    {
+      "name": "renderSamples",
+      "line": 1622
+    },
+    {
+      "name": "applySample",
+      "line": 1623
+    },
+    {
+      "name": "previewRestore",
+      "line": 1624
+    },
+    {
+      "name": "commitRestore",
+      "line": 1625
+    },
+    {
+      "name": "finishTasks",
+      "line": 1629
+    },
+    {
+      "name": "suggestedPairs",
+      "line": 1630
+    },
+    {
+      "name": "pairProgress",
+      "line": 1631
+    },
+    {
+      "name": "renderFinishing",
+      "line": 1632
+    },
+    {
+      "name": "addPiecePair",
+      "line": 1636
+    },
+    {
+      "name": "setupFinishing",
+      "line": 1637
+    },
+    {
+      "name": "resumableStep",
+      "line": 1646
+    },
+    {
+      "name": "projectHealth",
+      "line": 1647
+    },
+    {
+      "name": "openHealthRound",
+      "line": 1648
+    },
+    {
+      "name": "renderHealth",
+      "line": 1649
+    },
+    {
+      "name": "renderRoundNote",
+      "line": 1650
+    },
+    {
+      "name": "setupHealth",
+      "line": 1651
+    },
+    {
+      "name": "previewGlasses",
+      "line": 1657
+    },
+    {
+      "name": "phoenixTailArtwork",
+      "line": 1658
+    },
+    {
+      "name": "searchPattern",
+      "line": 1659
+    },
+    {
+      "name": "savedProjectArtwork",
+      "line": 1660
+    },
+    {
+      "name": "projectCard",
+      "line": 1661
+    },
+    {
+      "name": "setupPatternTools",
+      "line": 1662
+    },
+    {
+      "name": "refreshPatternTools",
+      "line": 1663
+    },
+    {
+      "name": "previewPart",
+      "line": 1668
+    },
+    {
+      "name": "featureGroup",
+      "line": 1669
+    },
+    {
+      "name": "piecePath",
+      "line": 1670
+    },
+    {
+      "name": "pieceOval",
+      "line": 1671
+    },
+    {
+      "name": "previewSource",
+      "line": 1672
+    },
+    {
+      "name": "visualArtwork",
+      "line": 1673
+    },
+    {
+      "name": "patternBack",
+      "line": 1674
+    },
+    {
+      "name": "patternEars",
+      "line": 1684
+    },
+    {
+      "name": "patternCrown",
+      "line": 1685
+    },
+    {
+      "name": "patternFace",
+      "line": 1693
+    },
+    {
+      "name": "patternEyeDetails",
+      "line": 1694
+    },
+    {
+      "name": "patternSmallDetails",
+      "line": 1695
+    },
+    {
+      "name": "featureSvg",
+      "line": 1696
+    },
+    {
+      "name": "patternLimbColors",
+      "line": 1697
+    },
+    {
+      "name": "patternLower",
+      "line": 1698
+    },
+    {
+      "name": "prototypeArtwork",
+      "line": 1699
+    },
+    {
+      "name": "standalonePatternArtwork",
+      "line": 1706
+    },
+    {
+      "name": "patternSpecial",
+      "line": 1713
+    },
+    {
+      "name": "sortChoiceOptions",
+      "line": 1737
+    },
+    {
+      "name": "sortedCatalogCards",
+      "line": 1739
+    },
+    {
+      "name": "catalogSubsection",
+      "line": 1740
+    },
+    {
+      "name": "yarnRgb",
+      "line": 1749
+    },
+    {
+      "name": "approximateYarnName",
+      "line": 1750
+    },
+    {
+      "name": "rawRowColor",
+      "line": 1751
+    },
+    {
+      "name": "yarnColorLabels",
+      "line": 1752
+    },
+    {
+      "name": "yarnDisplayPattern",
+      "line": 1753
+    },
+    {
+      "name": "partReference",
+      "line": 1763
+    },
+    {
+      "name": "yarnPreparation",
+      "line": 1775
+    },
+    {
+      "name": "partPreparation",
+      "line": 1776
+    },
+    {
+      "name": "guideActions",
+      "line": 1777
+    },
+    {
+      "name": "guideDone",
+      "line": 1786
+    },
+    {
+      "name": "setGuideDone",
+      "line": 1787
+    },
+    {
+      "name": "validateCompanionRecord",
+      "line": 1796
+    },
+    {
+      "name": "renderCompanion",
+      "line": 1800
+    },
+    {
+      "name": "countAdvice",
+      "line": 1811
+    },
+    {
+      "name": "repeatBoundaries",
+      "line": 1812
+    },
+    {
+      "name": "pairChoices",
+      "line": 1814
+    },
+    {
+      "name": "showPairReview",
+      "line": 1815
+    },
+    {
+      "name": "completionIssues",
+      "line": 1816
+    },
+    {
+      "name": "showCompletion",
+      "line": 1817
+    },
+    {
+      "name": "travelSheet",
+      "line": 1818
+    },
+    {
+      "name": "showTravel",
+      "line": 1819
+    },
+    {
+      "name": "showPhotos",
+      "line": 1820
+    },
+    {
+      "name": "addProgressPhoto",
+      "line": 1821
+    },
+    {
+      "name": "updateWakeLock",
+      "line": 1823
+    },
+    {
+      "name": "applyComfort",
+      "line": 1825
+    },
+    {
+      "name": "comfortControls",
+      "line": 1826
+    },
+    {
+      "name": "setupComfort",
+      "line": 1829
+    }
+  ],
+  "recordFields": [
+    "checked",
+    "componentProgress",
+    "designMode",
+    "edited",
+    "finishingChecks",
+    "guidanceNotice",
+    "guideChecks",
+    "id",
+    "legacy",
+    "legacyReason",
+    "name",
+    "notes",
+    "pairReviews",
+    "pattern",
+    "piecePairs",
+    "previousInstructions",
+    "progressPhotos",
+    "projectStatus",
+    "readiness",
+    "revisions",
+    "roundNotes",
+    "sampleReview",
+    "sourceInput",
+    "stitchCounters",
+    "updatedAt",
+    "v1",
+    "workStep"
+  ],
+  "workspaceFields": [
+    "backupReminderAfter",
+    "changedAt",
+    "lastBackupAt",
+    "lastBuilderBackup",
+    "palettes",
+    "preferences",
+    "samples",
+    "trash"
+  ],
+  "catalog": {
+    "VERSION": "2.8.0",
+    "BASES": {
+      "bunny": [
+        "bunny",
+        "bunnies",
+        "rabbit",
+        "rabbits"
+      ],
+      "bear": [
+        "bear",
+        "bears",
+        "teddy"
+      ],
+      "cat": [
+        "cat",
+        "cats",
+        "kitten",
+        "kitty"
+      ],
+      "fox": [
+        "fox",
+        "foxes"
+      ],
+      "dog": [
+        "dog",
+        "dogs",
+        "puppy"
+      ],
+      "frog": [
+        "frog",
+        "frogs"
+      ],
+      "mouse": [
+        "mouse",
+        "mice"
+      ],
+      "panda": [
+        "panda",
+        "pandas"
+      ],
+      "penguin": [
+        "penguin",
+        "penguins"
+      ],
+      "whale": [
+        "whale",
+        "whales"
+      ],
+      "ball": [
+        "ball",
+        "balls",
+        "sphere"
+      ],
+      "human": [
+        "human",
+        "person",
+        "doll"
+      ],
+      "dragon": [
+        "dragon",
+        "dragons"
+      ],
+      "unicorn": [
+        "unicorn",
+        "unicorns"
+      ],
+      "cthulhu": [
+        "cthulhu",
+        "cthulu",
+        "cthulhus"
+      ],
+      "goblin": [
+        "goblin",
+        "goblins"
+      ],
+      "orc": [
+        "orc",
+        "orcs"
+      ],
+      "troll": [
+        "troll",
+        "trolls"
+      ],
+      "cyclops": [
+        "cyclops",
+        "cyclopes"
+      ],
+      "yeti": [
+        "yeti",
+        "yetis",
+        "bigfoot",
+        "sasquatch"
+      ],
+      "imp": [
+        "imp",
+        "imps"
+      ],
+      "alien": [
+        "alien",
+        "aliens"
+      ],
+      "vampire": [
+        "vampire",
+        "vampires"
+      ],
+      "werewolf": [
+        "werewolf",
+        "werewolves"
+      ],
+      "oni": [
+        "oni",
+        "onis",
+        "oni ogre",
+        "oni ogres"
+      ],
+      "tengu": [
+        "tengu",
+        "tengus",
+        "crow tengu"
+      ],
+      "kappa": [
+        "kappa",
+        "kappas",
+        "river kappa"
+      ],
+      "shadow-fiend": [
+        "shadow fiend",
+        "shadow fiends",
+        "shadow creature",
+        "shadow creatures",
+        "abyss fiend",
+        "abyss fiends"
+      ],
+      "ghost": [
+        "ghost",
+        "ghosts"
+      ],
+      "slime": [
+        "slime",
+        "slimes",
+        "blob"
+      ],
+      "dwarf": [
+        "dwarf",
+        "dwarves"
+      ],
+      "elf": [
+        "elf",
+        "elves"
+      ],
+      "gnome": [
+        "gnome",
+        "gnomes"
+      ],
+      "goliath": [
+        "goliath",
+        "goliaths"
+      ],
+      "halfling": [
+        "halfling",
+        "halflings"
+      ],
+      "tiefling": [
+        "tiefling",
+        "tieflings"
+      ],
+      "dragonborn": [
+        "dragonborn"
+      ],
+      "lion": [
+        "lion",
+        "lions"
+      ],
+      "tiger": [
+        "tiger",
+        "tigers"
+      ],
+      "owl": [
+        "owl",
+        "owls"
+      ],
+      "elephant": [
+        "elephant",
+        "elephants"
+      ],
+      "dinosaur": [
+        "dinosaur",
+        "dinosaurs",
+        "dino",
+        "dinos"
+      ],
+      "jellyfish": [
+        "jellyfish",
+        "jellies"
+      ],
+      "narwhal": [
+        "narwhal",
+        "narwhals"
+      ],
+      "phoenix": [
+        "phoenix",
+        "phoenixes"
+      ],
+      "pegasus": [
+        "pegasus",
+        "pegasi"
+      ],
+      "griffin": [
+        "griffin",
+        "griffins",
+        "gryphon",
+        "gryphons"
+      ],
+      "pigasus": [
+        "pigasus",
+        "pigasi",
+        "flying pig"
+      ],
+      "minotaur": [
+        "minotaur",
+        "minotaurs"
+      ],
+      "cow": [
+        "cow",
+        "cows",
+        "calf",
+        "calves"
+      ],
+      "deer": [
+        "deer",
+        "doe",
+        "fawn",
+        "fawns",
+        "stag",
+        "stags"
+      ],
+      "raccoon": [
+        "raccoon",
+        "raccoons",
+        "trash panda"
+      ],
+      "otter": [
+        "otter",
+        "otters"
+      ],
+      "turtle": [
+        "turtle",
+        "turtles",
+        "tortoise",
+        "tortoises"
+      ],
+      "axolotl": [
+        "axolotl",
+        "axolotls",
+        "axie",
+        "axies"
+      ],
+      "bee": [
+        "bee",
+        "bees",
+        "bumblebee",
+        "bumblebees"
+      ],
+      "bat": [
+        "bat",
+        "bats"
+      ],
+      "octopus": [
+        "octopus",
+        "octopuses",
+        "octopi"
+      ],
+      "capybara": [
+        "capybara",
+        "capybaras",
+        "capy",
+        "capys"
+      ],
+      "jackalope": [
+        "jackalope",
+        "jackalopes"
+      ],
+      "kitsune": [
+        "kitsune",
+        "kitsunes"
+      ],
+      "gargoyle": [
+        "gargoyle",
+        "gargoyles"
+      ],
+      "manticore": [
+        "manticore",
+        "manticores"
+      ],
+      "sphinx": [
+        "sphinx",
+        "sphinxes"
+      ],
+      "mothman": [
+        "mothman",
+        "mothmen"
+      ],
+      "hedgehog": [
+        "hedgehog",
+        "hedgehogs",
+        "hedgie",
+        "hedgies"
+      ],
+      "giraffe": [
+        "giraffe",
+        "giraffes"
+      ],
+      "platypus": [
+        "platypus",
+        "platypuses",
+        "platypi"
+      ],
+      "crocodile": [
+        "crocodile",
+        "crocodiles",
+        "alligator",
+        "alligators",
+        "gator",
+        "gators",
+        "croc",
+        "crocs"
+      ],
+      "snail": [
+        "snail",
+        "snails"
+      ],
+      "chicken": [
+        "chicken",
+        "chickens",
+        "hen",
+        "hens",
+        "rooster",
+        "roosters",
+        "chick",
+        "chicks"
+      ],
+      "emu": [
+        "emu",
+        "emus"
+      ],
+      "kiwi": [
+        "kiwi bird",
+        "kiwi birds",
+        "kiwi",
+        "kiwis"
+      ],
+      "satyr": [
+        "satyr",
+        "satyrs",
+        "faun",
+        "fauns"
+      ],
+      "harpy": [
+        "harpy",
+        "harpies",
+        "birdfolk",
+        "bird folk",
+        "bird person",
+        "bird people"
+      ],
+      "lizardfolk": [
+        "lizardfolk",
+        "lizard folk",
+        "lizard person",
+        "lizard people",
+        "lizard"
+      ],
+      "tree-spirit": [
+        "tree spirit",
+        "tree spirits",
+        "forest spirit",
+        "forest spirits",
+        "forest guardian",
+        "forest guardians",
+        "woodling",
+        "woodlings"
+      ],
+      "stone-golem": [
+        "stone golem",
+        "stone golems",
+        "rock golem",
+        "rock golems",
+        "golem",
+        "golems"
+      ],
+      "automaton": [
+        "clockwork automaton",
+        "clockwork automata",
+        "automaton",
+        "automatons",
+        "clockwork doll",
+        "wind up robot",
+        "wind-up robot",
+        "robot",
+        "robots"
+      ],
+      "basilisk": [
+        "basilisk",
+        "basilisks"
+      ],
+      "catfolk": [
+        "catfolk",
+        "catfolks",
+        "cat folk",
+        "nekomimi",
+        "cat eared hero",
+        "cat eared heroes"
+      ],
+      "moon-spirit": [
+        "moon spirit",
+        "moon spirits",
+        "lunar spirit",
+        "lunar spirits",
+        "moon guardian",
+        "moon guardians"
+      ],
+      "living-chest": [
+        "living chest",
+        "living chests",
+        "treasure chest creature",
+        "treasure chest creatures",
+        "mimic",
+        "mimics"
+      ],
+      "red-panda": [
+        "red panda",
+        "red pandas"
+      ],
+      "sheep": [
+        "sheep",
+        "lamb"
+      ],
+      "duck": [
+        "duck",
+        "ducks",
+        "duckling"
+      ],
+      "seal": [
+        "seal",
+        "seals"
+      ],
+      "mushroom-creature": [
+        "mushroom creature",
+        "mushroom creatures",
+        "mushroom sprite"
+      ],
+      "spider": [
+        "spider",
+        "spiders"
+      ]
+    },
+    "FANTASIES": [
+      "mermaid",
+      "fairy",
+      "dragon",
+      "unicorn",
+      "angel",
+      "demon",
+      "phoenix",
+      "pegasus",
+      "griffin",
+      "aquatic",
+      "mushroom"
+    ],
+    "ROLES": [
+      "ninja",
+      "knight",
+      "wizard",
+      "barbarian",
+      "bard",
+      "cleric",
+      "druid",
+      "fighter",
+      "monk",
+      "paladin",
+      "ranger",
+      "rogue",
+      "sorcerer",
+      "warlock",
+      "pirate",
+      "witch",
+      "artificer",
+      "samurai",
+      "chef",
+      "astronaut",
+      "royal",
+      "explorer",
+      "magical-guardian",
+      "demon-hunter",
+      "spirit-swordsman",
+      "shrine-guardian"
+    ],
+    "ACCESSORIES": [
+      "round-glasses",
+      "square-glasses",
+      "half-moon-glasses",
+      "monocle",
+      "beanie",
+      "beret",
+      "bucket-hat",
+      "sun-hat",
+      "top-hat",
+      "bonnet",
+      "flower-crown",
+      "leaf-headband",
+      "star-headband",
+      "feather-clip",
+      "scarf",
+      "striped-scarf",
+      "kerchief",
+      "bow-tie"
+    ],
+    "COLORS": [
+      "lavender",
+      "purple",
+      "lilac",
+      "pink",
+      "rose",
+      "red",
+      "orange",
+      "ginger",
+      "yellow",
+      "mustard",
+      "gold",
+      "silver",
+      "green",
+      "sage",
+      "mint",
+      "teal",
+      "blue",
+      "navy",
+      "turquoise",
+      "cream",
+      "white",
+      "ivory",
+      "beige",
+      "tan",
+      "brown",
+      "chocolate",
+      "gray",
+      "grey",
+      "black",
+      "peach",
+      "coral"
+    ],
+    "PART_COLOR_KEYS": [
+      "body",
+      "details",
+      "mythical",
+      "outfit",
+      "wings",
+      "tail",
+      "shell",
+      "faceAccessory",
+      "headAccessory",
+      "neckAccessory"
+    ],
+    "MONSTERS": {
+      "cthulhu": {
+        "name": "Cthulhu",
+        "aliases": [
+          "cthulhu",
+          "cthulu",
+          "cthulhus"
+        ],
+        "color": "green",
+        "features": "Four facial tentacles and creature wings"
+      },
+      "goblin": {
+        "name": "Goblin",
+        "aliases": [
+          "goblin",
+          "goblins"
+        ],
+        "color": "sage",
+        "features": "Long pointed ears and a bulbous nose"
+      },
+      "orc": {
+        "name": "Orc",
+        "aliases": [
+          "orc",
+          "orcs"
+        ],
+        "color": "green",
+        "features": "Pointed ears and paired ivory tusks"
+      },
+      "troll": {
+        "name": "Troll",
+        "aliases": [
+          "troll",
+          "trolls"
+        ],
+        "color": "gray",
+        "features": "Round ears, a large nose, and embroidered brows"
+      },
+      "cyclops": {
+        "name": "Cyclops",
+        "aliases": [
+          "cyclops",
+          "cyclopes"
+        ],
+        "color": "purple",
+        "features": "One large central eye and an embroidered grin"
+      },
+      "yeti": {
+        "name": "Yeti",
+        "aliases": [
+          "yeti",
+          "yetis",
+          "bigfoot",
+          "sasquatch"
+        ],
+        "color": "white",
+        "features": "Rounded ears and a contrasting muzzle; smooth fabric"
+      },
+      "imp": {
+        "name": "Imp",
+        "aliases": [
+          "imp",
+          "imps"
+        ],
+        "color": "red",
+        "features": "Small horns, creature wings, and a tapered tail"
+      },
+      "alien": {
+        "name": "Alien",
+        "aliases": [
+          "alien",
+          "aliens"
+        ],
+        "color": "mint",
+        "features": "Two antennae and oversized dark eye patches"
+      },
+      "vampire": {
+        "name": "Vampire",
+        "aliases": [
+          "vampire",
+          "vampires"
+        ],
+        "color": "ivory",
+        "features": "A short cape and paired fangs"
+      },
+      "werewolf": {
+        "name": "Werewolf",
+        "aliases": [
+          "werewolf",
+          "werewolves"
+        ],
+        "color": "brown",
+        "features": "Pointed ears, a muzzle, tail, and embroidered fangs"
+      },
+      "oni": {
+        "name": "Oni",
+        "aliases": [
+          "oni",
+          "onis",
+          "oni ogre",
+          "oni ogres"
+        ],
+        "color": "red",
+        "features": "Pointed ears, paired horns, soft tusks, and a shaped hair mantle"
+      },
+      "tengu": {
+        "name": "Tengu",
+        "aliases": [
+          "tengu",
+          "tengus",
+          "crow tengu"
+        ],
+        "color": "red",
+        "features": "A long beak, broad wings, and a shaped feather fan"
+      },
+      "kappa": {
+        "name": "Kappa",
+        "aliases": [
+          "kappa",
+          "kappas",
+          "river kappa"
+        ],
+        "color": "green",
+        "features": "A broad beak, round shell, webbed feet, and a soft crown dish"
+      },
+      "shadow-fiend": {
+        "name": "Shadow demon",
+        "aliases": [
+          "shadow fiend",
+          "shadow fiends",
+          "shadow creature",
+          "shadow creatures",
+          "abyss fiend",
+          "abyss fiends"
+        ],
+        "color": "purple",
+        "features": "Curved horns, bat-like wings, a tapered tail, and glowing eye patches"
+      },
+      "ghost": {
+        "name": "Ghost",
+        "aliases": [
+          "ghost",
+          "ghosts"
+        ],
+        "color": "white",
+        "features": "An elongated body, small floating arms, and a face",
+        "standalone": true
+      },
+      "slime": {
+        "name": "Slime",
+        "aliases": [
+          "slime",
+          "slimes",
+          "blob"
+        ],
+        "color": "teal",
+        "features": "A round blob on a flat puddle base",
+        "standalone": true
+      }
+    },
+    "EXPANDED_BASES": {
+      "dwarf": {
+        "name": "Dwarf",
+        "group": "Fantasy folk",
+        "aliases": [
+          "dwarf",
+          "dwarves"
+        ],
+        "color": "brown",
+        "features": "Rounded ears and a three-part soft beard"
+      },
+      "elf": {
+        "name": "Elf",
+        "group": "Fantasy folk",
+        "aliases": [
+          "elf",
+          "elves"
+        ],
+        "color": "peach",
+        "features": "Long pointed ears"
+      },
+      "gnome": {
+        "name": "Gnome",
+        "group": "Fantasy folk",
+        "aliases": [
+          "gnome",
+          "gnomes"
+        ],
+        "color": "peach",
+        "features": "Pointed ears and a round nose"
+      },
+      "goliath": {
+        "name": "Goliath",
+        "group": "Fantasy folk",
+        "aliases": [
+          "goliath",
+          "goliaths"
+        ],
+        "color": "gray",
+        "features": "Embroidered geometric markings"
+      },
+      "halfling": {
+        "name": "Halfling",
+        "group": "Fantasy folk",
+        "aliases": [
+          "halfling",
+          "halflings"
+        ],
+        "color": "peach",
+        "features": "Rounded ears and compact proportions"
+      },
+      "tiefling": {
+        "name": "Tiefling",
+        "group": "Fantasy folk",
+        "aliases": [
+          "tiefling",
+          "tieflings"
+        ],
+        "color": "red",
+        "features": "Paired horns and a tapered tail"
+      },
+      "dragonborn": {
+        "name": "Dragonborn",
+        "group": "Fantasy folk",
+        "aliases": [
+          "dragonborn"
+        ],
+        "color": "green",
+        "features": "Muzzle, paired horns, and a tapered tail"
+      },
+      "lion": {
+        "name": "Lion",
+        "group": "Animals & creatures",
+        "aliases": [
+          "lion",
+          "lions"
+        ],
+        "color": "mustard",
+        "features": "Ears, muzzle, tail, and soft mane strip"
+      },
+      "tiger": {
+        "name": "Tiger",
+        "group": "Animals & creatures",
+        "aliases": [
+          "tiger",
+          "tigers"
+        ],
+        "color": "orange",
+        "features": "Ears, muzzle, tail, and embroidered stripes"
+      },
+      "owl": {
+        "name": "Owl",
+        "group": "Animals & creatures",
+        "aliases": [
+          "owl",
+          "owls"
+        ],
+        "color": "brown",
+        "features": "Eye patches, beak, and two broad wings"
+      },
+      "elephant": {
+        "name": "Elephant",
+        "group": "Animals & creatures",
+        "aliases": [
+          "elephant",
+          "elephants"
+        ],
+        "color": "gray",
+        "features": "Large ears and a soft curved trunk"
+      },
+      "dinosaur": {
+        "name": "Dinosaur",
+        "group": "Animals & creatures",
+        "aliases": [
+          "dinosaur",
+          "dinosaurs",
+          "dino",
+          "dinos"
+        ],
+        "color": "green",
+        "features": "Tapered tail and three soft back plates"
+      },
+      "jellyfish": {
+        "name": "Jellyfish",
+        "group": "Animals & creatures",
+        "aliases": [
+          "jellyfish",
+          "jellies"
+        ],
+        "color": "pink",
+        "features": "Rounded bell and six hanging tentacles",
+        "standalone": true
+      },
+      "narwhal": {
+        "name": "Narwhal",
+        "group": "Animals & creatures",
+        "aliases": [
+          "narwhal",
+          "narwhals"
+        ],
+        "color": "blue",
+        "features": "Whale body, flippers, flukes, and a soft horn",
+        "standalone": true
+      },
+      "phoenix": {
+        "name": "Phoenix",
+        "group": "Mythic creatures",
+        "aliases": [
+          "phoenix",
+          "phoenixes"
+        ],
+        "color": "orange",
+        "features": "Beak, crest, wings, and three tail plumes"
+      },
+      "pegasus": {
+        "name": "Pegasus",
+        "group": "Mythic creatures",
+        "aliases": [
+          "pegasus",
+          "pegasi"
+        ],
+        "color": "white",
+        "features": "Pointed ears, tail, and broad wings"
+      },
+      "griffin": {
+        "name": "Griffin",
+        "group": "Mythic creatures",
+        "aliases": [
+          "griffin",
+          "griffins",
+          "gryphon",
+          "gryphons"
+        ],
+        "color": "gold",
+        "features": "Eagle beak, tail, and broad wings"
+      },
+      "pigasus": {
+        "name": "Pigasus",
+        "group": "Mythic creatures",
+        "aliases": [
+          "pigasus",
+          "pigasi",
+          "flying pig"
+        ],
+        "color": "pink",
+        "features": "Pig ears, snout, tail, and broad wings"
+      },
+      "minotaur": {
+        "name": "Minotaur",
+        "group": "Mythic creatures",
+        "aliases": [
+          "minotaur",
+          "minotaurs"
+        ],
+        "color": "brown",
+        "features": "Bull ears, muzzle, horns, and tail"
+      },
+      "cow": {
+        "name": "Cow",
+        "group": "Animals & creatures",
+        "aliases": [
+          "cow",
+          "cows",
+          "calf",
+          "calves"
+        ],
+        "color": "white",
+        "features": "Ears, muzzle, short horns, tail, and embroidered spots"
+      },
+      "deer": {
+        "name": "Deer",
+        "group": "Animals & creatures",
+        "aliases": [
+          "deer",
+          "doe",
+          "fawn",
+          "fawns",
+          "stag",
+          "stags"
+        ],
+        "color": "tan",
+        "features": "Ears, muzzle, tail, and two soft antlers"
+      },
+      "raccoon": {
+        "name": "Raccoon",
+        "group": "Animals & creatures",
+        "aliases": [
+          "raccoon",
+          "raccoons",
+          "trash panda"
+        ],
+        "color": "gray",
+        "features": "Ears, muzzle, eye patches, and ringed tail"
+      },
+      "otter": {
+        "name": "Otter",
+        "group": "Animals & creatures",
+        "aliases": [
+          "otter",
+          "otters"
+        ],
+        "color": "brown",
+        "features": "Rounded ears, muzzle, broad tail, and tummy marking"
+      },
+      "turtle": {
+        "name": "Turtle",
+        "group": "Animals & creatures",
+        "aliases": [
+          "turtle",
+          "turtles",
+          "tortoise",
+          "tortoises"
+        ],
+        "color": "green",
+        "features": "A flat round shell with embroidered segments"
+      },
+      "axolotl": {
+        "name": "Axolotl",
+        "group": "Animals & creatures",
+        "aliases": [
+          "axolotl",
+          "axolotls",
+          "axie",
+          "axies"
+        ],
+        "color": "pink",
+        "features": "Six soft gill stalks and a tapered tail"
+      },
+      "bee": {
+        "name": "Bee",
+        "group": "Animals & creatures",
+        "aliases": [
+          "bee",
+          "bees",
+          "bumblebee",
+          "bumblebees"
+        ],
+        "color": "yellow",
+        "features": "Antennae, wings, and embroidered body stripes"
+      },
+      "bat": {
+        "name": "Bat",
+        "group": "Animals & creatures",
+        "aliases": [
+          "bat",
+          "bats"
+        ],
+        "color": "purple",
+        "features": "Large pointed ears, wings, and embroidered fangs"
+      },
+      "octopus": {
+        "name": "Octopus",
+        "group": "Animals & creatures",
+        "aliases": [
+          "octopus",
+          "octopuses",
+          "octopi"
+        ],
+        "color": "coral",
+        "features": "Rounded mantle and eight hanging tentacles",
+        "standalone": true
+      },
+      "capybara": {
+        "name": "Capybara",
+        "group": "Animals & creatures",
+        "aliases": [
+          "capybara",
+          "capybaras",
+          "capy",
+          "capys"
+        ],
+        "color": "brown",
+        "features": "Rounded ears and a long blunt muzzle"
+      },
+      "jackalope": {
+        "name": "Jackalope",
+        "group": "Mythic creatures",
+        "aliases": [
+          "jackalope",
+          "jackalopes"
+        ],
+        "color": "tan",
+        "features": "Long ears, two soft antlers, and a short tail"
+      },
+      "kitsune": {
+        "name": "Kitsune",
+        "group": "Mythic creatures",
+        "aliases": [
+          "kitsune",
+          "kitsunes"
+        ],
+        "color": "orange",
+        "features": "Fox ears, muzzle, and three display tails"
+      },
+      "gargoyle": {
+        "name": "Gargoyle",
+        "group": "Mythic creatures",
+        "aliases": [
+          "gargoyle",
+          "gargoyles"
+        ],
+        "color": "gray",
+        "features": "Pointed ears, horns, wings, and a tapered tail"
+      },
+      "manticore": {
+        "name": "Manticore",
+        "group": "Mythic creatures",
+        "aliases": [
+          "manticore",
+          "manticores"
+        ],
+        "color": "mustard",
+        "features": "Lion face, mane, wings, and a soft stinger tail"
+      },
+      "sphinx": {
+        "name": "Sphinx",
+        "group": "Mythic creatures",
+        "aliases": [
+          "sphinx",
+          "sphinxes"
+        ],
+        "color": "gold",
+        "features": "Lion face, mane, wings, and a long tail"
+      },
+      "mothman": {
+        "name": "Mothman",
+        "group": "Mythic creatures",
+        "aliases": [
+          "mothman",
+          "mothmen"
+        ],
+        "color": "black",
+        "features": "Antennae, large eye patches, and broad moth wings"
+      },
+      "hedgehog": {
+        "name": "Hedgehog",
+        "group": "Animals & creatures",
+        "aliases": [
+          "hedgehog",
+          "hedgehogs",
+          "hedgie",
+          "hedgies"
+        ],
+        "color": "brown",
+        "features": "Small ears, muzzle, and a soft quill cape"
+      },
+      "giraffe": {
+        "name": "Giraffe",
+        "group": "Animals & creatures",
+        "aliases": [
+          "giraffe",
+          "giraffes"
+        ],
+        "color": "mustard",
+        "features": "Long neck, ears, muzzle, and paired ossicones"
+      },
+      "platypus": {
+        "name": "Platypus",
+        "group": "Animals & creatures",
+        "aliases": [
+          "platypus",
+          "platypuses",
+          "platypi"
+        ],
+        "color": "brown",
+        "features": "A broad soft bill and flat paddle tail"
+      },
+      "crocodile": {
+        "name": "Crocodile",
+        "group": "Animals & creatures",
+        "aliases": [
+          "crocodile",
+          "crocodiles",
+          "alligator",
+          "alligators",
+          "gator",
+          "gators",
+          "croc",
+          "crocs"
+        ],
+        "color": "green",
+        "features": "Long soft snout, tapered tail, and back scutes"
+      },
+      "snail": {
+        "name": "Snail",
+        "group": "Animals & creatures",
+        "aliases": [
+          "snail",
+          "snails"
+        ],
+        "color": "sage",
+        "features": "Spiral-marked shell and two soft eye stalks"
+      },
+      "chicken": {
+        "name": "Chicken",
+        "group": "Animals & creatures",
+        "aliases": [
+          "chicken",
+          "chickens",
+          "hen",
+          "hens",
+          "rooster",
+          "roosters",
+          "chick",
+          "chicks"
+        ],
+        "color": "white",
+        "features": "Beak, comb, wings, and three tail feathers"
+      },
+      "emu": {
+        "name": "Emu",
+        "group": "Animals & creatures",
+        "aliases": [
+          "emu",
+          "emus"
+        ],
+        "color": "brown",
+        "features": "Long open neck, broad beak, tiny side wings, and a shaped crown plume"
+      },
+      "kiwi": {
+        "name": "Kiwi bird",
+        "group": "Animals & creatures",
+        "aliases": [
+          "kiwi bird",
+          "kiwi birds",
+          "kiwi",
+          "kiwis"
+        ],
+        "color": "brown",
+        "features": "Long curved beak, tiny side wings, and two flat three-toed feet"
+      },
+      "satyr": {
+        "name": "Satyr / faun",
+        "group": "Fantasy folk",
+        "aliases": [
+          "satyr",
+          "satyrs",
+          "faun",
+          "fauns"
+        ],
+        "color": "tan",
+        "features": "Pointed ears, curled horns, hooves, and a short tail"
+      },
+      "harpy": {
+        "name": "Harpy / birdfolk",
+        "group": "Fantasy folk",
+        "aliases": [
+          "harpy",
+          "harpies",
+          "birdfolk",
+          "bird folk",
+          "bird person",
+          "bird people"
+        ],
+        "color": "brown",
+        "features": "Beak, crown crest, broad wings, and tail feathers"
+      },
+      "lizardfolk": {
+        "name": "Lizardfolk",
+        "group": "Fantasy folk",
+        "aliases": [
+          "lizardfolk",
+          "lizard folk",
+          "lizard person",
+          "lizard people",
+          "lizard"
+        ],
+        "color": "green",
+        "features": "Long snout, dorsal crest, and tapered tail"
+      },
+      "tree-spirit": {
+        "name": "Tree spirit",
+        "group": "Mythic creatures",
+        "aliases": [
+          "tree spirit",
+          "tree spirits",
+          "forest spirit",
+          "forest spirits",
+          "forest guardian",
+          "forest guardians",
+          "woodling",
+          "woodlings"
+        ],
+        "color": "brown",
+        "features": "Branch antlers, leafy collar, bark marks, and root feet"
+      },
+      "stone-golem": {
+        "name": "Stone golem",
+        "group": "Fantasy constructs",
+        "aliases": [
+          "stone golem",
+          "stone golems",
+          "rock golem",
+          "rock golems",
+          "golem",
+          "golems"
+        ],
+        "color": "gray",
+        "features": "Heavy brow, shoulder stones, and broad soft fists"
+      },
+      "automaton": {
+        "name": "Clockwork automaton",
+        "group": "Fantasy constructs",
+        "aliases": [
+          "clockwork automaton",
+          "clockwork automata",
+          "automaton",
+          "automatons",
+          "clockwork doll",
+          "wind up robot",
+          "wind-up robot",
+          "robot",
+          "robots"
+        ],
+        "color": "brown",
+        "features": "Chest gear, shoulder caps, and a soft wind-up key"
+      },
+      "basilisk": {
+        "name": "Basilisk",
+        "group": "Mythic creatures",
+        "aliases": [
+          "basilisk",
+          "basilisks"
+        ],
+        "color": "green",
+        "features": "Coiled lower body, crown crest, and three back spikes"
+      },
+      "catfolk": {
+        "name": "Catfolk hero",
+        "group": "Anime-inspired fantasy",
+        "aliases": [
+          "catfolk",
+          "catfolks",
+          "cat folk",
+          "nekomimi",
+          "cat eared hero",
+          "cat eared heroes"
+        ],
+        "color": "peach",
+        "features": "Pointed cat ears, a long tail, and a shaped side-swept fringe"
+      },
+      "moon-spirit": {
+        "name": "Moon spirit",
+        "group": "Anime-inspired fantasy",
+        "aliases": [
+          "moon spirit",
+          "moon spirits",
+          "lunar spirit",
+          "lunar spirits",
+          "moon guardian",
+          "moon guardians"
+        ],
+        "color": "lavender",
+        "features": "A soft crescent crest, star mantle, and embroidered moon marks"
+      },
+      "living-chest": {
+        "name": "Living chest",
+        "group": "Fantasy constructs",
+        "aliases": [
+          "living chest",
+          "living chests",
+          "treasure chest creature",
+          "treasure chest creatures",
+          "mimic",
+          "mimics"
+        ],
+        "color": "brown",
+        "features": "Rounded chest body, hinged soft lid, teeth, and tongue",
+        "standalone": true
+      },
+      "red-panda": {
+        "name": "Red panda",
+        "group": "Prototype templates",
+        "aliases": [
+          "red panda",
+          "red pandas"
+        ],
+        "color": "ginger",
+        "features": "Face patches, four paws, and a striped tail",
+        "standalone": true
+      },
+      "sheep": {
+        "name": "Sheep",
+        "group": "Prototype templates",
+        "aliases": [
+          "sheep",
+          "lamb"
+        ],
+        "color": "cream",
+        "features": "Rounded ears, soft hooves, and optional surface-crochet fleece",
+        "standalone": true
+      },
+      "duck": {
+        "name": "Duck",
+        "group": "Prototype templates",
+        "aliases": [
+          "duck",
+          "ducks",
+          "duckling"
+        ],
+        "color": "yellow",
+        "features": "Broad bill, shaped wings, and webbed feet",
+        "standalone": true
+      },
+      "seal": {
+        "name": "Seal",
+        "group": "Prototype templates",
+        "aliases": [
+          "seal",
+          "seals"
+        ],
+        "color": "gray",
+        "features": "Rounded body, front flippers, paired rear flippers, and muzzle",
+        "standalone": true
+      },
+      "mushroom-creature": {
+        "name": "Mushroom creature",
+        "group": "Prototype templates",
+        "aliases": [
+          "mushroom creature",
+          "mushroom creatures",
+          "mushroom sprite"
+        ],
+        "color": "cream",
+        "features": "Separate stem body, broad cap, and flat spots",
+        "standalone": true
+      },
+      "spider": {
+        "name": "Spider",
+        "group": "Prototype templates",
+        "aliases": [
+          "spider",
+          "spiders"
+        ],
+        "color": "purple",
+        "features": "Eight flexible legs with individually numbered attachments",
+        "standalone": true
+      }
+    },
+    "PROTOTYPES": {
+      "red-panda": {
+        "name": "Red panda",
+        "group": "Prototype templates",
+        "aliases": [
+          "red panda",
+          "red pandas"
+        ],
+        "color": "ginger",
+        "features": "Face patches, four paws, and a striped tail",
+        "standalone": true
+      },
+      "sheep": {
+        "name": "Sheep",
+        "group": "Prototype templates",
+        "aliases": [
+          "sheep",
+          "lamb"
+        ],
+        "color": "cream",
+        "features": "Rounded ears, soft hooves, and optional surface-crochet fleece",
+        "standalone": true
+      },
+      "duck": {
+        "name": "Duck",
+        "group": "Prototype templates",
+        "aliases": [
+          "duck",
+          "ducks",
+          "duckling"
+        ],
+        "color": "yellow",
+        "features": "Broad bill, shaped wings, and webbed feet",
+        "standalone": true
+      },
+      "seal": {
+        "name": "Seal",
+        "group": "Prototype templates",
+        "aliases": [
+          "seal",
+          "seals"
+        ],
+        "color": "gray",
+        "features": "Rounded body, front flippers, paired rear flippers, and muzzle",
+        "standalone": true
+      },
+      "mushroom-creature": {
+        "name": "Mushroom creature",
+        "group": "Prototype templates",
+        "aliases": [
+          "mushroom creature",
+          "mushroom creatures",
+          "mushroom sprite"
+        ],
+        "color": "cream",
+        "features": "Separate stem body, broad cap, and flat spots",
+        "standalone": true
+      },
+      "spider": {
+        "name": "Spider",
+        "group": "Prototype templates",
+        "aliases": [
+          "spider",
+          "spiders"
+        ],
+        "color": "purple",
+        "features": "Eight flexible legs with individually numbered attachments",
+        "standalone": true
+      }
+    },
+    "FANTASY_META": {
+      "mermaid": {
+        "name": "Mermaid",
+        "summary": "Tail and two fins replace the legs"
+      },
+      "fairy": {
+        "name": "Fairy",
+        "summary": "Two pairs of delicate wings"
+      },
+      "dragon": {
+        "name": "Dragon",
+        "summary": "Wings, horns, and a tapered tail"
+      },
+      "unicorn": {
+        "name": "Unicorn",
+        "summary": "Horn and embroidered mane"
+      },
+      "angel": {
+        "name": "Angel",
+        "summary": "Feather-like wings and a soft halo"
+      },
+      "demon": {
+        "name": "Demon",
+        "summary": "Horns, bat-like wings, and a tapered tail"
+      },
+      "phoenix": {
+        "name": "Phoenix",
+        "summary": "Firebird wings, crest, and tail plumes"
+      },
+      "pegasus": {
+        "name": "Pegasus",
+        "summary": "A pair of broad feather-like wings"
+      },
+      "griffin": {
+        "name": "Griffin",
+        "summary": "Eagle beak and a pair of broad wings"
+      },
+      "aquatic": {
+        "name": "Aquatic",
+        "summary": "Side fins and a dorsal fin"
+      },
+      "mushroom": {
+        "name": "Mushroom",
+        "summary": "A rounded cap worn over the crown"
+      }
+    },
+    "ROLE_META": {
+      "ninja": {
+        "name": "Ninja",
+        "summary": "Tunic, headband, and face mask",
+        "color": "black"
+      },
+      "knight": {
+        "name": "Knight",
+        "summary": "Helmet, shield, and soft sword",
+        "color": "silver"
+      },
+      "wizard": {
+        "name": "Wizard",
+        "summary": "Pointed hat and soft wand",
+        "color": "purple"
+      },
+      "barbarian": {
+        "name": "Barbarian",
+        "summary": "Wide belt and soft battle axe",
+        "color": "brown"
+      },
+      "bard": {
+        "name": "Bard",
+        "summary": "Sash and soft lute",
+        "color": "purple"
+      },
+      "cleric": {
+        "name": "Cleric",
+        "summary": "Stole and round medallion",
+        "color": "white"
+      },
+      "druid": {
+        "name": "Druid",
+        "summary": "Leaf collar and soft staff",
+        "color": "sage"
+      },
+      "fighter": {
+        "name": "Fighter",
+        "summary": "Helmet, shield, and soft sword",
+        "color": "gray"
+      },
+      "monk": {
+        "name": "Monk",
+        "summary": "Sash, headband, and wrist wraps",
+        "color": "orange"
+      },
+      "paladin": {
+        "name": "Paladin",
+        "summary": "Helm, shield, and soft hammer",
+        "color": "gold"
+      },
+      "ranger": {
+        "name": "Ranger",
+        "summary": "Hood and soft quiver",
+        "color": "green"
+      },
+      "rogue": {
+        "name": "Rogue",
+        "summary": "Hood, belt, and soft dagger",
+        "color": "black"
+      },
+      "sorcerer": {
+        "name": "Sorcerer",
+        "summary": "Shoulder mantle and magic orb",
+        "color": "red"
+      },
+      "warlock": {
+        "name": "Warlock",
+        "summary": "Hood and soft spellbook",
+        "color": "purple"
+      },
+      "pirate": {
+        "name": "Pirate",
+        "summary": "Tricorn hat, eye patch, and sash",
+        "color": "navy",
+        "aliases": [
+          "pirate",
+          "pirates",
+          "corsair",
+          "corsairs"
+        ]
+      },
+      "witch": {
+        "name": "Witch",
+        "summary": "Crooked hat and soft broom",
+        "color": "black",
+        "aliases": [
+          "witch",
+          "witches"
+        ]
+      },
+      "artificer": {
+        "name": "Artificer",
+        "summary": "Goggles, tool belt, and soft wrench",
+        "color": "brown",
+        "aliases": [
+          "artificer",
+          "artificers",
+          "inventor",
+          "inventors"
+        ]
+      },
+      "samurai": {
+        "name": "Samurai",
+        "summary": "Soft helmet, sash, and sword",
+        "color": "red",
+        "aliases": [
+          "samurai"
+        ]
+      },
+      "chef": {
+        "name": "Chef",
+        "summary": "Toque, apron, and soft spoon",
+        "color": "white",
+        "aliases": [
+          "chef",
+          "chefs",
+          "cook",
+          "cooks"
+        ]
+      },
+      "astronaut": {
+        "name": "Astronaut",
+        "summary": "Helmet hood, chest panel, and backpack",
+        "color": "silver",
+        "aliases": [
+          "astronaut",
+          "astronauts"
+        ]
+      },
+      "royal": {
+        "name": "Royal",
+        "summary": "Soft crown and short cape",
+        "color": "purple",
+        "aliases": [
+          "royal",
+          "royals",
+          "king",
+          "kings",
+          "queen",
+          "queens",
+          "prince",
+          "princes",
+          "princess",
+          "princesses"
+        ]
+      },
+      "explorer": {
+        "name": "Explorer",
+        "summary": "Brim cap, backpack, and binoculars",
+        "color": "green",
+        "aliases": [
+          "explorer",
+          "explorers",
+          "adventurer",
+          "adventurers"
+        ]
+      },
+      "magical-guardian": {
+        "name": "Magical guardian",
+        "summary": "Ribbon mantle, star brooch, and soft star wand",
+        "color": "pink",
+        "aliases": [
+          "magical guardian",
+          "magical guardians",
+          "magical hero",
+          "magical heroes",
+          "sparkle hero",
+          "sparkle heroes"
+        ]
+      },
+      "demon-hunter": {
+        "name": "Demon hunter",
+        "summary": "Long split coat, belt, and soft moon blade",
+        "color": "navy",
+        "aliases": [
+          "demon hunter",
+          "demon hunters",
+          "night hunter",
+          "night hunters",
+          "fiend hunter",
+          "fiend hunters"
+        ]
+      },
+      "spirit-swordsman": {
+        "name": "Spirit swordsman",
+        "summary": "Layered sash, charm panel, and soft spirit blade",
+        "color": "teal",
+        "aliases": [
+          "spirit swordsman",
+          "spirit swordsmen",
+          "spirit warrior",
+          "spirit warriors",
+          "spectral swordsman",
+          "spectral swordsmen"
+        ]
+      },
+      "shrine-guardian": {
+        "name": "Shrine guardian",
+        "summary": "Layered shrine sash, two charm panels, and a soft staff",
+        "color": "red",
+        "aliases": [
+          "shrine guardian",
+          "shrine guardians",
+          "shrine keeper",
+          "shrine keepers",
+          "temple guardian",
+          "temple guardians"
+        ]
+      }
+    },
+    "ACCESSORY_META": {
+      "round-glasses": {
+        "name": "Round glasses",
+        "summary": "Soft round frames across the eye line",
+        "slot": "face",
+        "kind": "glasses",
+        "aliases": [
+          "round glasses",
+          "round spectacles"
+        ],
+        "color": "black"
+      },
+      "square-glasses": {
+        "name": "Square glasses",
+        "summary": "Soft square frames across the eye line",
+        "slot": "face",
+        "kind": "glasses",
+        "aliases": [
+          "square glasses",
+          "square spectacles"
+        ],
+        "color": "black"
+      },
+      "half-moon-glasses": {
+        "name": "Half-moon glasses",
+        "summary": "Low half-moon reading frames",
+        "slot": "face",
+        "kind": "glasses",
+        "aliases": [
+          "half moon glasses",
+          "half-moon glasses",
+          "reading glasses"
+        ],
+        "color": "gold"
+      },
+      "monocle": {
+        "name": "Monocle",
+        "summary": "One soft round lens frame with no loose chain",
+        "slot": "face",
+        "kind": "glasses",
+        "aliases": [
+          "monocle"
+        ],
+        "color": "gold"
+      },
+      "beanie": {
+        "name": "Beanie",
+        "summary": "A close-fitting soft cap",
+        "slot": "head",
+        "kind": "flexible-hat",
+        "aliases": [
+          "beanie",
+          "beanie hat"
+        ],
+        "color": "purple"
+      },
+      "beret": {
+        "name": "Beret",
+        "summary": "A soft flat-topped beret",
+        "slot": "head",
+        "kind": "flexible-hat",
+        "aliases": [
+          "beret"
+        ],
+        "color": "red"
+      },
+      "bucket-hat": {
+        "name": "Bucket hat",
+        "summary": "A soft crown with a short brim",
+        "slot": "head",
+        "kind": "full-hat",
+        "aliases": [
+          "bucket hat"
+        ],
+        "color": "sage"
+      },
+      "sun-hat": {
+        "name": "Sun hat",
+        "summary": "A soft crown with a wide flexible brim",
+        "slot": "head",
+        "kind": "full-hat",
+        "aliases": [
+          "sun hat",
+          "sunhat"
+        ],
+        "color": "mustard"
+      },
+      "top-hat": {
+        "name": "Top hat",
+        "summary": "A tall soft crown and flat brim",
+        "slot": "head",
+        "kind": "full-hat",
+        "aliases": [
+          "top hat",
+          "topper"
+        ],
+        "color": "black"
+      },
+      "bonnet": {
+        "name": "Bonnet",
+        "summary": "A soft fitted bonnet with a secure chin band",
+        "slot": "head",
+        "kind": "flexible-hat",
+        "aliases": [
+          "bonnet"
+        ],
+        "color": "pink"
+      },
+      "flower-crown": {
+        "name": "Flower crown",
+        "summary": "A soft headband with embroidered flowers",
+        "slot": "head",
+        "kind": "band",
+        "aliases": [
+          "flower crown",
+          "floral crown"
+        ],
+        "color": "green"
+      },
+      "leaf-headband": {
+        "name": "Leaf headband",
+        "summary": "A slim band with surface-crochet leaves",
+        "slot": "head",
+        "kind": "band",
+        "aliases": [
+          "leaf headband",
+          "leafy headband"
+        ],
+        "color": "green"
+      },
+      "star-headband": {
+        "name": "Star headband",
+        "summary": "A slim band with a flat soft star",
+        "slot": "head",
+        "kind": "band",
+        "aliases": [
+          "star headband",
+          "star band"
+        ],
+        "color": "gold"
+      },
+      "feather-clip": {
+        "name": "Feather clip",
+        "summary": "A soft feather-shaped side accent",
+        "slot": "head",
+        "kind": "feather",
+        "aliases": [
+          "feather clip",
+          "feather accessory",
+          "soft feather"
+        ],
+        "color": "teal"
+      },
+      "scarf": {
+        "name": "Plain scarf",
+        "summary": "A short soft scarf secured to the body",
+        "slot": "neck",
+        "kind": "neckwear",
+        "aliases": [
+          "plain scarf",
+          "scarf"
+        ],
+        "color": "teal"
+      },
+      "striped-scarf": {
+        "name": "Striped scarf",
+        "summary": "A short scarf with surface-crochet stripes",
+        "slot": "neck",
+        "kind": "neckwear",
+        "aliases": [
+          "striped scarf"
+        ],
+        "color": "red"
+      },
+      "kerchief": {
+        "name": "Kerchief",
+        "summary": "A flat neck kerchief with no loose ties",
+        "slot": "neck",
+        "kind": "neckwear",
+        "aliases": [
+          "kerchief",
+          "neckerchief"
+        ],
+        "color": "navy"
+      },
+      "bow-tie": {
+        "name": "Bow tie",
+        "summary": "A small flat bow secured at the neck",
+        "slot": "neck",
+        "kind": "neckwear",
+        "aliases": [
+          "bow tie",
+          "bowtie"
+        ],
+        "color": "red"
+      }
+    },
+    "WING_STYLES": [
+      "fairy",
+      "dragon",
+      "angel",
+      "demon",
+      "phoenix",
+      "pegasus",
+      "griffin"
+    ],
+    "WINGED_BASES": [
+      "dragon",
+      "cthulhu",
+      "imp",
+      "owl",
+      "phoenix",
+      "pegasus",
+      "griffin",
+      "pigasus",
+      "bee",
+      "bat",
+      "gargoyle",
+      "manticore",
+      "sphinx",
+      "mothman",
+      "chicken",
+      "harpy",
+      "tengu",
+      "shadow-fiend"
+    ],
+    "STANDALONE": [
+      "whale",
+      "ball",
+      "ghost",
+      "slime",
+      "jellyfish",
+      "narwhal",
+      "octopus",
+      "living-chest",
+      "red-panda",
+      "sheep",
+      "duck",
+      "seal",
+      "mushroom-creature",
+      "spider"
+    ]
+  }
+}

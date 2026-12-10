@@ -1,0 +1,7 @@
+[
+  {
+    "file": "src/engine/12-text-and-api.js",
+    "before": "const api={prepareConstructionOrder,PROTOTYPES,VERSION,BASES,FANTASIES,ROLES,ACCESSORIES,COLORS,PART_COLOR_KEYS,MONSTERS,EXPANDED_BASES,FANTASY_META,ROLE_META,ACCESSORY_META,WING_STYLES,WINGED_BASES,STANDALONE,RETIRED_BASES,REDUNDANT_TRAITS,allowedFantasies,catalogFantasies,catalogBaseKeys,allowedRoles,allowedAccessories,accessoryCompatibility,parsePrompt,recipe,generate,validatePattern,applyConstruction,toText,convert,roundLine,transitionRound,makePiece,makeRectangle,makeShapedRows};",
+    "after": "const api={prepareConstructionOrder,PROTOTYPES,VERSION,BASES,FANTASIES,ROLES,ACCESSORIES,COLORS,PART_COLOR_KEYS,MONSTERS,EXPANDED_BASES,FANTASY_META,ROLE_META,ACCESSORY_META,WING_STYLES,WINGED_BASES,STANDALONE,RETIRED_BASES,REDUNDANT_TRAITS,SINGLE_PART_CATALOG,SINGLE_PART_ALIASES,RETIRED_SINGLE_PARTS,singlePartKey,singlePartCatalogKeys,singlePartByKey,allowedFantasies,catalogFantasies,catalogBaseKeys,allowedRoles,allowedAccessories,accessoryCompatibility,parsePrompt,recipe,generate,validatePattern,applyConstruction,toText,convert,roundLine,transitionRound,makePiece,makeRectangle,makeShapedRows};"
+  }
+]

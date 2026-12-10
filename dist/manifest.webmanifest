@@ -1,0 +1,18 @@
+{
+  "name": "StitchCraft Studio",
+  "short_name": "StitchCraft",
+  "description": "Offline amigurumi pattern studio with PDF import, project progress and backups.",
+  "start_url": "./StitchCraft.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf4",
+  "theme_color": "#654878",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

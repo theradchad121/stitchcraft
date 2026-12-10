@@ -1,0 +1,171 @@
+# Quality Review — December 2026
+
+This review checks two things: how pleasant the app is to use, and how good the
+crochet pattern output is for the object it claims to make. Each item has a
+number, a priority, and a status. I implement the items in order and record the
+check for each one.
+
+Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
+
+| Item | Status | Result |
+| --- | --- | --- |
+| Q1 | Verified | Save and attach are blocked for an unreachable typed length. |
+| Q2 | Verified | Edited guided projects are excluded and explained. |
+| Q3 | Verified | Attach preview shows length, rows, stitches and allowance. |
+| Q4 | Verified | Quantity adds the matching rounds, yarn and piece totals. |
+| Q5 | Verified | Duplicate assembly removal counts only added parts. |
+| Q6 | Verified | Custom parts keep their identity in Change. |
+| Q7 | Partial | Single-part text is clearer. Main engine text stays frozen by parity. |
+| Q8 | Verified | Materials show the overall stitch total. |
+| Q9 | Verified | `main` resolves to the real color in yarn totals. |
+| Q10 | Verified | Classic app and setup page use iPhone safe areas. |
+| Q11 | Verified | Update reload asks first; failed checks refresh offline status. |
+| Q12 | Verified | Bare repository navigation falls back to the cached index. |
+| Q13 | Verified | `dist/iphone` and a Pages workflow ship the installable app. |
+| Q14 | Verified | Small redundancies and stale counts are fixed. |
+
+## Pattern quality
+
+### Q1 — Block an unreachable typed length before save or attach
+
+**Priority:** High  
+**Where:** `src/studio/single-parts.js`  
+**Problem:** A typed length that cannot be reached shows a warning, but **Save to
+Part library** and **Save a project copy** still work. The saved name can say
+“12 cm target” while the pattern reports a different height.  
+**Change:** Disable both actions and reject them in code with the closest height.
+Keep the request-preview rule consistent.  
+**Check:** Studio single-part tests and the browser Single-parts checks.
+
+### Q2 — Do not attach parts to a personally edited guided project
+
+**Priority:** High  
+**Where:** `src/studio/single-parts.js`, guided attach target list  
+**Problem:** A guided project with personal text is offered as a target. The copy
+then uses the edited text, so the added part and its progress are invisible.  
+**Change:** Leave edited guided projects out of the target list and explain why.  
+**Check:** Browser guided attach checks.
+
+### Q3 — Show the full part plan before attaching
+
+**Priority:** High  
+**Where:** `src/studio/single-parts.js`, attach preview  
+**Problem:** The preview shows gauge and yarn, but not the requested length, row
+count, stitch total or yarn allowance. A maker cannot check the output first.  
+**Change:** Add the target length, rows, stitches and allowance to the preview.  
+**Check:** Browser attach preview text.
+
+### Q4 — Represent quantity above one in a guided copy
+
+**Priority:** High  
+**Where:** `src/studio/single-parts.js`, `src/ui/18-guided-companion.js`  
+**Problem:** A pair of legs adds one piece, one round sequence and one leg of yarn,
+while the notes say quantity 2.  
+**Change:** Add one guided piece and one make step for each physical part. Use the
+same quantity for totals, yarn and progress.  
+**Check:** Browser guided attach/change/remove checks with quantity 2.
+
+### Q5 — Remove the correct duplicate assembly block
+
+**Priority:** High  
+**Where:** `src/ui/18-guided-companion.js`, `removeAddedPartData`  
+**Problem:** The assembly block is found by counting earlier pieces of the same
+name, including original pieces. Adding a second head after an original head can
+leave the added block behind.  
+**Change:** Count only earlier added pieces.  
+**Check:** Browser change/remove/restore check.
+
+### Q6 — Do not silently replace a custom part on Change
+
+**Priority:** Medium  
+**Where:** `src/ui/18-guided-companion.js`, `changeAddedPart`  
+**Problem:** The Change dialog lists built-in parts only. A custom part opens with
+the first built-in part selected, so saving replaces it without a custom choice.  
+**Change:** Show the custom part as the selected option and keep its name,
+category and shape. Disable Change with a clear note if it cannot be edited
+safely.  
+**Check:** Browser added-part check.
+
+### Q7 — Make text output readable and honest
+
+**Priority:** High  
+**Where:** `src/engine/12-text-and-api.js`  
+**Problem:** Text says `worsted yarn` and internal size keys, and it always lists
+stuffing, even for flat pieces. It also omits a total stitch count.  
+**Change:** Single-part text now uses the readable yarn and size labels and adds an
+overall stitch total. The shared engine text stays unchanged because the frozen
+parity gate hashes every preserved pattern text.  
+**Check:** Studio single-part tests and the preservation gate.
+
+### Q8 — Show per-color yarn and one stitch total in the app
+
+**Priority:** Medium  
+**Where:** `src/ui/01-core-rendering.js`  
+**Problem:** Materials show the palette and total allowance, but not the
+per-color allowance that text output already has. There is no single stitch
+total.  
+**Change:** Add a short per-color list and `N stitches in total` to the materials
+section.  
+**Check:** Browser guided and generated-pattern checks.
+
+### Q9 — Normalize `main` in per-color yarn totals
+
+**Priority:** Medium  
+**Where:** `src/studio/single-parts.js`, `refreshGuidedTotals`  
+**Problem:** Older or imported pieces can store `main` as the color. The list can
+show `main` instead of the real color.  
+**Change:** Resolve `main` to `pattern.spec.main` before grouping.  
+**Check:** Studio single-part tests.
+
+## Everyday use and iPhone
+
+### Q10 — Respect iPhone safe areas
+
+**Priority:** High  
+**Where:** `src/styles/1-app.css`, `src/iphone/setup.html`  
+**Problem:** The iPhone build uses `viewport-fit=cover`, but the classic top bar,
+main content and setup page do not pad for the notch, rounded corners or home
+indicator.  
+**Change:** Add `env(safe-area-inset-*)` spacing without changing desktop layout.  
+**Check:** iPhone shell/browser check and CSS review.
+
+### Q11 — Make update actions safer
+
+**Priority:** Medium  
+**Where:** `src/iphone/mobile.js`  
+**Problem:** **Apply downloaded update** reloads with one tap. A failed update
+check does not refresh the offline status.  
+**Change:** Ask for confirmation before reload and recheck offline status after a
+failed update check.  
+**Check:** Build and syntax check; no physical iPhone test.
+
+### Q12 — Make offline navigation work at a bare repository URL
+
+**Priority:** High  
+**Where:** `src/iphone/sw.js`, `src/pwa/sw.js`  
+**Problem:** `/repo` and `/repo/` can be treated differently. A navigation request
+can miss the cached index page.  
+**Change:** Normalize the path and fall back to the cached index for navigation.  
+**Check:** Service-worker build and browser PWA checks.
+
+### Q13 — Ship the iPhone bundle with the repository
+
+**Priority:** High  
+**Where:** `scripts/build-iphone.cjs`, `.gitignore`, GitHub Pages workflow  
+**Problem:** The iPhone bundle is written to ignored `test-artifacts/`, so a push
+does not include the installable app.  
+**Change:** Write the bundle to tracked `dist/iphone` and add a Pages workflow.
+`--out` still supports another folder.  
+**Check:** Build, inspect tracked files, and confirm the Pages artifact path.
+
+## Cleanup
+
+### Q14 — Remove small redundancies and stale counts
+
+**Priority:** Low  
+**Where:** `README.md`, `src/ui/18-guided-companion.js`  
+**Problem:** README says 110 Studio checks but the suite has 111. The size lookup
+uses an identity map, and two finishing-index rewriters duplicate logic.  
+**Change:** Update the count, use the existing size check, and merge the index
+rewriters.  
+**Check:** Studio browser suite and `npm test`.

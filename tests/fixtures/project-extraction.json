@@ -1,0 +1,42 @@
+[
+  {
+    "file": "ui/03-storage-and-projects.js",
+    "before": "function titleOf(r){return typeof r.name==='string'&&r.name.trim()?r.name.trim():typeof r.pattern?.title==='string'?r.pattern.title:'Recovered project';}",
+    "after": "function titleOf(r){return projectService.title(r);}"
+  },
+  {
+    "file": "ui/03-storage-and-projects.js",
+    "before": "platform.storage.setItem(STORE,JSON.stringify({schemaVersion:2,library:next,currentId:active?.id||null,workspace}))",
+    "after": "projectService.writeStore(STORE,next,active,workspace)"
+  },
+  {
+    "file": "ui/03-storage-and-projects.js",
+    "before": "const i=library.findIndex(r=>r.id===current.id);if(i<0)library.unshift(structuredClone(current));else library[i]=structuredClone(current);",
+    "after": "library=projectService.upsert(library,current);"
+  },
+  {
+    "file": "ui/04-working-and-library.js",
+    "before": " const copy=structuredClone(current);copy.id=uid();copy.name=titleOf(current)+' (copy)';copy.checked=[];delete copy.pairReviews;delete copy.progressPhotos;delete copy.guideChecks;delete copy.sampleReview;delete copy.roundNotes;copy.componentProgress={};copy.finishingChecks={};copy.piecePairs=(copy.piecePairs||[]).map(p=>({...p,applied:{}}));delete copy.stitchCounters;delete copy.readiness;delete copy.workStep;copy.updatedAt=platform.clock.iso();",
+    "after": " const copy=projectService.duplicate(current);"
+  },
+  {
+    "file": "ui/04-working-and-library.js",
+    "before": "function revisionSnapshot(){return {name:current.name||'',notes:current.notes||'',edited:current.edited||null,projectStatus:current.projectStatus||'planned',checked:[...current.checked],componentProgress:structuredClone(current.componentProgress||{}),workStep:current.workStep||null};}",
+    "after": "function revisionSnapshot(){return projectService.snapshot(current);}"
+  },
+  {
+    "file": "ui/04-working-and-library.js",
+    "before": "function checkpoint(label,force=false){if(!current||current.legacy||readOnly)return;const revisions=Array.isArray(current.revisions)?current.revisions:[],now=platform.clock.now();if(!force&&revisions[0]?.label===label&&now-new Date(revisions[0].at).getTime()<30000)return;current.revisions=[{id:uid(),at:platform.clock.iso(),label,state:revisionSnapshot()},...revisions].slice(0,10);}",
+    "after": "function checkpoint(label,force=false){if(!current||current.legacy||readOnly)return;current.revisions=projectService.revisions(current,label,force);}"
+  },
+  {
+    "file": "ui/11-notebook-and-restore.js",
+    "before": "const {data}=pendingRestore,imported=pendingRestore.records.map(r=>structuredClone(r)),ids=new Set(library.map(r=>r.id));let active=current;for(const r of imported){const old=r.id;if(ids.has(r.id))r.id=uid();ids.add(r.id);if(old===data.currentId)active=r;}const next=[...imported,...library],oldWorkspace=workspace;workspace=mergeWorkspace(workspace,data.workspace);",
+    "after": "const {data}=pendingRestore,plan=projectService.prepareImport({library,current,records:pendingRestore.records,currentId:data.currentId,workspace,incomingWorkspace:data.workspace}),next=plan.library,active=plan.current,imported=next.slice(0,plan.count),oldWorkspace=workspace;workspace=plan.workspace;"
+  },
+  {
+    "file": "ui/01-core-rendering.js",
+    "before": "const legacyCodec=createLegacyCodec(E,platform);",
+    "after": "const legacyCodec=createLegacyCodec(E,platform);\nconst projectService=createProjectService({runtime:platform,codec:legacyCodec});"
+  }
+]

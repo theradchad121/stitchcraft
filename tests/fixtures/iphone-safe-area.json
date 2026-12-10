@@ -1,0 +1,10 @@
+[
+  {
+    "after": "@media(max-width:720px){.topbar{min-height:72px;padding:calc(16px + env(safe-area-inset-top)) calc(5% + env(safe-area-inset-right)) 16px calc(5% + env(safe-area-inset-left))}",
+    "before": "@media(max-width:720px){.topbar{min-height:72px;padding:16px 5%}"
+  },
+  {
+    "after": "main{padding:28px calc(5% + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(5% + env(safe-area-inset-left))}",
+    "before": "main{padding:28px 5% 0}"
+  }
+]

@@ -1,0 +1,23 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const context={};vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../src/platform/runtime.js'),'utf8'),context);
+const create=context.createStitchRuntime;
+const checks=[];
+function test(name,fn){fn();checks.push(name);}
+const entries=new Map(),calls=[];
+const store={getItem(key){assert.equal(this,store);calls.push(['read',key]);return entries.get(key)??null;},setItem(key,value){assert.equal(this,store);calls.push(['write',key,value]);entries.set(key,value);}};
+const runtime=create({storage:()=>store,now:()=>1700000000000,randomUUID:()=>'test-id'});
+test('missing values remain null',()=>assert.equal(runtime.storage.getItem('missing'),null));
+test('raw strings round trip without parsing or normalization',()=>{for(const raw of ['{broken','',JSON.stringify({unknown:{nested:['café','🧶']}})]){runtime.storage.setItem('stitchcraft.projects.v2',raw);assert.equal(runtime.storage.getItem('stitchcraft.projects.v2'),raw);}});
+test('writes do not rename keys or touch other keys',()=>{runtime.storage.setItem('stitchcraft.library.v1','old');runtime.storage.setItem('stitchcraft.builderDraft','draft');assert.equal(entries.get('stitchcraft.library.v1'),'old');assert.equal(entries.get('stitchcraft.builderDraft'),'draft');assert.equal(entries.size,3);});
+test('storage provider resolves lazily',()=>{let reads=0;const blocked=create({storage:()=>{reads++;throw new Error('blocked');}});assert.equal(reads,0);assert.throws(()=>blocked.storage.getItem('key'),/blocked/);assert.equal(reads,1);});
+test('provider and operation failures propagate unchanged',()=>{const failure=new Error('quota');const failing=create({storage:()=>({getItem(){throw failure;},setItem(){throw failure;}})});assert.throws(()=>failing.storage.getItem('key'),e=>e===failure);assert.throws(()=>failing.storage.setItem('key','new'),e=>e===failure);});
+test('no implicit retries or partial replacement on failed write',()=>{let attempts=0;const failing=create({storage:()=>({setItem(){attempts++;throw new Error('full');}})});assert.throws(()=>failing.storage.setItem('stitchcraft.library.v1','replacement'),/full/);assert.equal(attempts,1);assert.equal(entries.get('stitchcraft.library.v1'),'old');});
+test('browser methods can change after adapter creation',()=>{let backing=store;const dynamic=create({storage:()=>backing});backing={getItem(){return 'replacement backend';}};assert.equal(dynamic.storage.getItem('x'),'replacement backend');});
+test('clock uses injected epoch and ISO representation',()=>{assert.equal(runtime.clock.now(),1700000000000);assert.equal(runtime.clock.iso(),'2023-11-14T22:13:20.000Z');});
+test('clock re-evaluates provider for each operation',()=>{let epoch=0;const clock=create({now:()=>epoch}).clock;assert.equal(clock.now(),0);epoch=1000;assert.equal(clock.iso(),'1970-01-01T00:00:01.000Z');});
+test('UUID provider wins without calling fallback sources',()=>{const ids=create({randomUUID:()=>'uuid',now:()=>{throw Error('unexpected');},random:()=>{throw Error('unexpected');}}).ids;assert.equal(ids.next(),'uuid');});
+test('UUID unavailable retains original fallback format',()=>{const ids=create({randomUUID:()=>undefined,now:()=>12345,random:()=>0.5}).ids;assert.equal(ids.next(),'12345-i');});
+test('runtime interfaces are immutable and omit destructive operations',()=>{assert.ok(Object.isFrozen(runtime));for(const key of ['storage','clock','ids'])assert.ok(Object.isFrozen(runtime[key]));assert.equal(runtime.storage.clear,undefined);assert.equal(runtime.storage.removeItem,undefined);});
+test('no application UI accesses ambient storage/time/ID sources',()=>{for(const name of fs.readdirSync(path.join(__dirname,'../src/ui'))){const text=fs.readFileSync(path.join(__dirname,'../src/ui',name),'utf8');assert.ok(!/\blocalStorage\s*\.|Date\.now\(|new Date\(\)|crypto\?*\.|Math\.random\(/.test(text),name);}});
+fs.writeFileSync(path.join(__dirname,'../docs/runtime-test-results.json'),JSON.stringify({status:'passed',checks},null,2)+'\n');
+console.log(`PASS: ${checks.length} runtime boundary checks`);

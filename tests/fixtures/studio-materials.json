@@ -1,0 +1,6 @@
+[
+  {
+    "after": "<div><b>Planning allowance</b>${esc(p.yarnEstimate)} total; extra for details</div><div><b>Stitch total</b>${esc(checks.totalStitches)} stitches in ${esc(checks.rows)} ${checks.rows===1?'step':'steps'}</div><div><b>Tools</b>",
+    "before": "<div><b>Planning allowance</b>${esc(p.yarnEstimate)} total; extra for details</div><div><b>Tools</b>"
+  }
+]

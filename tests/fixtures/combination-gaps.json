@@ -1,0 +1,7 @@
+[
+  {
+    "file": "src/engine/05-prompt-parser.js",
+    "before": "!(f==='demon'&&roleMatches.includes('demon-hunter'))&&matchWord(p,[f,f+'s'",
+    "after": "!(f==='demon'&&roleMatches.includes('demon-hunter')&&(p.match(/\\bdemons?\\b/g)||[]).length<2)&&matchWord(p,[f,f+'s'"
+  }
+]

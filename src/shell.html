@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#654878">
+  <title>StitchCraft - Amigurumi studio</title>
+  <meta name="description" content="Turn a simple amigurumi idea into a crochet pattern. Free local generation, checked stitch counts, and round-by-round progress.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23654878'/%3E%3Cpath d='M9 10c0 9 14 3 14 12M9 16c0 9 14 3 14 12M9 4c0 9 14 3 14 12' stroke='%23fff8ef' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+  <style>@@STITCHCRAFT_STYLE_1@@</style>
+<style>@@STITCHCRAFT_STYLE_2@@</style><style>@@STITCHCRAFT_STYLE_3@@</style><style>@@STITCHCRAFT_STYLE_4@@</style><style>@@STITCHCRAFT_STYLE_5@@</style><style>@@STITCHCRAFT_STYLE_6@@</style><style>@@STITCHCRAFT_STYLE_7@@</style></head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="brandmark" aria-hidden="true">S</span>StitchCraft<span class="brand-sub">AMIGURUMI STUDIO</span></a>
+  <div class="top-actions"><span class="free-label">Offline. No AI required.</span><button id="library-button" class="quiet">My patterns <span id="saved-count">0</span></button></div>
+</header>
+<main>
+  <div class="page-heading">
+    <div><p class="eyebrow">FROM A LITTLE IDEA TO A LITTLE FRIEND</p><h1>What will you make?</h1><p>Describe your amigurumi or build it entirely with the manual controls.</p></div>
+    <span class="edition">THE AMIGURUMI EDITION <span>01</span></span>
+  </div>
+  <div class="workspace">
+    <aside class="composer">
+      <form id="generator">
+        <div class="section-label"><span>01</span><h2>Your idea</h2></div>
+        <label>Design source<select id="design-mode"><option value="prompt">Use prompt</option><option value="manual">Use manual controls</option></select></label><p id="preview-status" class="sr-only" role="status"></p><label for="prompt" class="sr-only">Describe your amigurumi</label>
+        <textarea id="prompt" maxlength="600" rows="4" placeholder="A lavender cat mermaid with a teal tail.">A small lavender cat mermaid with a teal tail</textarea>
+        <p class="hint">The prompt is optional. Type an idea, or leave it blank and use Build a combination below.</p>
+        <div class="examples" aria-label="Example prompts">
+          <button type="button" data-example="A pink axolotl">Axolotl</button>
+          <button type="button" data-example="A gray raccoon pirate with a navy outfit">Raccoon pirate</button>
+          <button type="button" data-example="An orange kitsune witch">Kitsune witch</button>
+          <button type="button" data-example="A black mothman astronaut">Mothman astronaut</button>
+          <button type="button" data-example="A coral octopus with purple tentacles">Octopus</button>
+          <button type="button" data-example="A brown emu explorer with round glasses">Emu explorer</button>
+          <button type="button" data-example="A green kappa shrine guardian">Kappa guardian</button>
+          <button type="button" data-example="A purple shadow fiend spirit swordsman">Shadow swordsman</button>
+        </div>
+        <div id="design-preview" class="design-preview"></div>
+        <details class="builder-details" open>
+          <summary>Build a combination</summary>
+          <div class="form-grid">
+            <label>Base character<select id="base-builder"></select></label>
+            <label>Mythical trait<select id="fantasy-builder"></select></label>
+            <label>Class / outfit<select id="role-builder"></select></label>
+          </div>
+          <fieldset class="accessory-builder">
+            <legend>Accessories</legend>
+            <p class="hint">Choose up to one for each area. Fit notes update with your character and outfit.</p>
+            <div class="accessory-grid">
+              <label>Face<select id="accessory-face-builder"></select><span id="accessory-face-status" class="accessory-status is-empty" aria-live="polite">No face accessory selected.</span></label>
+              <label>Head<select id="accessory-head-builder"></select><span id="accessory-head-status" class="accessory-status is-empty" aria-live="polite">No head accessory selected.</span></label>
+              <label>Neck<select id="accessory-neck-builder"></select><span id="accessory-neck-status" class="accessory-status is-empty" aria-live="polite">No neck accessory selected.</span></label>
+            </div>
+          </fieldset>
+          <button type="button" id="use-combination" class="quiet" aria-describedby="builder-status">Use manual combination</button>
+          <p id="builder-counts" class="hint">Choose from 99 bases, 11 mythical traits, 26 outfits, and 18 accessories. Standalone shapes keep their own simple construction.</p>
+          <p id="builder-status" class="hint" aria-live="polite"></p>
+        </details>
+        <section class="visualizer-card" aria-labelledby="visualizer-title">
+          <div class="visualizer-heading"><div><p class="eyebrow">LIVE CONCEPT PREVIEW</p><h3 id="visualizer-title">See your amigurumi</h3></div><button type="button" id="reset-part-colors" class="text-button">Reset colors</button></div>
+          <div id="character-visualizer" class="character-visualizer"></div>
+          <details class="color-customizer" open>
+            <summary>Color the parts</summary>
+            <p class="hint">Set yarn colors by part, then choose Generate pattern to carry them into the instructions and yarn list.</p>
+            <div id="part-color-controls" class="part-color-controls"></div>
+          </details>
+          <p class="visualizer-note">Concept preview only. Crochet shape, scale, and placement still need a physical prototype.</p>
+        </section>
+        <details class="builder-details">
+          <summary>Explore the character catalog</summary>
+          <p id="catalog-stats" class="catalog-stats"></p>
+          <label class="catalog-search">Search the catalog<input id="catalog-search" type="search" placeholder="Try axolotl, pirate, or scarf."></label>
+          <div class="catalog-tabs" role="tablist" aria-label="Character catalog">
+            <button id="catalog-base-tab" type="button" role="tab" aria-selected="true" aria-controls="catalog-base-panel" data-catalog-tab="base">Bases</button>
+            <button id="catalog-fantasy-tab" type="button" role="tab" aria-selected="false" aria-controls="catalog-fantasy-panel" data-catalog-tab="fantasy" tabindex="-1">Traits</button>
+            <button id="catalog-role-tab" type="button" role="tab" aria-selected="false" aria-controls="catalog-role-panel" data-catalog-tab="role" tabindex="-1">Outfits</button>
+            <button id="catalog-accessory-tab" type="button" role="tab" aria-selected="false" aria-controls="catalog-accessory-panel" data-catalog-tab="accessory" tabindex="-1">Accessories</button>
+          </div>
+          <p id="catalog-results" class="hint" aria-live="polite"></p>
+          <section id="catalog-base-panel" class="catalog-section" role="tabpanel" aria-labelledby="catalog-base-tab"><div id="base-library" class="catalog-grid"></div></section>
+          <section id="catalog-fantasy-panel" class="catalog-section" role="tabpanel" aria-labelledby="catalog-fantasy-tab" hidden><div id="fantasy-library" class="catalog-grid"></div></section>
+          <section id="catalog-role-panel" class="catalog-section" role="tabpanel" aria-labelledby="catalog-role-tab" hidden><div id="role-library" class="catalog-grid"></div></section>
+          <section id="catalog-accessory-panel" class="catalog-section" role="tabpanel" aria-labelledby="catalog-accessory-tab" hidden><div id="accessory-library" class="catalog-grid"></div></section>
+        </details>
+        <div class="divider"></div>
+        <details class="builder-details" open><summary>Body templates & yarn palettes</summary>
+<label>Body style<select id="body-style"><option value="default">Default construction</option><option value="round">Round / chubby prototype</option><option value="upright">Upright doll prototype</option><option value="long">Long-bodied prototype</option></select></label>
+<p id="template-hint" class="hint">Alternate body templates are available for the six prototype bases.</p>
+<label class="inline-check"><input id="fleece-texture" type="checkbox">Optional surface-crochet fleece finish (sheep)</label>
+<label>Saved yarn palette<select id="yarn-palette"><option value="">Choose a palette…</option></select></label>
+<p id="palette-info" class="hint"></p>
+<div class="project-actions"><button id="palette-save" type="button" class="quiet">Save current colors</button><button id="palette-apply" type="button" class="quiet">Apply palette</button><button id="palette-delete" type="button" class="quiet">Delete palette</button></div>
+</details>
+<div class="section-label"><span>02</span><h2>Make it yours</h2></div>
+        <div class="form-grid">
+          <label>Size<select id="size"><option value="auto">From my prompt</option><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label>
+          <label>Yarn weight<select id="yarn"><option value="dk">DK / light</option><option value="worsted" selected>Worsted / medium</option><option value="bulky">Bulky</option></select></label>
+          <label>Hook (mm)<input id="hook" type="number" min="1" max="12" step="0.25" value="3.5" required></label>
+          <label>Terminology<select id="terms"><option value="US">US terms</option><option value="UK">UK terms</option></select></label>
+        </div>
+        <fieldset class="construction-picker">
+          <legend>Construction</legend>
+          <label><input type="radio" name="construction" value="standard" checked><span><b>Standard sew</b><small>Traditional yarn-needle assembly.</small></span></label>
+          <label><input type="radio" name="construction" value="limited-sew"><span><b>Limited sew</b><small>Up to one main seam; other parts hook-joined.</small></span></label>
+          <label><input type="radio" name="construction" value="no-sew"><span><b>No-sew · crochet joins</b><small>Join in marked rounds or through an open host.</small></span></label>
+        </fieldset>
+        <p id="construction-status" class="hint" aria-live="polite">Standard sew uses separate pieces for flexible placement.</p>
+        <details class="gauge-details">
+          <summary>Gauge & measurement units</summary>
+          <p class="hint">Crochet a swatch with your chosen yarn and hook. Count stitches and rounds across 10 cm. Snug fabric keeps stuffing inside.</p>
+          <div class="form-grid">
+            <label>Stitches / 10 cm<input id="gauge" type="number" min="8" max="60" step="0.5" value="20" required></label>
+            <label>Rounds / 10 cm<input id="row-gauge" type="number" min="8" max="80" step="0.5" value="22" required></label>
+            <label>Display units<select id="units"><option value="cm">Centimeters</option><option value="in">Inches</option></select></label>
+          </div>
+          <p class="hint">Defaults are planning assumptions. Displayed diameter uses stitch gauge. Round gauge does not determine the displayed diameter or guarantee finished height.</p>
+        </details>
+        <button class="primary generate" type="submit">Create my pattern <span aria-hidden="true">&rarr;</span></button>
+        <div id="error" class="error" role="alert" hidden></div>
+        <p class="privacy-note">Made in your browser. Your prompts stay here.</p>
+      </form>
+      <div class="scope-note"><h3>A growing fantasy pattern workshop.</h3><p>Combine animals, fantasy folk, original anime-inspired heroes, creatures, mythical features, outfits, and wearable accessories. Stitch counts, fitted headwear openings, matching neck rings, and measured attachment widths are checked; every design still needs a crochet test.</p><button id="help-button" class="text-button">What can my prompt include?</button></div>
+    </aside>
+    <section class="pattern-panel" aria-label="Your crochet pattern">
+      <div class="pattern-toolbar"><span class="eyebrow">YOUR PATTERN</span><div><button id="save-button" class="quiet">Save</button><button id="edit-button" class="quiet">Edit</button><button id="download-button" class="quiet">Export instructions</button><button id="print-button" class="quiet">Print / PDF</button></div></div>
+      <section id="resume-panel" class="project-tools" hidden><button id="resume-project" class="primary">Resume crochet</button><span id="resume-caption" class="hint"></span></section><section id="project-tools" class="project-tools" hidden><label>Project name<input id="project-name" maxlength="100"></label><details><summary>Project notes · yarn, hook & adjustments</summary><label class="sr-only" for="project-notes">Project notes</label><textarea id="project-notes" rows="4" maxlength="20000" placeholder="Yarn brand, colors, hook changes, stuffing, recipient…"></textarea></details><label>Project status<select id="project-status"><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="finished">Finished</option><option value="archived">Archived</option></select></label><div class="project-actions"><button id="duplicate-project" class="quiet">Duplicate project</button><button id="history-button" class="quiet">Recent revisions</button><button id="select-print" class="quiet">Print options</button><button id="working-mode" class="quiet" aria-pressed="false">Start crochet mode</button></div></section><section id="component-panel" class="project-tools" hidden></section><section id="diagram-panel" class="project-tools" hidden></section><section id="work-panel" class="work-panel" hidden aria-label="Crochet working mode"></section><div id="pattern"><div class="pattern-cover"><span class="tag">EXAMPLE PROJECT</span><h2>The lavender cat mermaid</h2><p>A soft little friend, one round at a time.</p><div class="cover-metrics"><div><b>Small</b><span>size</span></div><div><b>US</b><span>terminology</span></div><div><b>9 pieces</b><span>to assemble</span></div></div></div><p class="loading-note">Create a pattern to start making.</p></div>
+    </section>
+  </div>
+  <footer><span>Made for the joy of making. <a href="StitchCraft.html" download>Download offline app</a></span><span id="offline-status">Free generator &middot; No account required</span></footer>
+</main>
+<dialog id="library-dialog"><div class="dialog-heading"><h2>My patterns</h2><button class="quiet" data-close="library-dialog" aria-label="Close saved patterns">Close</button></div><p class="hint">Every created pattern is saved here automatically. Export a JSON backup to restore projects, edits, progress, and builder settings in another browser. Keep this HTML file for offline use.</p><p><button id="backup-export" class="quiet">Export backup</button> <button id="backup-import" class="quiet">Import backup</button><input id="backup-file" type="file" accept=".json,application/json" hidden></p><label>Search projects<input id="project-search" type="search" placeholder="Search names, designs, or notes"></label><p id="library-results" class="hint" role="status"></p><label>Status<select id="library-filter"><option value="all">All projects</option><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="finished">Finished</option><option value="archived">Archived</option></select></label><p id="backup-status" class="hint"></p><button id="undo-delete" class="quiet" hidden>Restore last deleted project</button><button id="empty-trash" class="quiet" hidden>Clear deleted projects</button><div id="library-list"></div></dialog>
+<dialog id="edit-dialog"><div class="dialog-heading"><h2>Edit your pattern</h2><button class="quiet" data-close="edit-dialog">Cancel</button></div><p class="hint">Editing makes a personal text version. Automatic stitch checks and round tracking apply only to the generated version.</p><label for="editor" class="sr-only">Pattern text</label><textarea id="editor" rows="20"></textarea><button id="apply-edit" class="primary">Use edited version</button></dialog>
+<dialog id="help-dialog">
+  <div class="dialog-heading"><h2>Build an amigurumi idea</h2><button class="quiet" data-close="help-dialog">Close</button></div>
+  <p id="help-counts">The catalog includes 99 bases, 11 mythical traits, 26 outfits, and 18 accessories.</p>
+  <p><b>The prompt is optional.</b> Leave it blank and generate from the manual base, trait, outfit, accessory, and color controls whenever you prefer.</p>
+  <p><b>Choose one base character.</b> Browse animals, fantasy folk, creatures, and constructs. New additions include emus, kiwi birds, oni, tengu, kappa, shadow demons, catfolk heroes, and moon spirits.</p>
+  <p><b>Add one mythical trait.</b> Choose mermaid, fairy, dragon, unicorn, angel, demon, phoenix, pegasus, griffin, aquatic, or mushroom features.</p>
+  <p><b>Add one class or outfit.</b> Choices include magical guardian, demon hunter, spirit swordsman, and shrine guardian outfits alongside pirate, witch, artificer, samurai, chef, astronaut, royal, explorer, and the original fantasy classes.</p>
+  <p><b>Add accessories.</b> Choose up to one face, head, and neck accessory. The builder labels each choice Fits, Adjusted, or Unavailable and explains the fit. Adjusted headwear includes one measured chain-opening round, a framing round worked into those chains, and a reinforcement round—or a fitted split band—when ears, horns, or similar features cross the crown.</p>
+  <p><b>Preview and color it.</b> The live concept visualizer shows the selected silhouette, feature, outfit, and accessories. Open Color the parts to set yarn colors for the body, details, wings, tail, shell, outfit, and each selected accessory. These colors carry into the generated component list and planning allowance.</p>
+  <p>Try "fluffy elf ranger with round glasses", "kiwi bird magical guardian", "oni demon hunter", or "cat mermaid". Theme words such as fluffy, cozy, happy, fierce, and whimsical are accepted, while pose and eye-shape requests explain how to finish those details manually. A prompt supports one body color and one targeted accent; use Color the parts for a larger palette.</p>
+  <p><b>Choose a construction style.</b> Standard sews matching neck rings and each component’s complete attachment edge. Limited sew keeps one main neck seam and hook-joins every other part while the receiving area is accessible. No-sew prepares smaller components first, works them directly into marked rounds of a closed host as it is crocheted, and uses accessible hook joins for open hosts before stuffing and closure.</p>
+  <p>Use one base, up to one mythical trait, one outfit, and one accessory per area. Detailed anatomy, complex colorwork, poses, and exact measurements remain outside this version. Unrecognized requests stop with an explanation.</p>
+  <p>These are original modular constructions inspired by broad fantasy, anime storytelling archetypes, and beginner-amigurumi categories. They do not reproduce branded characters or published patterns.</p>
+  <p>All designs are <b>not yet crochet-tested</b>. Their stitch arithmetic is checked; their physical fit and proportions need a prototype.</p>
+  <p><a href="https://www.craftyarncouncil.com/standards/crochet-abbreviations" target="_blank" rel="noreferrer">Crochet abbreviation reference &middot; Craft Yarn Council</a></p>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="palette-dialog"><div class="dialog-heading"><h2>Save yarn palette</h2><button class="quiet" data-close="palette-dialog">Cancel</button></div><label>Palette name<input id="palette-name" maxlength="80"></label><label>Yarn brand / range<input id="palette-brand" maxlength="150"></label><p class="hint">Name each yarn shade so the colors match your real supplies. Saving creates a new palette.</p><div id="palette-shades"></div><button id="palette-confirm" class="primary">Save palette</button></dialog>
+<dialog id="history-dialog"><div class="dialog-heading"><h2>Recent revisions</h2><button class="quiet" data-close="history-dialog">Close</button></div><p class="hint">Up to 10 snapshots of project details and personal edits. Crochet instructions are kept with the project; these snapshots restore names, notes, edits, status, and progress. Nearby typing changes are grouped.</p><div id="history-list"></div></dialog>
+<dialog id="print-dialog"><div class="dialog-heading"><h2>Print options</h2><button class="quiet" data-close="print-dialog">Cancel</button></div><label class="inline-check"><input id="print-prep" type="checkbox" checked>Materials, gauge, and preparation</label><label class="inline-check"><input id="print-assembly" type="checkbox" checked>Assembly instructions and connection map</label><label class="inline-check"><input id="print-notes" type="checkbox" checked>Project notes</label><p>Components to include</p><div id="print-pieces"></div><button id="print-selected" class="primary">Print selected content</button></dialog><section id="print-output" hidden></section>
+<script>@@STITCHCRAFT_ENGINE@@</script><script>@@STITCHCRAFT_UI@@</script></body>
+</html>

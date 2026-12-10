@@ -1,0 +1,30 @@
+[
+  {
+    "after": "<span class=\"instruction\">${esc(StitchCraftStyle.formatRow(r.text,r.count))}</span>",
+    "before": "<span class=\"instruction\">${esc(r.text)}</span><span class=\"count\" title=\"${esc(r.count)} stitches\">${esc(r.count)} st</span>"
+  },
+  {
+    "after": "<div class=\"work-instruction\" role=\"status\">'+esc(StitchCraftStyle.formatRow(row.text,row.count))+'</div>",
+    "before": "<div class=\"work-instruction\" role=\"status\">'+esc(row.text)+'<br><b>'+row.count+' stitches</b></div>"
+  },
+  {
+    "after": "esc(StitchCraftStyle.formatRow(r.text,r.count))+'</div>",
+    "before": "esc(r.text)+' ['+r.count+' sts]</div>"
+  },
+  {
+    "after": "esc(row?(row.before?row.before+' ':'')+StitchCraftStyle.formatRow(row.text,row.count):a.text)",
+    "before": "esc(row?(row.before?row.before+' ':'')+row.text+' ['+row.count+' stitches]':a.text)"
+  },
+  {
+    "after": "return 'Repeat group: '+StitchCraftStyle.formatInstruction('('+match[1]+') × '+times+'.',row.count)+'.",
+    "before": "return 'Repeat group: '+match[1]+' × '+times+'."
+  },
+  {
+    "after": "return 'Repeat: '+StitchCraftStyle.formatInstruction('('+match[1]+') × '+times+'.',row.count)+' · '",
+    "before": "return 'Repeat: '+match[1]+' × '+times+' · '"
+  },
+  {
+    "after": "for(const piece of current.pattern.pieces)for(const row of piece.rows){const instruction=StitchCraftStyle.formatRow(row.text,row.count);if((piece.name+' '+piece.color+' '+row.text+' '+instruction+' '+(row.before||'')).toLowerCase().includes(query))results.push({piece:piece.id,round:row.number,label:piece.name+' · '+(piece.mode==='row'?'Row ':'Round ')+row.number+': '+instruction});}",
+    "before": "for(const piece of current.pattern.pieces)for(const row of piece.rows)if((piece.name+' '+piece.color+' '+row.text+' '+(row.before||'')).toLowerCase().includes(query))results.push({piece:piece.id,round:row.number,label:piece.name+' · '+(piece.mode==='row'?'Row ':'Round ')+row.number+': '+row.text});"
+  }
+]

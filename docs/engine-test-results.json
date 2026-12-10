@@ -1,0 +1,9 @@
+{
+  "cases": 5532,
+  "generated": 5532,
+  "legacyRejections": [],
+  "equivalence": true,
+  "independentAssertions": "passed",
+  "pigChecks": 64,
+  "gapChecks": 431
+}

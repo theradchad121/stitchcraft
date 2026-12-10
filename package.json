@@ -1,0 +1,23 @@
+{
+  "name": "stitchcraft-studio",
+  "version": "2.8.0",
+  "private": true,
+  "description": "Offline StitchCraft studio with preserved generator, PDF/OCR parts and mixed builds",
+  "scripts": {
+    "build": "node scripts/build.cjs && node scripts/build-iphone.cjs",
+    "test": "node scripts/build.cjs && node scripts/write-parts-catalog.cjs --check && node tests/preservation.cjs && node tests/runtime.cjs && node tests/legacy-codec.cjs && node tests/project-service.cjs && node tests/engine.cjs && node tests/studio-model.cjs && node tests/studio-tools.cjs && node tests/studio-combine.cjs && node tests/studio-single-parts.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:combine": "node scripts/build.cjs && node tests/studio-combine.cjs",
+    "test:parts": "node scripts/build.cjs && node scripts/write-parts-catalog.cjs --check && node tests/studio-single-parts.cjs",
+    "inventory": "node scripts/inspect.cjs",
+    "dev": "node scripts/serve.cjs",
+    "test:studio": "node tests/studio.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "pdf-lib": "1.17.1",
+    "playwright": "1.62.1"
+  }
+}

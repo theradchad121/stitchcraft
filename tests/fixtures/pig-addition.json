@@ -1,0 +1,27 @@
+[
+  {
+    "file": "src/engine/02-catalog-creatures.js",
+    "before": "",
+    "after": "\n pig:{name:'Pig',group:'Animals & creatures',aliases:['pig','pigs','piglet','piglets','hog','hogs','swine'],color:'pink',features:'Floppy ears, a soft snout, two soft hooves, and a curly tail'},"
+  },
+  {
+    "file": "src/engine/05-prompt-parser.js",
+    "before": "'pigasus','minotaur','tiefling','dragonborn','cow','deer','raccoon','otter','axolotl','jackalope','kitsune','gargoyle','manticore','sphinx','platypus','crocodile','chicken','satyr','harpy','lizardfolk','basilisk','catfolk','shadow-fiend'].includes(type)",
+    "after": "'pig','pigasus','minotaur','tiefling','dragonborn','cow','deer','raccoon','otter','axolotl','jackalope','kitsune','gargoyle','manticore','sphinx','platypus','crocodile','chicken','satyr','harpy','lizardfolk','basilisk','catfolk','shadow-fiend'].includes(type)"
+  },
+  {
+    "file": "src/engine/03-compatibility.js",
+    "before": "'bunny','dog'",
+    "after": "'bunny','pig','dog'"
+  },
+  {
+    "file": "src/ui/02-preview-and-builder.js",
+    "before": "'griffin','pigasus','minotaur','tiefling','dragonborn','cow','deer','raccoon','otter','axolotl','jackalope','kitsune','gargoyle','manticore','sphinx','platypus','crocodile','chicken','satyr','harpy','lizardfolk','basilisk','catfolk','shadow-fiend']);",
+    "after": "'griffin','pig','pigasus','minotaur','tiefling','dragonborn','cow','deer','raccoon','otter','axolotl','jackalope','kitsune','gargoyle','manticore','sphinx','platypus','crocodile','chicken','satyr','harpy','lizardfolk','basilisk','catfolk','shadow-fiend']);"
+  },
+  {
+    "file": "src/engine/11-generation.js",
+    "before": " if(spec.type==='lizardfolk'){",
+    "after": " if(spec.type==='pig'){\n  const pigFantasyTail=isMermaid||['dragon','demon','phoenix','griffin'].includes(spec.fantasy),pigBeak=['phoenix','griffin'].includes(spec.fantasy);\n  for(let i=1;i<=2;i++)add('ear'+i,'Floppy pig ear '+i,smallMax,1,{close:false,edge:'fold',color:spec.main,attachment:{host:'head',zone:'head-side',placement:'flattened against the side of the head and angled slightly forward',span:smallMax/2,partEdge:'end',interface:'folded-base',coverage:'full'}});\n  if(spec.role!=='ninja'&&!pigBeak)add('muzzle','Pig snout',smallMax,1,{close:false,edge:'open',stuffing:'light',color:partColors.details||'rose',attachment:{host:'head',zone:'face-lower',placement:'centered below the eyes',span:smallMax,partEdge:'end',interface:'open-rim',coverage:'full'}});\n  if(!isMermaid)for(let i=1;i<=2;i++)add('pig-hoof'+i,'Soft pig hoof '+i,limbMax,1,{close:false,edge:'fold',stuffing:'light',color:'chocolate',attachment:{host:'leg'+i,zone:'foot',placement:'centered on the end of leg '+i,span:limbMax/2,partEdge:'end',interface:'folded-base',coverage:'full'}});\n  if(!pigFantasyTail)add('animal-tail','Curly pig tail',limbMax,Math.max(2,k-3),{stuffing:'light',color:animalTailColor});\n  const pigTailCopy=isMermaid?'The mermaid tail replaces the hooves and curly pig tail.':spec.fantasy==='phoenix'?'The phoenix plumes form the tail; keep the pig silhouette clear around it.':spec.fantasy==='griffin'?'The griffin adds no separate tail.':pigFantasyTail?'The chosen mythical trait supplies the tail; keep the pig silhouette clear around it.':'Sew the base of the curly tail low on the back, then bend the soft length into a loose curl and secure it with one matching tack.';\n  assembly.push((roundHeadwearPlanned?'Leave the two folded ear bases unattached and follow the fitted headwear step, which assigns each base to an opening or an outside-rim position.':'Pin each flattened ear base to the side of the head and sew all '+(smallMax/2)+' paired base positions.')+' '+(spec.role==='ninja'?'Keep the lower face clear for the ninja mask.':pigBeak?'Keep the lower face clear for the beak.':'Lightly stuff the snout, sew its complete '+smallMax+'-stitch open rim below the eyes, and embroider two small nostrils.')+' '+(isMermaid?'':'Attach one folded hoof to each leg end and add two short surface stitches to suggest the toes.')+' '+pigTailCopy);\n }\n if(spec.type==='lizardfolk'){"
+  }
+]

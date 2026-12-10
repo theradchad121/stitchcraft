@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "checks": [
+    "missing values remain null",
+    "raw strings round trip without parsing or normalization",
+    "writes do not rename keys or touch other keys",
+    "storage provider resolves lazily",
+    "provider and operation failures propagate unchanged",
+    "no implicit retries or partial replacement on failed write",
+    "browser methods can change after adapter creation",
+    "clock uses injected epoch and ISO representation",
+    "clock re-evaluates provider for each operation",
+    "UUID provider wins without calling fallback sources",
+    "UUID unavailable retains original fallback format",
+    "runtime interfaces are immutable and omit destructive operations",
+    "no application UI accesses ambient storage/time/ID sources"
+  ]
+}

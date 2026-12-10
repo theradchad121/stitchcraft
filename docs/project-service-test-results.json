@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "checks": [
+    "title keeps trimming and fallback behavior",
+    "new save prepends a cloned project without changing the caller library",
+    "saving existing ID replaces only that position",
+    "duplicate has new identity and preserves instructions, notes, history and unknown data",
+    "duplicate resets all legacy progress fields and pair application flags",
+    "revision snapshot preserves the original bounded field set and deep copies progress",
+    "same-label revisions coalesce for less than 30 seconds",
+    "revision boundary at 30 seconds records a new snapshot",
+    "forced or differently labelled revisions are not coalesced",
+    "revision history retains the latest ten",
+    "import remaps collisions with existing and earlier imported records",
+    "import without a matching active ID retains current project",
+    "empty import preserves library and active selection",
+    "failed workspace merge does not mutate projects or perform writes",
+    "project plans and snapshots do not write storage",
+    "store writes one unchanged schema-2 envelope",
+    "empty active project serializes as null",
+    "quota failure propagates without mutating source state",
+    "serialization failure never reaches storage"
+  ]
+}

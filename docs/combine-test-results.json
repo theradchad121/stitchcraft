@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "checks": [
+    "every extra layer builds a valid engine attachment graph",
+    "conflict options are actually disabled in the builder UI",
+    "metadata compatibility blocks held, tail, wing and back conflicts",
+    "pattern-level conflicts are also blocked after a base has been generated",
+    "layer colour, hand and scale options reach the generated pieces",
+    "finish plans record their scope and target pieces",
+    "every curated preset generates a valid combination",
+    "a preset named for a prop selects and generates that prop",
+    "user combination presets export, validate and merge without overwriting",
+    "saved presets rename, duplicate, update in place and copy as text",
+    "every finish works in standard and no-sew construction",
+    "combined extras and finish validate and survive JSON save/reopen",
+    "remixing a project keeps matching progress and drops removed-layer rows",
+    "remixing resets progress for a piece whose instructions changed",
+    "neck and head accessories block or adjust extra layers",
+    "copy-all selects only the extra combination pieces",
+    "finish-only plans use finish-specific targets and fit guidance",
+    "a no-sew finish save/reopen keeps its construction mode"
+  ]
+}
