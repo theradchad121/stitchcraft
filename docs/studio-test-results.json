@@ -124,6 +124,7 @@
     "iPhone help button and dialog Close are at least 44 px in every state",
     "iPhone brand, setup and install links are 44 px with unchanged text",
     "iPhone Daily Undo and restore Cancel are 44 px with unchanged containers",
+    "iPhone reminder buttons and restore builder label are 44 px with unchanged containers",
     "recent searches are reusable",
     "large libraries stay responsive for Parts, Projects, filtering and global search",
     "second tab cannot write Studio records",
