@@ -35,6 +35,7 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q24 | Verified | The iPhone crochet work screen has 31 targets in its open state, all 44 (27 work + 3 project + 1 readiness); preferences 35 and readiness 64 are all 44; Q20–Q23 geometry remains. |
 | Q25 | Verified | The iPhone Technique guide has 13 dialog targets, 13 contextual help targets and a 44 px entry, all 44; the 13/13/13/0 dialog states and Q20–Q24 geometry remain. |
 | Q26 | Verified | The iPhone help button and dialog Close are 44; the dialog has exactly 2 controls (Close and the 47 px link), the 352×820 box and Q20–Q25 geometry remain. |
+| Q27 | Verified | The iPhone brand, setup and install links are 44; their widths, text sizes, topbar 77, footer 103 and install panel 493 remain unchanged, with Q20–Q26 geometry intact. |
 
 ## Pattern quality
 
@@ -434,10 +435,10 @@ frozen output stay unchanged.
 raises it; the daily “Undo” is 40 px; the “Technique guide” was 40 px at Q22 and
 Q25 now raises it; the Yarn &
 gauge notebook was 40 px at Q22 and Q23 now raises its entry and dialog; the
-brand, iPhone setup and install-panel links measure 36, 16 and 19 px; the
-physical iPhone test remains a test gap. These are single secondary tools or
-links, not the saved-pattern and backup path. The My patterns and Technique sets
-are closed; Q26 later closes help.
+brand, iPhone setup and install-panel links measure 36, 16 and 19 px until Q27
+raises them; the physical iPhone test remains a test gap. These are single
+secondary tools or links, not the saved-pattern and backup path. The My patterns
+and Technique sets are closed; Q26 later closes help; Q27 later closes the links.
 
 ### Q23 — Raise the Yarn & gauge notebook entry and dialog
 
@@ -496,9 +497,9 @@ frozen output stay unchanged.
 12 buttons at 40 px and a 42 px left-handed label; Q24 chose the larger work
 screen; Q25 later closes the Technique set at 14; the restore review Cancel is
 40 px; the brand, iPhone setup and install-panel links measure 36, 16 and 19
-px; the physical iPhone test remains a test gap. The notebook set is closed.
-Q24 instead found and fixed the larger work screen; Q25 closes the Technique
-set; Q26 later closes help.
+px until Q27 raises them; the physical iPhone test remains a test gap. The
+notebook set is closed. Q24 instead found and fixed the larger work screen; Q25
+closes the Technique set; Q26 later closes help; Q27 later closes the links.
 
 ### Q24 — Raise the crochet work screen targets
 
@@ -564,13 +565,14 @@ had 50 of 64. The Q20–Q23 checks, the shared desktop file and the frozen outpu
 stay unchanged.  
 **Still open after Q24:** Q25 now raises the Technique guide, which then had 14
 targets under (entry 40, 12 buttons 40 and the 42 px left-handed label); the
-help surface is 2 (button 21 and Close 40) until Q26 raises it; the daily Undo
-is 40; the restore review Cancel is 40; the brand, iPhone setup and install-panel links are 36, 16
-and 19; the three native radio glyphs are 16 inside 62 px labels; the
+help surface is 2 (button 21 and Close 40) until Q26 raises it; Q27 now raises
+the brand, setup and install links; the daily Undo
+is 40; the restore review Cancel is 40; the three native radio glyphs are 16
+inside 62 px labels; the
 import-review builder label is 26 px around its 20 px glyph; the physical iPhone
 test remains a test gap; the desktop has 33 px controls. The work screen set is
-closed. Q25 follows the Technique set; Q26 now raises the help surface; the
-three links, the restore Cancel and Undo remain; the final cleanup pass waits.
+closed. Q25 follows the Technique set; Q26 now raises the help surface; Q27 now
+raises the links; the restore Cancel and Undo remain; the final cleanup pass waits.
 
 ### Q25 — Raise the Technique guide and contextual help targets
 
@@ -630,13 +632,13 @@ roots. It runs as “iPhone Technique guide and contextual help targets are at
 least 44 px in every state” in `tests/studio.cjs`; the suite then had 124 checks.
 The Q20–Q24 checks, the shared desktop file and the frozen output stay
 unchanged.  
-**Still open:** Q26 now raises the help surface; the daily Undo is 40; the
-restore review Cancel is 40; the brand, iPhone setup and install-panel links are
-36, 16 and 19; the three native radio glyphs are 16 inside 62 px labels; the
-import-review builder label is 26 px around its 20 px glyph; the physical
-iPhone test remains a test gap; the desktop has 33 px controls. The Technique set
-is closed. Q26 now raises help; the next remaining set is the three links, then
-the restore Cancel and Undo; the final cleanup pass waits.
+**Still open:** Q26 now raises the help surface; Q27 now raises the brand,
+setup and install links; the daily Undo is 40; the restore review Cancel is 40;
+the three native radio glyphs are 16 inside 62 px labels; the import-review
+builder label is 26 px around its 20 px glyph; the physical iPhone test remains
+a test gap; the desktop has 33 px controls. The Technique set is closed. Q26 now
+raises help; Q27 closes the links; the next remaining set is the restore Cancel
+and Undo; the final cleanup pass waits.
 
 ### Q26 — Raise the help button and dialog Close
 
@@ -679,14 +681,63 @@ no under-44 target, out-of-width control, overlap or sideways scroll;
 controls and the help button remains 44 px. The check also measures the fresh
 first screen at scrollY 0: heading 517–747, primary control 670–720 and Gauge
 row 843. It runs as “iPhone help button and dialog Close are at least 44 px in
-every state” in `tests/studio.cjs`; the suite now has 125 checks. The Q20–Q25
+every state” in `tests/studio.cjs`; the suite then had 125 checks. The Q20–Q25
 checks, the shared desktop file and the frozen output stay unchanged.  
-**Still open:** the daily Undo is 40; the restore review Cancel is 40; the
-brand, iPhone setup and install-panel links are 36, 16 and 19; the three native
-radio glyphs are 16 inside 62 px labels; the import-review builder label is
-26 around its 20 px glyph; the physical iPhone test remains a test gap; the
-desktop has 33 px controls. The help set is closed. The next remaining set is
-the three links, then the restore Cancel and Undo; the final cleanup pass waits.
+**Still open:** Q27 now raises the brand, setup and install links; the daily Undo
+is 40; the restore review Cancel is 40; the three native radio glyphs are 16
+inside 62 px labels; the import-review builder label is 26 around its 20 px
+glyph; the physical iPhone test remains a test gap; the desktop has 33 px
+controls. The help set is closed. Q27 now raises the links; the next remaining
+set is the restore Cancel and Undo; the final cleanup pass waits.
+
+### Q27 — Raise the brand, setup and install links
+
+**Priority:** High  
+**Where:** `src/iphone/iphone.css`, `tests/studio.cjs`  
+**Problem:** At 390×844 the three remaining link targets were under 44 px. The
+brand link was 36 px (152×36); the footer setup link was 16 px (157×16); the
+install-panel guide link was 19 px (295×19). All three were under. The surrounding boxes were stable: topbar
+77, footer 103 and the open install panel 493; the first screen was 517–747,
+primary control 670–720 and Gauge row 843. The font sizes were 22.4, 12 and 14
+px; there was no overlap or sideways scroll. The three links have more targets
+than the daily Undo or restore Cancel (one each), and they are the only route to
+the brand home and the setup/backup guide from the page and install panel. Q26
+ranked the links next; the audit confirms them. The install-panel link is the
+smallest at 19 px, and the footer setup link at 16 px is the only setup entry
+visible outside the panel.  
+**Why it matters on iPhone:** The setup and install links open the guide that
+explains Home Screen install, offline updates and backup restore. The brand is
+the home target. A 16 or 19 px text link is hard to hit while holding a phone.
+Three targets were below 44, including the 16 px footer setup link.  
+**Change:** In the iPhone build only, use one scoped rule for `a.brand`,
+`footer a[href="./setup.html"]` and `#phone-install a[href="./setup.html"]`:
+inline-flex, centered content, 44 px minimum, with a negative 14 px block
+margin. The negative margin keeps each link's outer line height at 16 px, so
+the topbar stays 77, the footer stays 103 and the open install panel stays 493.
+Do not change any font size, any other link, any help or work-screen control,
+or the desktop layout. No copy, colors, order, pattern output or engine
+behavior changes. Q20 heading 517–747, primary control 670–720 and Gauge 843;
+Q21’s 60 workspace controls; Q22’s 6-closed / 8-expanded library; Q23’s
+16/3/6/0 notebook; Q24’s 31/31/31/35/31/64/0 work screen; Q25’s 13 dialog, 13
+contextual and 1 entry targets; Q26’s 2 help controls and 352×820 box remain.
+The after boxes are brand 44 (152×44), setup 44 (157×44) and install 44
+(295×44); the widths and font sizes are unchanged.  
+**Check:** The Studio browser suite opens a fresh first-load iPhone page at
+390×844, scrolls to 0, opens the install panel and measures exactly three links:
+`a.brand`, the footer setup link and the install-panel setup link. All three are
+exactly 44 px; the brand is 152 wide, setup 157 and install 295. The font sizes
+are exactly 22.4, 12 and 14 px. The topbar is exactly 77, the footer 103 and the open panel
+493, with the panel bottom at 770. No link is under 44, out of width or over
+another link; the page has no sideways scroll. The check also asserts the fresh
+first screen: heading 517–747, primary control 670–720 and Gauge row 843. It
+runs as “iPhone brand, setup and install links are 44 px with unchanged text”
+in `tests/studio.cjs`; the suite now has 126 checks. The Q20–Q26 checks, the
+shared desktop file and the frozen output stay unchanged.  
+**Still open:** the daily Undo is 40; the restore review Cancel is 40; the three
+native radio glyphs are 16 inside 62 px labels; the import-review builder label
+is 26 around its 20 px glyph; the physical iPhone test remains a test gap; the
+desktop has 33 px controls. The link set is closed. The next remaining set is
+the restore Cancel and Undo; the final cleanup pass waits.
 
 ## Cleanup
 
@@ -698,5 +749,5 @@ the three links, then the restore Cancel and Undo; the final cleanup pass waits.
 uses an identity map, and two finishing-index rewriters duplicate logic.  
 **Change:** Update the count, use the existing size check, and merge the index
 rewriters.  
-**Check:** Studio browser suite and `npm test`. The current Studio suite has 125
+**Check:** Studio browser suite and `npm test`. The current Studio suite has 126
 checks and the full suite also runs `tests/iphone.cjs`.

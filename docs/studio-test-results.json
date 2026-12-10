@@ -122,6 +122,7 @@
     "iPhone crochet work screen controls are at least 44 px in every state",
     "iPhone Technique guide and contextual help targets are at least 44 px in every state",
     "iPhone help button and dialog Close are at least 44 px in every state",
+    "iPhone brand, setup and install links are 44 px with unchanged text",
     "recent searches are reusable",
     "large libraries stay responsive for Parts, Projects, filtering and global search",
     "second tab cannot write Studio records",
