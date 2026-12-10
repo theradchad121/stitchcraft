@@ -34,6 +34,7 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q23 | Verified | The iPhone Yarn & gauge notebook entry and all 16 dialog controls are at least 44 px in every state; the 3/6/0 state counts and Q20–Q22 geometry remain. |
 | Q24 | Verified | The iPhone crochet work screen has 31 targets in its open state, all 44 (27 work + 3 project + 1 readiness); preferences 35 and readiness 64 are all 44; Q20–Q23 geometry remains. |
 | Q25 | Verified | The iPhone Technique guide has 13 dialog targets, 13 contextual help targets and a 44 px entry, all 44; the 13/13/13/0 dialog states and Q20–Q24 geometry remain. |
+| Q26 | Verified | The iPhone help button and dialog Close are 44; the dialog has exactly 2 controls (Close and the 47 px link), the 352×820 box and Q20–Q25 geometry remain. |
 
 ## Pattern quality
 
@@ -429,13 +430,14 @@ suite then had 121 checks. The old controls measured 40 px for the entry and
 Close/Open/Delete, 43 px for search and Status, 22 px for the summary, and
 40 px for Export/Import. The Q20 and Q21 checks, the shared desktop file and the
 frozen output stay unchanged.  
-**Still open after Q22:** the `#help-button` is 21 px; the daily “Undo” is 40
-px; the “Technique guide” was 40 px at Q22 and Q25 now raises it; the Yarn &
+**Still open after Q22:** the `#help-button` was 21 px at Q22 and Q26 later
+raises it; the daily “Undo” is 40 px; the “Technique guide” was 40 px at Q22 and
+Q25 now raises it; the Yarn &
 gauge notebook was 40 px at Q22 and Q23 now raises its entry and dialog; the
 brand, iPhone setup and install-panel links measure 36, 16 and 19 px; the
 physical iPhone test remains a test gap. These are single secondary tools or
 links, not the saved-pattern and backup path. The My patterns and Technique sets
-are closed.
+are closed; Q26 later closes help.
 
 ### Q23 — Raise the Yarn & gauge notebook entry and dialog
 
@@ -490,13 +492,13 @@ summary, 43 px for the eleven fields and yarn select, 44 px for Save sample and
 64 px for notes; the summary now measures 50 px. The Q20, Q21 and Q22 checks, the shared desktop file and the
 frozen output stay unchanged.  
 **Still open at Q23:** the `#help-button` is 21 px and the help dialog Close is
-40 px; “Undo” and “Technique guide” are 40 px; the Technique guide then showed
+40 px; Q26 later raises both; “Undo” and “Technique guide” are 40 px; the Technique guide then showed
 12 buttons at 40 px and a 42 px left-handed label; Q24 chose the larger work
 screen; Q25 later closes the Technique set at 14; the restore review Cancel is
 40 px; the brand, iPhone setup and install-panel links measure 36, 16 and 19
 px; the physical iPhone test remains a test gap. The notebook set is closed.
 Q24 instead found and fixed the larger work screen; Q25 closes the Technique
-set.
+set; Q26 later closes help.
 
 ### Q24 — Raise the crochet work screen targets
 
@@ -562,13 +564,13 @@ had 50 of 64. The Q20–Q23 checks, the shared desktop file and the frozen outpu
 stay unchanged.  
 **Still open after Q24:** Q25 now raises the Technique guide, which then had 14
 targets under (entry 40, 12 buttons 40 and the 42 px left-handed label); the
-help surface is 2 (button 21 and Close 40); the daily Undo is 40; the restore
-review Cancel is 40; the brand, iPhone setup and install-panel links are 36, 16
+help surface is 2 (button 21 and Close 40) until Q26 raises it; the daily Undo
+is 40; the restore review Cancel is 40; the brand, iPhone setup and install-panel links are 36, 16
 and 19; the three native radio glyphs are 16 inside 62 px labels; the
 import-review builder label is 26 px around its 20 px glyph; the physical iPhone
 test remains a test gap; the desktop has 33 px controls. The work screen set is
-closed. Q25 follows the Technique set; then the help surface at 2, the three
-links, the restore Cancel and Undo remain; the final cleanup pass waits.
+closed. Q25 follows the Technique set; Q26 now raises the help surface; the
+three links, the restore Cancel and Undo remain; the final cleanup pass waits.
 
 ### Q25 — Raise the Technique guide and contextual help targets
 
@@ -625,16 +627,66 @@ measures every visible `.technique-links button` without a readiness-root
 selector: exactly 13 contextual buttons, all 44 px, none out of width. It uses one
 shared Technique rule and the contextual class rather than widening the Q24
 roots. It runs as “iPhone Technique guide and contextual help targets are at
-least 44 px in every state” in `tests/studio.cjs`; the suite now has 124 checks.
+least 44 px in every state” in `tests/studio.cjs`; the suite then had 124 checks.
 The Q20–Q24 checks, the shared desktop file and the frozen output stay
 unchanged.  
-**Still open:** the help surface is 2 (button 21 and Close 40); the daily Undo
-is 40; the restore review Cancel is 40; the brand, iPhone setup and install-panel
-links are 36, 16 and 19; the three native radio glyphs are 16 inside 62 px
-labels; the import-review builder label is 26 px around its 20 px glyph; the
-physical iPhone test remains a test gap; the desktop has 33 px controls. The
-Technique set is closed. The next largest remaining set is the help surface at 2, then
-the three links, the restore Cancel and Undo; the final cleanup pass waits.
+**Still open:** Q26 now raises the help surface; the daily Undo is 40; the
+restore review Cancel is 40; the brand, iPhone setup and install-panel links are
+36, 16 and 19; the three native radio glyphs are 16 inside 62 px labels; the
+import-review builder label is 26 px around its 20 px glyph; the physical
+iPhone test remains a test gap; the desktop has 33 px controls. The Technique set
+is closed. Q26 now raises help; the next remaining set is the three links, then
+the restore Cancel and Undo; the final cleanup pass waits.
+
+### Q26 — Raise the help button and dialog Close
+
+**Priority:** High  
+**Where:** `src/iphone/iphone.css`, `tests/studio.cjs`  
+**Problem:** At 390×844 the help button was 21 px, the smallest remaining
+standalone button target. The help dialog is 352×820 px at y 12–832 and x
+19–371; it has exactly 2 controls: Close at 40 px and a 47 px “Crochet
+abbreviation reference · Craft Yarn Council” link. The dialog's Close was under
+44; with the help button, both help targets were under. The dialog content
+scrolls from 2,329 to 818 px with no horizontal overflow or overlap; the help
+button sits at y 6,198 below the create form. The help set has 2 targets and 2
+under; the daily Undo and restore review Cancel have one each,
+and the brand/setup/install links have three. The links outnumber help but are
+secondary navigation anchors at 36/16/19 px; the 21 px help button is the
+smallest remaining button and opens the only prompt-help dialog, whose 40 px
+Close is the only exit from a 2,329 px reference. Q25 ranked help next; the
+audit confirms it.  
+**Why it matters on iPhone:** The help button is used before generating, when
+a prompt is unclear, and 21 px is an easy miss. The dialog’s only exit is a
+40 px Close in a scrollable 2,329 px reference; a missed Close leaves the user
+in the help panel. Two targets are below 44, including the smallest remaining
+standalone button.  
+**Change:** In the iPhone build only, give `#help-button` and
+`#help-dialog [data-close="help-dialog"]` a 44 px minimum. Make the help button
+a flex row so its label stays centered in the taller target. Do not change the
+daily Undo, the restore Cancel, the three links, any work-screen root or the
+desktop layout. No copy, colors, order, pattern output or engine behavior
+changes. Q20 heading 517–747, primary control 670–720 and Gauge 843; Q21’s 60
+workspace controls; Q22’s 6-closed / 8-expanded library; Q23’s 16/3/6/0
+notebook; Q24’s 31/31/31/35/31/64/0 work screen; Q25’s 13 dialog targets, 13
+contextual targets and 1 entry remain, with its 13/13/13/0 dialog states.  
+**Check:** The Studio browser suite opens a fresh first-load iPhone page at
+390×844, scrolls to 0 and measures the help button and only the `#help-dialog`
+root. The help button is exactly 44 px; the closed dialog has 0 controls; the
+open dialog has exactly 2 controls: Close at exactly 44 px and the abbreviation
+link at 47 px, both at least 44. It stays at 352×820, y 12–832, x 19–371, with
+no under-44 target, out-of-width control, overlap or sideways scroll;
+`rootOverflow` is 0 and its content scrolls (2,329 > 818). Close gives 0
+controls and the help button remains 44 px. The check also measures the fresh
+first screen at scrollY 0: heading 517–747, primary control 670–720 and Gauge
+row 843. It runs as “iPhone help button and dialog Close are at least 44 px in
+every state” in `tests/studio.cjs`; the suite now has 125 checks. The Q20–Q25
+checks, the shared desktop file and the frozen output stay unchanged.  
+**Still open:** the daily Undo is 40; the restore review Cancel is 40; the
+brand, iPhone setup and install-panel links are 36, 16 and 19; the three native
+radio glyphs are 16 inside 62 px labels; the import-review builder label is
+26 around its 20 px glyph; the physical iPhone test remains a test gap; the
+desktop has 33 px controls. The help set is closed. The next remaining set is
+the three links, then the restore Cancel and Undo; the final cleanup pass waits.
 
 ## Cleanup
 
@@ -646,5 +698,5 @@ the three links, the restore Cancel and Undo; the final cleanup pass waits.
 uses an identity map, and two finishing-index rewriters duplicate logic.  
 **Change:** Update the count, use the existing size check, and merge the index
 rewriters.  
-**Check:** Studio browser suite and `npm test`. The current Studio suite has 124
+**Check:** Studio browser suite and `npm test`. The current Studio suite has 125
 checks and the full suite also runs `tests/iphone.cjs`.

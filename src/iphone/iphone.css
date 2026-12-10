@@ -33,5 +33,7 @@
  #readiness-panel label{display:flex;align-items:center;gap:8px}
  #daily-tools [data-help="increase"],.technique-links button,#technique-dialog button,#technique-dialog label{min-height:44px}
  #technique-dialog label{display:flex;align-items:center;gap:8px}
+ #help-button,#help-dialog [data-close="help-dialog"]{min-height:44px}
+ #help-button{display:inline-flex;align-items:center}
 }
 @media print{.phone-install{display:none!important}}

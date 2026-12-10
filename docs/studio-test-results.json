@@ -121,6 +121,7 @@
     "iPhone Yarn & gauge notebook entry and dialog are at least 44 px in every state",
     "iPhone crochet work screen controls are at least 44 px in every state",
     "iPhone Technique guide and contextual help targets are at least 44 px in every state",
+    "iPhone help button and dialog Close are at least 44 px in every state",
     "recent searches are reusable",
     "large libraries stay responsive for Parts, Projects, filtering and global search",
     "second tab cannot write Studio records",
