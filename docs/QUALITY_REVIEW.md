@@ -33,6 +33,7 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q22 | Verified | The My patterns entry and all library dialog controls are at least 44 px in every state; the backup actions are reachable and the Q21 jump row still ends at 843 px. |
 | Q23 | Verified | The iPhone Yarn & gauge notebook entry and all 16 dialog controls are at least 44 px in every state; the 3/6/0 state counts and Q20–Q22 geometry remain. |
 | Q24 | Verified | The iPhone crochet work screen has 31 targets in its open state, all 44 (27 work + 3 project + 1 readiness); preferences 35 and readiness 64 are all 44; Q20–Q23 geometry remains. |
+| Q25 | Verified | The iPhone Technique guide has 13 dialog targets, 13 contextual help targets and a 44 px entry, all 44; the 13/13/13/0 dialog states and Q20–Q24 geometry remain. |
 
 ## Pattern quality
 
@@ -428,12 +429,13 @@ suite then had 121 checks. The old controls measured 40 px for the entry and
 Close/Open/Delete, 43 px for search and Status, 22 px for the summary, and
 40 px for Export/Import. The Q20 and Q21 checks, the shared desktop file and the
 frozen output stay unchanged.  
-**Still open after Q22:** the `#help-button` is 21 px; “Undo” and “Technique
-guide” are 40 px; the Yarn & gauge notebook was 40 px at Q22 and Q23 now raises
-its entry and dialog; the brand, iPhone setup and install-panel links measure
-36, 16 and 19 px; the physical iPhone test remains a test gap. These are single
-secondary tools or links, not the saved-pattern and backup path. The My patterns
-set is closed.
+**Still open after Q22:** the `#help-button` is 21 px; the daily “Undo” is 40
+px; the “Technique guide” was 40 px at Q22 and Q25 now raises it; the Yarn &
+gauge notebook was 40 px at Q22 and Q23 now raises its entry and dialog; the
+brand, iPhone setup and install-panel links measure 36, 16 and 19 px; the
+physical iPhone test remains a test gap. These are single secondary tools or
+links, not the saved-pattern and backup path. The My patterns and Technique sets
+are closed.
 
 ### Q23 — Raise the Yarn & gauge notebook entry and dialog
 
@@ -447,7 +449,7 @@ was 362×820 px at y 12–832; its content scrolled with no horizontal overflow 
 overlap. The notebook surface has 17 targets (entry plus 16 dialog controls) and
 15 were below 44 px. The Technique guide had 13 button targets (entry plus 12
 buttons); Q24's wider audit later found its 42 px left-handed label, for 14;
-the Technique set remains open. The help surface has 2, the restore review has
+Q25 later closes the Technique set. The help surface has 2, the restore review has
 1, and the links are 3. The notebook outranks the
 Technique guide because 17 is more than 13 buttons and because measured gauge
 and yarn use feed pattern quality. The help
@@ -490,11 +492,11 @@ frozen output stay unchanged.
 **Still open at Q23:** the `#help-button` is 21 px and the help dialog Close is
 40 px; “Undo” and “Technique guide” are 40 px; the Technique guide then showed
 12 buttons at 40 px and a 42 px left-handed label; Q24 chose the larger work
-screen, so the Technique set remains open at 14; the restore review Cancel is
+screen; Q25 later closes the Technique set at 14; the restore review Cancel is
 40 px; the brand, iPhone setup and install-panel links measure 36, 16 and 19
 px; the physical iPhone test remains a test gap. The notebook set is closed.
-Q24 instead found and fixed the larger work screen; the Technique set remains
-open at 14.
+Q24 instead found and fixed the larger work screen; Q25 closes the Technique
+set.
 
 ### Q24 — Raise the crochet work screen targets
 
@@ -519,8 +521,8 @@ and never opened `#work-panel`. The wider audit also measured: first screen
 Technique 40, notebook 44, brand 36, footer setup 16, install link 19; three
 16 px native radio glyphs inside 62 px labels; help dialog 352×820 with Close
 40; notebook 16/3/6/0 with entry 44; library 6 closed / 8 expanded, all 44, and
-8 after export; import review 362×543 with Import 50, Cancel 40 and a 20 px
-builder glyph inside its label; Technique entry 40, 12 dialog buttons 40 and
+8 after export; import review 362×543 with Import 50, Cancel 40 and a 26 px
+builder label around its 20 px glyph; Technique entry 40, 12 dialog buttons 40 and
 the 42 px left-handed label.  
 **Why it matters on iPhone:** Seventeen thumb
 targets below 44 px sit on the row the user is crocheting. A missed Next, count
@@ -553,20 +555,86 @@ overlap; a label and its nested field are not siblings. The document width is
 390. The check scrolls to 0 and asserts heading 517–747, primary control
 670–720 and Gauge row 843. It uses those three roots rather than the Q21, Q22
 or Q23 roots. It runs as “iPhone crochet work screen controls are at least
-44 px in every state” in `tests/studio.cjs`; the suite now has 123 checks. The
+44 px in every state” in `tests/studio.cjs`; the suite then had 123 checks. The
 old work panel had 13 under among 27 targets, the project tools 3 and the
 readiness summary 1, for 17 of 31; preferences open had 20 of 35; readiness open
 had 50 of 64. The Q20–Q23 checks, the shared desktop file and the frozen output
 stay unchanged.  
-**Still open:** the Technique guide remains 14 targets
-(entry 40, 12 buttons 40 and the 42 px left-handed label); the help surface is 2
-(button 21 and Close 40); the daily Undo is 40; the restore review Cancel is 40;
-the brand, iPhone setup and install-panel links are 36, 16 and 19; the three
-native radio glyphs are 16 inside 62 px labels; the import-review builder glyph
-is 20 inside its label; the physical iPhone test remains a test gap; the desktop
-has 33 px controls. The work screen set is closed. The next largest remaining
-set is the Technique guide at 14, then the help surface at 2, the three links,
-the restore Cancel and Undo; the final cleanup pass waits.
+**Still open after Q24:** Q25 now raises the Technique guide, which then had 14
+targets under (entry 40, 12 buttons 40 and the 42 px left-handed label); the
+help surface is 2 (button 21 and Close 40); the daily Undo is 40; the restore
+review Cancel is 40; the brand, iPhone setup and install-panel links are 36, 16
+and 19; the three native radio glyphs are 16 inside 62 px labels; the
+import-review builder label is 26 px around its 20 px glyph; the physical iPhone
+test remains a test gap; the desktop has 33 px controls. The work screen set is
+closed. Q25 follows the Technique set; then the help surface at 2, the three
+links, the restore Cancel and Undo remain; the final cleanup pass waits.
+
+### Q25 — Raise the Technique guide and contextual help targets
+
+**Priority:** High  
+**Where:** `src/iphone/iphone.css`, `tests/studio.cjs`  
+**Problem:** At 390×844 the daily Technique guide entry was 40 px. The open
+dialog showed 12 buttons at 40 px (Close guide and eleven nav buttons) and a
+42 px “Left-handed view” label around a 20 px checkbox glyph. Its 13 dialog
+targets were below 44 px; with the entry, 14 were below. The 13 contextual
+`.technique-links` buttons were already 44 px through the Q24 work-screen
+roots, but that was a split policy, not a Technique rule. The Technique surface
+therefore has 27 real targets: one entry, 13 dialog targets and 13 contextual
+help buttons; 14 are under 44 and 13 are already 44. The dialog is 362×820 px at
+y 12–832; its content scrolls from 1205 to 818 px with no horizontal overflow
+or overlap. The rest of the audit measured: first screen 517–747, primary
+control 670–720, jump row 843; brand 36, help 21, daily Undo 40, Technique 40,
+notebook 44, footer setup 16, install link 19; three 16 px native radio glyphs
+inside 62 px labels; help dialog 352×820 with Close 40; Q24 work screen
+31/31/31/35/31/64/0 and readiness 34, all 44; notebook 16/3/6/0 with entry 44;
+library 6 closed / 8 expanded, all 44; import review 362×543 with Import 50,
+Cancel 40 and a 26 px builder label around its 20 px glyph. The Technique surface
+outranks the remaining help (2 targets), links (3), restore Cancel (1) and daily
+Undo (1). Q24 ranked Technique next; the wider audit confirms it, and adds the
+13 contextual buttons to the same policy.  
+**Why it matters on iPhone:** Fourteen targets below 44 px sit on the only
+offline technique reference. The dialog is opened while working a row, and its
+Close and eleven technique buttons are the whole navigation; the 42 px
+left-handed label is a two-pixel miss on a persistent view choice. The 13
+contextual links share the same `data-help` action and must follow the same rule
+wherever they appear, not only inside the Q24 readiness root.  
+**Change:** In the iPhone build only, use one scoped rule for the daily
+Technique entry, `.technique-links button`, `#technique-dialog button` and the
+`#technique-dialog label`: a 44 px minimum, with the left-handed label a flex row
+around its 20 px checkbox glyph. Do not change the daily Undo, the help button
+or Close, the restore Cancel or any work-screen root. No copy, colors, order,
+pattern output, engine behavior or desktop layout changes. Q20 heading
+517–747, primary control 670–720 and Gauge 843; Q21’s 60 workspace controls;
+Q22’s 6-closed / 8-expanded library; Q23’s 16/3/6/0 notebook; Q24’s
+31/31/31/35/31/64/0 work-screen states remain.  
+**Check:** The Studio browser suite opens a fresh first-load iPhone page at
+390×844, scrolls to 0 and measures the entry and only the `#technique-dialog`
+root. The entry is 44 px; the closed dialog has 0 controls; the open dialog has
+exactly 13 targets (12 buttons plus the left-handed label), all at least 44 px,
+with the label at exactly 44 px; it has 11 nav buttons and one pressed button.
+The dialog stays 362×820 at y 12–832, inside 844; it scrolls (scrollHeight is
+greater than clientHeight) with no under-44 target, out-of-width control,
+overlap or sideways scroll. Choosing Decrease keeps exactly 13 targets, one
+pressed button and the Decrease title. Turning on the left-handed label keeps
+exactly 13 targets, the label at 44 px and the checkbox checked. Close guide
+gives 0 controls and the entry remains 44 px. The fresh first screen is measured at scrollY 0 before the dialog opens:
+heading 517–747, primary control 670–720 and Gauge row 843. The check then
+generates a pattern, opens crochet mode and the readiness checklist, and
+measures every visible `.technique-links button` without a readiness-root
+selector: exactly 13 contextual buttons, all 44 px, none out of width. It uses one
+shared Technique rule and the contextual class rather than widening the Q24
+roots. It runs as “iPhone Technique guide and contextual help targets are at
+least 44 px in every state” in `tests/studio.cjs`; the suite now has 124 checks.
+The Q20–Q24 checks, the shared desktop file and the frozen output stay
+unchanged.  
+**Still open:** the help surface is 2 (button 21 and Close 40); the daily Undo
+is 40; the restore review Cancel is 40; the brand, iPhone setup and install-panel
+links are 36, 16 and 19; the three native radio glyphs are 16 inside 62 px
+labels; the import-review builder label is 26 px around its 20 px glyph; the
+physical iPhone test remains a test gap; the desktop has 33 px controls. The
+Technique set is closed. The next largest remaining set is the help surface at 2, then
+the three links, the restore Cancel and Undo; the final cleanup pass waits.
 
 ## Cleanup
 
@@ -578,5 +646,5 @@ the restore Cancel and Undo; the final cleanup pass waits.
 uses an identity map, and two finishing-index rewriters duplicate logic.  
 **Change:** Update the count, use the existing size check, and merge the index
 rewriters.  
-**Check:** Studio browser suite and `npm test`. The current Studio suite has 123
+**Check:** Studio browser suite and `npm test`. The current Studio suite has 124
 checks and the full suite also runs `tests/iphone.cjs`.
