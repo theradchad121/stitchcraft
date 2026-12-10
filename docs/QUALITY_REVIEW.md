@@ -26,6 +26,7 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q15 | Verified | Installed panel starts collapsed; served PWA has PNG 192/512 and maskable icons. |
 | Q16 | Verified | The build is byte-identical on Windows and Linux. |
 | Q17 | Verified | iPhone startup no longer fails when the footer download link is absent. |
+| Q18 | Verified | The iPhone setup guide matches the live app and its install, offline, backup and update flow. |
 
 ## Pattern quality
 
@@ -218,6 +219,29 @@ recorded in `tests/fixtures/footer-link-guard.json`.
 **Check:** `tests/iphone.cjs` asserts the guide link, the absence of the desktop
 download, the removed mobile repoint and the guard. A phone-sized browser load
 reached the end of initialization with no page errors.
+
+### Q18 — Make the iPhone setup guide match the live app
+
+**Priority:** High  
+**Where:** `src/iphone/setup.html`  
+**Problem:** The guide opened with “Publish the prepared files for free” and told
+readers to create a GitHub repository and upload `StitchCraft-iPhone.zip`. The app
+is already published, and that ZIP is not part of the live site. The update
+section also told readers to upload new files, which is not how the installed app
+updates.  
+**Why it matters on iPhone:** This is the guide linked from the install panel and
+the footer. A phone user who follows it spends time on a second copy with separate
+storage, or gives up. The page is also the only place that explains Home Screen
+installation, offline verification, project transfer and updates.  
+**Change:** Put the live install path first: open the app, add it to the Home
+Screen, and wait for “Offline ready.” Then explain offline testing, JSON backup
+import and export, the in-app update button, data protection and simple recovery.
+Keep self-hosting as a short optional note for developers. State that PDF import
+and OCR need iOS 16.4 or later.  
+**Check:** `tests/iphone.cjs` asserts the live-first wording, the absent repository
+and ZIP steps, the update button, the backup path and the iOS 16.4 note; the full
+suite and Studio suite pass; the live setup page is fetched with a cache-busting
+query after deployment.
 
 ## Cleanup
 

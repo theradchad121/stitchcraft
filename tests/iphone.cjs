@@ -29,6 +29,13 @@ async function navigate(test,url){
  for(const file of ['index.html','sw.js','manifest.webmanifest','setup.html','mobile.js','icon-192.png','icon-512.png','.nojekyll'])assert.ok(fs.existsSync(path.join(root,'dist/iphone',file)),'iPhone file missing: '+file);
  const setup=read('dist/iphone/setup.html').toString('utf8'),shell=read('dist/iphone/index.html').toString('utf8'),mobile=read('dist/iphone/mobile.js').toString('utf8'),panel=read('src/iphone/panel.html').toString('utf8');
  assert.match(setup,/viewport-fit=cover/);
+ assert.ok(setup.includes('The app is already online'),'setup guide must say the app is live');
+ assert.ok(!setup.includes('Create a new repository named'),'setup guide must not ask users to create a repository');
+ assert.ok(!setup.includes('StitchCraft-iPhone.zip'),'setup guide must not ask for a ZIP file');
+ assert.ok(!setup.includes('Publish the prepared files'),'setup guide must not open with a publish step');
+ assert.ok(setup.includes('Apply downloaded update'),'setup guide must explain the in-app update button');
+ assert.ok(setup.includes('Backups &amp; recovery'),'setup guide must explain the backup path');
+ assert.ok(setup.includes('iOS 16.4'),'setup guide must state the PDF and OCR version');
  for(const inset of ['safe-area-inset-top','safe-area-inset-right','safe-area-inset-bottom','safe-area-inset-left'])assert.ok(setup.includes(inset),'setup safe area missing: '+inset);
  assert.match(shell,/viewport-fit=cover/);
  assert.ok(shell.includes('safe-area-inset-top')&&shell.includes('safe-area-inset-bottom'),'classic shell must keep safe-area padding');
