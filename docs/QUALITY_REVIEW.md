@@ -36,6 +36,7 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q25 | Verified | The iPhone Technique guide has 13 dialog targets, 13 contextual help targets and a 44 px entry, all 44; the 13/13/13/0 dialog states and Q20–Q24 geometry remain. |
 | Q26 | Verified | The iPhone help button and dialog Close are 44; the dialog has exactly 2 controls (Close and the 47 px link), the 352×820 box and Q20–Q25 geometry remain. |
 | Q27 | Verified | The iPhone brand, setup and install links are 44; their widths, text sizes, topbar 77, footer 103 and install panel 493 remain unchanged, with Q20–Q26 geometry intact. |
+| Q28 | Verified | The iPhone Daily Undo and restore Cancel are 44; the full sweep records the two 40 px reminder buttons, the optional 26 px builder label and native glyphs inside 44/62 px labels; Q20–Q27 geometry remains. |
 
 ## Pattern quality
 
@@ -432,13 +433,16 @@ Close/Open/Delete, 43 px for search and Status, 22 px for the summary, and
 40 px for Export/Import. The Q20 and Q21 checks, the shared desktop file and the
 frozen output stay unchanged.  
 **Still open after Q22:** the `#help-button` was 21 px at Q22 and Q26 later
-raises it; the daily “Undo” is 40 px; the “Technique guide” was 40 px at Q22 and
-Q25 now raises it; the Yarn &
-gauge notebook was 40 px at Q22 and Q23 now raises its entry and dialog; the
-brand, iPhone setup and install-panel links measure 36, 16 and 19 px until Q27
-raises them; the physical iPhone test remains a test gap. These are single
-secondary tools or links, not the saved-pattern and backup path. The My patterns
-and Technique sets are closed; Q26 later closes help; Q27 later closes the links.
+raises it; the daily “Undo” was 40 px and Q28 later raises it; the “Technique
+guide” was 40 px at Q22 and Q25 now raises it; the Yarn & gauge notebook was 40
+px at Q22 and Q23 now raises its entry and dialog; the brand, iPhone setup and
+install-panel links measure 36, 16 and 19 px until Q27 raises them; Q28 also
+raises the restore Cancel and finds two 40 px backup reminder buttons plus the
+optional 26 px restore-builder label; the native glyphs are inside 44/62 px
+labels (out of scope); the physical iPhone test remains a test gap. These are
+single secondary tools or links, not the saved-pattern and backup path. The My
+patterns and Technique sets are closed; Q26 closes help; Q27 closes the links;
+Q28 closes Undo and Cancel; the two reminder buttons and builder label remain.
 
 ### Q23 — Raise the Yarn & gauge notebook entry and dialog
 
@@ -493,13 +497,18 @@ summary, 43 px for the eleven fields and yarn select, 44 px for Save sample and
 64 px for notes; the summary now measures 50 px. The Q20, Q21 and Q22 checks, the shared desktop file and the
 frozen output stay unchanged.  
 **Still open at Q23:** the `#help-button` is 21 px and the help dialog Close is
-40 px; Q26 later raises both; “Undo” and “Technique guide” are 40 px; the Technique guide then showed
+40 px; Q26 later raises both; “Undo” and “Technique guide” are 40 px; Q28 later
+raises Undo; the Technique guide then showed
 12 buttons at 40 px and a 42 px left-handed label; Q24 chose the larger work
 screen; Q25 later closes the Technique set at 14; the restore review Cancel is
-40 px; the brand, iPhone setup and install-panel links measure 36, 16 and 19
-px until Q27 raises them; the physical iPhone test remains a test gap. The
-notebook set is closed. Q24 instead found and fixed the larger work screen; Q25
-closes the Technique set; Q26 later closes help; Q27 later closes the links.
+40 px; Q28 later raises it; the brand, iPhone setup and install-panel links
+measure 36, 16 and 19 px until Q27 raises them; Q28 found two 40 px backup
+reminder buttons and the optional 26 px restore-builder label; the native glyphs
+are inside 44/62 px labels (out of scope); the physical iPhone test remains a
+test gap. The notebook set is closed. Q24 instead found and fixed the larger
+work screen; Q25 closes the Technique set; Q26 later closes help; Q27 later
+closes the links; Q28 later closes Undo and Cancel; the two reminder buttons and
+the builder label remain.
 
 ### Q24 — Raise the crochet work screen targets
 
@@ -566,13 +575,15 @@ stay unchanged.
 **Still open after Q24:** Q25 now raises the Technique guide, which then had 14
 targets under (entry 40, 12 buttons 40 and the 42 px left-handed label); the
 help surface is 2 (button 21 and Close 40) until Q26 raises it; Q27 now raises
-the brand, setup and install links; the daily Undo
-is 40; the restore review Cancel is 40; the three native radio glyphs are 16
-inside 62 px labels; the
-import-review builder label is 26 px around its 20 px glyph; the physical iPhone
-test remains a test gap; the desktop has 33 px controls. The work screen set is
-closed. Q25 follows the Technique set; Q26 now raises the help surface; Q27 now
-raises the links; the restore Cancel and Undo remain; the final cleanup pass waits.
+the brand, setup and install links; Q28 now raises the daily Undo and restore
+review Cancel; the two 40 px backup-reminder buttons are Q28 sweep findings; the
+three native radio glyphs are 16 inside 62 px labels and are out of scope
+because the label is the hit target; the import-review builder label is 26 px
+around its 20 px glyph; the physical iPhone test remains a test gap; the desktop
+has 33 px controls. The work screen set is closed. Q25 follows the Technique
+set; Q26 raises help; Q27 raises links; Q28 raises Undo and Cancel; the two
+reminder buttons and the optional builder label remain; the final cleanup pass
+waits.
 
 ### Q25 — Raise the Technique guide and contextual help targets
 
@@ -633,12 +644,14 @@ least 44 px in every state” in `tests/studio.cjs`; the suite then had 124 chec
 The Q20–Q24 checks, the shared desktop file and the frozen output stay
 unchanged.  
 **Still open:** Q26 now raises the help surface; Q27 now raises the brand,
-setup and install links; the daily Undo is 40; the restore review Cancel is 40;
-the three native radio glyphs are 16 inside 62 px labels; the import-review
-builder label is 26 px around its 20 px glyph; the physical iPhone test remains
-a test gap; the desktop has 33 px controls. The Technique set is closed. Q26 now
-raises help; Q27 closes the links; the next remaining set is the restore Cancel
-and Undo; the final cleanup pass waits.
+setup and install links; Q28 now raises the daily Undo and restore review
+Cancel; the two 40 px backup-reminder buttons are Q28 sweep findings; the
+import-review builder label is 26 px around its 20 px glyph; the three native
+radio glyphs are 16 inside 62 px labels and are out of scope because the label
+is the hit target; the physical iPhone test remains a test gap; the desktop has
+33 px controls. The Technique set is closed. Q26 raises help; Q27 closes links;
+Q28 raises Undo and Cancel; the next remaining set is the two reminder buttons
+and the optional restore-builder label; the final cleanup pass waits.
 
 ### Q26 — Raise the help button and dialog Close
 
@@ -683,12 +696,15 @@ first screen at scrollY 0: heading 517–747, primary control 670–720 and Gaug
 row 843. It runs as “iPhone help button and dialog Close are at least 44 px in
 every state” in `tests/studio.cjs`; the suite then had 125 checks. The Q20–Q25
 checks, the shared desktop file and the frozen output stay unchanged.  
-**Still open:** Q27 now raises the brand, setup and install links; the daily Undo
-is 40; the restore review Cancel is 40; the three native radio glyphs are 16
-inside 62 px labels; the import-review builder label is 26 around its 20 px
-glyph; the physical iPhone test remains a test gap; the desktop has 33 px
-controls. The help set is closed. Q27 now raises the links; the next remaining
-set is the restore Cancel and Undo; the final cleanup pass waits.
+**Still open:** Q27 now raises the brand, setup and install links; Q28 now
+raises the daily Undo and restore review Cancel; the two 40 px backup-reminder
+buttons are Q28 sweep findings; the import-review builder label is 26 around
+its 20 px glyph; the three native radio glyphs are 16 inside 62 px labels and
+are out of scope because the label is the hit target; the physical iPhone test
+remains a test gap; the desktop has 33 px controls. The help set is closed. Q27
+now raises the links; Q28 now raises Undo and Cancel; the next remaining set is
+the two reminder buttons and the optional restore-builder label; the final
+cleanup pass waits.
 
 ### Q27 — Raise the brand, setup and install links
 
@@ -731,13 +747,76 @@ are exactly 22.4, 12 and 14 px. The topbar is exactly 77, the footer 103 and the
 another link; the page has no sideways scroll. The check also asserts the fresh
 first screen: heading 517–747, primary control 670–720 and Gauge row 843. It
 runs as “iPhone brand, setup and install links are 44 px with unchanged text”
-in `tests/studio.cjs`; the suite now has 126 checks. The Q20–Q26 checks, the
+in `tests/studio.cjs`; the suite then had 126 checks. The Q20–Q26 checks, the
 shared desktop file and the frozen output stay unchanged.  
-**Still open:** the daily Undo is 40; the restore review Cancel is 40; the three
-native radio glyphs are 16 inside 62 px labels; the import-review builder label
-is 26 around its 20 px glyph; the physical iPhone test remains a test gap; the
-desktop has 33 px controls. The link set is closed. The next remaining set is
-the restore Cancel and Undo; the final cleanup pass waits.
+**Still open:** Q28 now raises the daily Undo and restore review Cancel; the two
+40 px backup-reminder buttons are Q28 sweep findings; the import-review builder
+label is 26 around its 20 px glyph; the three native radio glyphs are 16 inside
+62 px labels and are out of scope because the label is the hit target; the
+physical iPhone test remains a test gap; the desktop has 33 px controls. The
+link set is closed. Q28 now raises Undo and Cancel; the next remaining set is
+the two reminder buttons and the optional restore-builder label; the final cleanup pass waits.
+
+### Q28 — Raise Daily Undo and restore Cancel and sweep the shell
+
+**Priority:** High  
+**Where:** `src/iphone/iphone.css`, `tests/studio.cjs`, docs  
+**Problem:** At 390×844 the Daily Undo was 62×40 px and the restore-review
+Cancel was 69×40 px. Both were under 44. The frozen containers were topbar 77,
+footer 103 and open install panel 493; the first screen was 517–747, primary
+control 670–720 and Gauge row 843. The pre-change sweep covered first load,
+install open, library and backup review, notebook, Technique, help, restore
+review and the crochet work screen. It found the two named controls plus these
+other under-44 boxes: the 1 px sr-only “Describe your amigurumi” label; three
+radio glyphs 16 inside 62 px labels; a work-check checkbox 24 inside a 44 px
+label; a Technique checkbox 20 inside a 44 px label; the optional restore
+builder label 26 around its 20 px glyph; and two 40 px backup-reminder buttons,
+`Export JSON backup` and `Remind me tomorrow`. Install, library, notebook and
+help had no other under-44 target. There was no sideways scroll.  
+**Why it matters on iPhone:** Daily Undo is the quick reversal on the working
+screen, and restore Cancel is the exit from a backup import. Both are used
+under time pressure. The Daily Undo was the only under-44 button on the first
+screen; the restore Cancel was the only under-44 control in the review dialog
+after Q26. The sweep found the backup-reminder buttons and the optional builder
+label as the only remaining real under-44 targets; the native glyphs sit inside
+larger labels and the sr-only label is visually hidden.  
+**Change:** In the iPhone build only, add two scoped rules:
+`#daily-tools [data-daily-undo]{min-height:44px}` and
+`#restore-preview #restore-cancel{min-height:44px}`. No font size, width, copy,
+color, order, frozen container or desktop change. Q20 heading 517–747, primary
+control 670–720 and Gauge 843; Q21’s 60 workspace controls; Q22’s 6/8 library;
+Q23’s 16/3/6/0 notebook; Q24’s 31/31/31/35/31/64/0; Q25’s 13 dialog, 13
+contextual and 1 entry; Q26’s 2 help controls and 352×820 box; Q27’s three links
+152/157/295 wide, topbar 77, footer 103 and panel 493 remain. The after boxes
+are Daily Undo 62×44 and restore Cancel 69×44.  
+**Sweep after Q28:** the two named controls are 44. The only other under-44 boxes
+are the same documented exceptions: the two 40 px backup-reminder buttons, the
+optional 26 px restore-builder label with its 20 px glyph, the native radio
+16 px glyphs inside 62 px labels, the work-check 24 px glyph inside a 44 px
+label, the Technique 20 px glyph inside a 44 px label, and the 1 px sr-only
+textarea label. The reminder buttons are a transient backup prompt outside
+Q28’s two named controls and are left as the next open target. The builder label
+is an optional restore preference outside Q28’s two named controls and is also
+left open. The native glyphs are out of scope because the label is the tap
+target; the sr-only label is visually hidden and not a tap target. No other
+under-44 interactive element, no overlap and no sideways scroll were found
+beyond these documented exceptions.  
+**Check:** The Studio browser suite opens a fresh 390×844 iPhone page, scrolls
+to 0 and measures the first screen, topbar and footer. It opens the install
+panel and measures 493 height, bottom 770 and no overflow; it then generates a
+pattern, enters the work screen and measures the Daily Undo at 62×44. It opens
+My patterns, expands backups, exports and imports a backup, and measures the
+restore-review Cancel at 69×44. Heading 517–747, primary control 670–720 and
+Gauge row 843 stay exact. It runs as “iPhone Daily Undo and restore Cancel are
+44 px with unchanged containers” in `tests/studio.cjs`; the suite now has 127
+checks. The Q20–Q27 checks, the shared desktop file and the frozen output stay
+unchanged.  
+**Still open:** the two 40 px backup-reminder buttons; the optional restore
+builder label at 26 px around its 20 px glyph; the physical iPhone test remains
+a test gap; the desktop has 33 px controls. The Daily Undo and restore Cancel
+sets are closed. The native glyphs inside 44/62 px labels and the sr-only label
+are documented as out of scope. The next remaining set is the two reminder
+buttons and the builder label; the final cleanup pass waits.
 
 ## Cleanup
 
@@ -749,5 +828,5 @@ the restore Cancel and Undo; the final cleanup pass waits.
 uses an identity map, and two finishing-index rewriters duplicate logic.  
 **Change:** Update the count, use the existing size check, and merge the index
 rewriters.  
-**Check:** Studio browser suite and `npm test`. The current Studio suite has 126
+**Check:** Studio browser suite and `npm test`. The current Studio suite has 127
 checks and the full suite also runs `tests/iphone.cjs`.
