@@ -5,7 +5,7 @@ let html=read('shell.html');
 const studioPre=['studio/model.js','studio/format.js','studio/store.js','studio/payload.js','studio/pdf.js'].map(read).join('\n');
 const studioPost=['studio/ui.js','studio/import.js','studio/ocr.js','studio/builder.js','studio/projects.js','studio/dashboard.js','studio/backup.js','studio/tools.js','studio/yarn-data.js','studio/yarn.js','studio/count-check.js','studio/pattern-card.js','studio/project-pace.js','studio/combine-lab.js','studio/single-parts.js','studio/preview-realism.js','studio/combine-preview.js','studio/create-guidance.js','studio/improvements.js','studio/followups.js','studio/beginner-coach.js','studio/project-extras.js','studio/custom-pattern.js','studio/bootstrap.js'].map(read).join('\n');
 new vm.Script(studioPre);new vm.Script(studioPost);
-const packed=file=>zlib.gzipSync(fs.readFileSync(file),{level:9}).toString('base64');
+const packed=file=>{const gzip=zlib.gzipSync(fs.readFileSync(file),{level:9});gzip[9]=3;return gzip.toString('base64');};
 const pdf={encoding:'gzip',main:packed(path.join(root,'vendor/pdfjs/pdf.min.mjs')),worker:packed(path.join(root,'vendor/pdfjs/pdf.worker.min.mjs'))};
 const before=`<!-- STUDIO PRE START --><script id="st-studio-data">${studioPre}</script><!-- STUDIO PRE END -->`;
 const ocr={encoding:'gzip',...Object.fromEntries([['main','tesseract.min.js'],['worker','worker.min.js'],['core','core.wasm.js'],['english','eng.traineddata']].map(([key,file])=>[key,packed(path.join(root,'vendor/ocr',file))]))};

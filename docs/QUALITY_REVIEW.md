@@ -24,6 +24,7 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q13 | Verified | `dist/iphone` and a Pages workflow ship the installable app. |
 | Q14 | Verified | Small redundancies and stale counts are fixed. |
 | Q15 | Verified | Installed panel starts collapsed; served PWA has PNG 192/512 and maskable icons. |
+| Q16 | Verified | The build is byte-identical on Windows and Linux. |
 
 ## Pattern quality
 
@@ -180,6 +181,26 @@ its summary. Add real PNG 192 and 512 icons, a maskable entry and service-worker
 cache entries; copy the icons into `dist`.  
 **Check:** `tests/iphone.cjs` reads the built panel and manifest, verifies the PNG
 headers and dimensions, and asserts the maskable entry.  
+
+### Q16 — Make the Pages build byte-reproducible across operating systems
+
+**Priority:** High  
+**Where:** `scripts/build.cjs`, `tests/iphone.cjs`  
+**Problem:** Commit `15569b1` built on Windows Node 20.20.2 and Node 24.22.1
+with worker cache `beccf23fdbdf3c62`. The Pages run built the same commit on
+Linux Node 20.20.2 with cache `f6d10fd51b5a2856`. The page and worker were not
+byte-identical.  
+**Evidence:** The two embedded gzip payloads had the same length and differed at
+exactly one byte: gzip byte 9. Windows wrote OS `10`; Linux wrote OS `3`. Both
+payloads inflate to identical bytes, so the source was not stale. The differing
+byte changed the build hash and the embedded page payload.  
+**Change:** Set gzip header byte 9 to `3` in `packed`, so every host writes the
+same compressed bytes.  
+**Check:** `tests/iphone.cjs` decodes every embedded PDF and OCR payload and
+asserts gzip OS byte `3`. Rebuilds with Node 20.20.2 and Node 24.22.1 now produce
+the same committed `dist/iphone` bytes: cache `501392e823a3ee0b`, index SHA-256
+`ba9ad97c4f9a90e4204e65069b6a8802edf3232a93b5cfe4285370d16088bbf1`, worker
+SHA-256 `3527dfd5287eeb11ebeeec67fef770bae8ed841bcc010482870b19a2c1d9f046`.  
 
 ## Cleanup
 

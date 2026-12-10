@@ -32,6 +32,8 @@ async function navigate(test,url){
  for(const inset of ['safe-area-inset-top','safe-area-inset-right','safe-area-inset-bottom','safe-area-inset-left'])assert.ok(setup.includes(inset),'setup safe area missing: '+inset);
  assert.match(shell,/viewport-fit=cover/);
  assert.ok(shell.includes('safe-area-inset-top')&&shell.includes('safe-area-inset-bottom'),'classic shell must keep safe-area padding');
+ const page=read('dist/iphone/index.html').toString('utf8');
+ for(const id of ['st-pdf-code','st-ocr-code']){const match=new RegExp('id="'+id+'">([^<]+)<').exec(page);assert.ok(match,id+' payload missing');const payload=JSON.parse(match[1]);for(const [key,value] of Object.entries(payload).filter(([name])=>name!=='encoding'))assert.equal(Buffer.from(value,'base64')[9],3,id+' '+key+' must use a stable gzip OS byte');}
  assert.match(mobile,/details\.open=!installed/,'installed panel must start collapsed');
  assert.ok(mobile.includes('Offline status & updates'),'installed panel summary must change');
  assert.ok(mobile.includes("confirm('Apply the downloaded update and reload now?"),'update must ask first');
