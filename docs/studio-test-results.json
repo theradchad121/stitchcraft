@@ -112,6 +112,7 @@
     "custom row designer checks counts and creates a project",
     "mobile builder fits viewport",
     "iPhone shell applies safe areas and touch sizing",
+    "iPhone pattern toolbar controls are at least 44 px without overflow",
     "recent searches are reusable",
     "large libraries stay responsive for Parts, Projects, filtering and global search",
     "second tab cannot write Studio records",

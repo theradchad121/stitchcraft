@@ -6,4 +6,10 @@
 .phone-install strong{color:#503564}
 .phone-install a{overflow-wrap:anywhere}
 @media(max-width:760px){.phone-install{margin:10px max(10px,env(safe-area-inset-left,0px));padding:11px 13px}}
+@media(max-width:760px){
+ .pattern-toolbar>div{gap:10px}
+ .pattern-toolbar .quiet{min-height:44px;min-width:44px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center}
+ .pattern-toolbar summary{min-height:44px;padding:12px 0}
+ .pattern-toolbar .export-buttons{gap:10px}
+}
 @media print{.phone-install{display:none!important}}

@@ -27,6 +27,7 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q16 | Verified | The build is byte-identical on Windows and Linux. |
 | Q17 | Verified | iPhone startup no longer fails when the footer download link is absent. |
 | Q18 | Verified | The iPhone setup guide matches the live app and its install, offline, backup and update flow. |
+| Q19 | Verified | The iPhone pattern toolbar controls are at least 44 px at 390 px, with no overflow or overlap. |
 
 ## Pattern quality
 
@@ -244,6 +245,30 @@ the backup path and the iOS 16.4 note; the full
 suite and Studio suite pass; the live setup page is fetched with a cache-busting
 query after deployment.
 
+### Q19 — Make the pattern toolbar tappable on iPhone
+
+**Priority:** High  
+**Where:** `src/iphone/iphone.css`, `tests/studio.cjs`  
+**Problem:** At 390×844 the iPhone build rendered Save, Edit, Export instructions
+and Print / PDF at 33 px tall. The “Export, print & edit” summary was 21 px.
+These controls save and export a finished pattern.  
+**Why it matters on iPhone:** The controls are used after every pattern, often
+one-handed. A 33 px target is below Apple’s 44 px guidance, so a tap can miss or
+hit the wrong action. This outranks the install panel filling the first screen:
+the panel is 409 px tall, appears once, and collapses by choice; Save and Export
+are used every time and stayed small.  
+**Change:** In the iPhone build only, give the toolbar buttons a 44 px minimum
+height and width, 8 px 12 px padding and 10 px gaps between export controls. Give
+the summary a 44 px row with its disclosure marker. Labels, order, pattern output
+and desktop layout do not change.  
+**Check:** The Studio browser suite opens the iPhone build at 390×844, generates
+a pattern, opens the export details and measures the rendered boxes: five
+controls, every height at least 44 px, at least 8 px between controls, no overlap,
+no control outside the viewport, and no sideways scroll in the page or toolbar.
+It runs as “iPhone pattern toolbar controls are at least 44 px without overflow”
+in `tests/studio.cjs`; the suite now has 116 checks. The audit measured the old
+controls at 33 px and the summary at 21 px.
+
 ## Cleanup
 
 ### Q14 — Remove small redundancies and stale counts
@@ -254,5 +279,5 @@ query after deployment.
 uses an identity map, and two finishing-index rewriters duplicate logic.  
 **Change:** Update the count, use the existing size check, and merge the index
 rewriters.  
-**Check:** Studio browser suite and `npm test`. The current Studio suite has 115
+**Check:** Studio browser suite and `npm test`. The current Studio suite has 116
 checks and the full suite also runs `tests/iphone.cjs`.
