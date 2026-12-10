@@ -1,0 +1,6 @@
+[
+  {
+    "before": "document.querySelector('footer a[download]').href=location.href.split('#')[0];document.querySelector('.brand').href='#';",
+    "after": "const offlineDownload=document.querySelector('footer a[download]');if(offlineDownload)offlineDownload.href=location.href.split('#')[0];const brand=document.querySelector('.brand');if(brand)brand.href='#';"
+  }
+]

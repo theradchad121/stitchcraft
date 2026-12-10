@@ -80,7 +80,7 @@ for(const event of ['input','change','click'])$('generator').addEventListener(ev
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveBuilder();});window.addEventListener('pagehide',saveBuilder);
 window.addEventListener('beforeunload',event=>{if(!storageHealthy){event.preventDefault();event.returnValue='';}});
 $('offline-status').textContent='Self-contained offline HTML · No account required';
-document.querySelector('footer a[download]').href=location.href.split('#')[0];document.querySelector('.brand').href='#';
+const offlineDownload=document.querySelector('footer a[download]');if(offlineDownload)offlineDownload.href=location.href.split('#')[0];const brand=document.querySelector('.brand');if(brand)brand.href='#';
  renderPalettes();renderStudio();refreshBackupStatus();applyReadOnly();restoreSectionPreferences();refreshCompatibility();scheduleDesignSummary();
 }
 // A single writer protects the whole local store, including builder drafts.

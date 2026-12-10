@@ -22,7 +22,5 @@
  el('phone-protect').onclick=async()=>{try{const granted=await navigator.storage?.persist?.();el('phone-storage-detail').textContent=granted?'Persistent storage granted. Keep backups in Files as well.':'This browser did not grant persistent storage. Home Screen installation and regular JSON backups are still recommended.';}catch{el('phone-storage-detail').textContent='Storage protection is unavailable here. Keep regular JSON backups.';}};
  navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(reloadApproved){location.reload();return;}checkOffline();updateNotice();});
  window.addEventListener('online',checkOffline);window.addEventListener('offline',checkOffline);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){installation();checkOffline();updateNotice();}});
- // The desktop footer's single-file download does not install a PWA.
- const download=document.querySelector('footer a[download]');if(download){download.removeAttribute('download');download.href='./setup.html';download.textContent='iPhone setup & backup guide';}
  register();
 })();

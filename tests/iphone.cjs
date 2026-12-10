@@ -34,6 +34,10 @@ async function navigate(test,url){
  assert.ok(shell.includes('safe-area-inset-top')&&shell.includes('safe-area-inset-bottom'),'classic shell must keep safe-area padding');
  const page=read('dist/iphone/index.html').toString('utf8');
  for(const id of ['st-pdf-code','st-ocr-code']){const match=new RegExp('id="'+id+'">([^<]+)<').exec(page);assert.ok(match,id+' payload missing');const payload=JSON.parse(match[1]);for(const [key,value] of Object.entries(payload).filter(([name])=>name!=='encoding'))assert.equal(Buffer.from(value,'base64')[9],3,id+' '+key+' must use a stable gzip OS byte');}
+ assert.ok(shell.includes('<a href="./setup.html">iPhone setup &amp; backup guide</a>'),'iPhone footer must link to the setup guide');
+ assert.ok(!shell.includes('<a href="StitchCraft.html" download>'),'iPhone footer must not offer the desktop single-file download');
+ assert.doesNotMatch(mobile,/querySelector\('footer a\[download\]'\)/,'mobile.js must not strip the app footer link');
+ assert.ok(shell.includes("if(offlineDownload)offlineDownload.href=location.href.split('#')[0]"),'footer download update must tolerate a missing link');
  assert.match(mobile,/details\.open=!installed/,'installed panel must start collapsed');
  assert.ok(mobile.includes('Offline status & updates'),'installed panel summary must change');
  assert.ok(mobile.includes("confirm('Apply the downloaded update and reload now?"),'update must ask first');

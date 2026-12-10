@@ -25,6 +25,7 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q14 | Verified | Small redundancies and stale counts are fixed. |
 | Q15 | Verified | Installed panel starts collapsed; served PWA has PNG 192/512 and maskable icons. |
 | Q16 | Verified | The build is byte-identical on Windows and Linux. |
+| Q17 | Verified | iPhone startup no longer fails when the footer download link is absent. |
 
 ## Pattern quality
 
@@ -201,6 +202,22 @@ asserts gzip OS byte `3`. Rebuilds with Node 20.20.2 and Node 24.22.1 now produc
 the same committed `dist/iphone` bytes: cache `501392e823a3ee0b`, index SHA-256
 `ba9ad97c4f9a90e4204e65069b6a8802edf3232a93b5cfe4285370d16088bbf1`, worker
 SHA-256 `3527dfd5287eeb11ebeeec67fef770bae8ed841bcc010482870b19a2c1d9f046`.  
+
+### Q17 — Keep iPhone startup working without the desktop footer link
+
+**Priority:** High  
+**Where:** `src/iphone/mobile.js`, `scripts/build-iphone.cjs`, `src/ui/03-storage-and-projects.js`  
+**Problem:** The iPhone build loads `mobile.js` with `defer`. That script removed the
+footer link's `download` attribute and pointed it at `setup.html`. The app's
+`initializeApp` later set the href of `footer a[download]` without a null check.
+On iPhone the script and the app raced, and startup stopped with “Unable to
+initialize: null is not an object”.  
+**Change:** Build the iPhone footer with the setup-guide link, remove the mobile
+repoint code, and guard the desktop footer update. The guarded substitution is
+recorded in `tests/fixtures/footer-link-guard.json`.  
+**Check:** `tests/iphone.cjs` asserts the guide link, the absence of the desktop
+download, the removed mobile repoint and the guard. A phone-sized browser load
+reached the end of initialization with no page errors.
 
 ## Cleanup
 

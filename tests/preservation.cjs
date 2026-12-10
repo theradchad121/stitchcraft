@@ -76,6 +76,10 @@ for(const operation of JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures
  assert.equal(reverted.split(operation.after).length,2,'Reviewed iPhone safe-area substitution must appear once');
  reverted=reverted.replace(operation.after,()=>operation.before);
 }
+for(const operation of JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/footer-link-guard.json')))){
+ assert.equal(reverted.split(operation.after).length,2,'Reviewed footer link guard must appear once');
+ reverted=reverted.replace(operation.after,()=>operation.before);
+}
 for(const operation of JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/studio-materials.json')))){
  assert.equal(reverted.split(operation.after).length,2,'Reviewed Studio material total must appear once');
  reverted=reverted.replace(operation.after,()=>operation.before);

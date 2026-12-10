@@ -18,6 +18,11 @@ const viewport = '<meta name="viewport" content="width=device-width,initial-scal
 if (!html.includes(viewport)) throw Error('The desktop build no longer has the expected viewport meta tag.');
 html = html.replace(viewport, '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">');
 
+const desktopDownload = '<a href="StitchCraft.html" download>Download offline app</a>';
+const guideLink = '<a href="./setup.html">iPhone setup &amp; backup guide</a>';
+if (html.split(desktopDownload).length !== 2) throw Error('The desktop build no longer has one expected footer download link.');
+html = html.replace(desktopDownload, guideLink);
+
 const headClose = html.indexOf('</head>');
 if (headClose < 0) throw Error('The desktop build has no closing head tag.');
 html = html.slice(0, headClose) + '\n' + text('head.html') + html.slice(headClose);
@@ -34,6 +39,8 @@ html = html.slice(0, bodyClose) + shell + html.slice(bodyClose);
 if ((html.match(/id="phone-install"/g) || []).length !== 1) throw Error('Expected exactly one iPhone install panel.');
 if ((html.match(/<link rel="manifest"/g) || []).length !== 1) throw Error('Expected exactly one manifest link.');
 if (!html.includes('<script src="./mobile.js" defer></script>')) throw Error('Mobile script injection failed.');
+if (html.includes(desktopDownload)) throw Error('The iPhone build must not offer the desktop single-file download.');
+if (!html.includes('footer')) throw Error('The iPhone build lost its footer.');
 if (/@@STITCHCRAFT_/.test(html)) throw Error('Unresolved build marker in the iPhone index.');
 
 const assets = [

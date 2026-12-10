@@ -3,7 +3,7 @@
    The build id versions the cache and the index URL so a new build cannot be
    masked by the previous worker's cache. */
 'use strict';
-const BUILD='5b34013420349852';
+const BUILD='94f05a299cc8dc9d';
 const scope=new URL(self.registration.scope);
 const PREFIX='stitchcraft-studio:'+scope.href+':';
 const LEGACY_CACHE='stitchcraft-studio-v1';
