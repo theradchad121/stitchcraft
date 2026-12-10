@@ -28,6 +28,7 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q17 | Verified | iPhone startup no longer fails when the footer download link is absent. |
 | Q18 | Verified | The iPhone setup guide matches the live app and its install, offline, backup and update flow. |
 | Q19 | Verified | The iPhone pattern toolbar controls are at least 44 px at 390 px, with no overflow or overlap. |
+| Q20 | Verified | The iPhone first screen shows the at least 44 px install summary and the pattern heading; the guide opens on one tap. |
 
 ## Pattern quality
 
@@ -266,9 +267,53 @@ a pattern, opens the export details and measures the rendered boxes: five
 controls, every height at least 44 px, at least 8 px between controls, no overlap,
 no control outside the viewport, and no sideways scroll in the page or toolbar.
 It runs as “iPhone pattern toolbar controls are at least 44 px without overflow
-or clipping” in `tests/studio.cjs`; the suite now has 116 checks. The audit
+or clipping” in `tests/studio.cjs`; the suite then had 116 checks. The audit
 measured the old
 controls at 33 px and the summary at 21 px.
+
+### Q20 — Keep the install panel compact on first phone load
+
+**Priority:** High  
+**Where:** `src/iphone/mobile.js`, `src/iphone/iphone.css`, `tests/studio.cjs`,
+`tests/iphone.cjs`  
+**Problem:** At 390×844 the iPhone build opened the install details on every first
+visit. The live HTTPS panel was 409 px tall, from y=277 to y=686; the offline
+build's open panel was 487 px. “What will you make?” started at y=797 on live and
+y=875 offline, below the 844 px fold. The live generator began at y=1552. The
+open guide took about half of the first screen before a new user could see the
+pattern studio. The summary also had no disclosure marker because its old row
+used flex.  
+**Why it matters on iPhone:** A first-time Home Screen user sees installation
+text, not the app. The install steps are important once, but they should not push
+the pattern heading below the fold. The summary is 50 px in the offline build
+(44 px minimum) and sits at y=340; it is easy to tap. With its native triangle it
+also looks expandable. This is the highest remaining code item after Q19. The
+shared single-file desktop app still has 33 px toolbar controls, but that file is
+the desktop build, not the installed iPhone surface; Q19 fixed the iPhone toolbar.
+The collapsed “Backups & recovery” section has a visible hint and needs one tap;
+it does not hide the studio. The physical iPhone test is a test gap, not a layout
+defect. The open install panel hid the pattern heading from every new iPhone user,
+so it ranks first among the remaining code changes.  
+**Change:** In the iPhone build only, start the install details closed on first
+load and keep it closed after installation. The status line and the 50 px summary
+(44 px minimum) stay visible, and the summary uses its native disclosure triangle
+again. On an installed app the summary reads “Offline status & updates.” Tapping
+the summary opens the full guide. The panel keeps its existing colors, copy,
+controls and update behavior. No other layout or pattern output changes.  
+**Check:** The Studio browser suite opens the iPhone build at 390×844 and reads
+the first-load boxes: the details are closed, the panel is 125 px tall (y=277 to
+y=402), the summary is 50 px with a list-item marker, and “What will you make?”
+starts at 513 px, inside the 844 px screen. There is no sideways scroll. It taps
+the summary: the panel expands to 493 px, ends at y=770 inside the viewport, and
+has no horizontal overflow. It taps again: the panel returns to 125 px and the
+heading to 513 px. The live first-load audit measured the old open panel at
+409 px. The check runs as “iPhone first load keeps install guidance compact and
+the pattern studio heading visible” in `tests/studio.cjs`, followed by the Q19
+toolbar check in the same phone page. `tests/iphone.cjs` also reads the built
+mobile script and asserts that the panel starts closed. The suite now has 117
+checks. The form still follows below the fold, so it needs one scroll; the pattern
+heading and the install summary are in the first screen, and the install surface
+no longer fills it.
 
 ## Cleanup
 
@@ -280,5 +325,5 @@ controls at 33 px and the summary at 21 px.
 uses an identity map, and two finishing-index rewriters duplicate logic.  
 **Change:** Update the count, use the existing size check, and merge the index
 rewriters.  
-**Check:** Studio browser suite and `npm test`. The current Studio suite has 116
+**Check:** Studio browser suite and `npm test`. The current Studio suite has 117
 checks and the full suite also runs `tests/iphone.cjs`.
