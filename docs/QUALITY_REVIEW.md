@@ -29,7 +29,7 @@ Status values: **Queued**, **Implemented**, **Verified**, **Rejected**.
 | Q18 | Verified | The iPhone setup guide matches the live app and its install, offline, backup and update flow. |
 | Q19 | Verified | The iPhone pattern toolbar controls are at least 44 px at 390 px, with no overflow or overlap. |
 | Q20 | Verified | The iPhone first screen shows the at least 44 px install summary and the pattern heading; the guide opens on one tap. |
-| Q21 | Verified | The remaining iPhone pattern-studio controls are at least 44 px, with the first screen and output unchanged. |
+| Q21 | Verified | The main iPhone pattern-editor controls and Hide guide are at least 44 px, and the full jump row fits the first screen, with output unchanged; the My patterns entry and library controls remain open. |
 
 ## Pattern quality
 
@@ -324,42 +324,53 @@ suite then had 119 checks. The form fields still follow below the fold, so they
 need one scroll; the pattern heading, primary control and install summary are in
 the first screen, and the install surface no longer fills it.
 
-### Q21 — Raise the remaining pattern-studio controls on iPhone
+### Q21 — Raise the main iPhone pattern-editor controls
 
 **Priority:** High  
 **Where:** `src/iphone/iphone.css`, `tests/studio.cjs`  
-**Problem:** At 390×844 the classic pattern workspace still had many controls
+**Problem:** At 390×844 the main pattern-editor workspace still had many controls
 below 44 px. The jump chips were 34 px; “Custom rows” was 40 px; “Clear prompt”
 and “Review interpretation” were 38 px; the “Example ideas” summary was 22 px;
 “Build a combination” and the later section summaries were 21–22 px; “Browse
 visual catalog” and the combination actions were 40 px; selects and number
-inputs were 43 px. These are the controls used while making every pattern; Q19
-covered only the toolbar after a pattern exists.  
+inputs were 43 px; “Hide this guide” was 19 px. These are the controls used
+while making every pattern; Q19 covered only the toolbar after a pattern
+exists. A first Q21 pass raised the jump chips to 44 px, but the Gauge chip then
+ended at 860 px, 16 px below the first screen.  
 **Why it matters on iPhone:** A 21 px summary or a 34 px jump chip is below
 Apple’s 44 px guidance. A missed tap sends the user to the wrong section or
-loses the prompt. This is the remaining iPhone workspace control-size issue. It
+loses the prompt. This is the main iPhone pattern-editor control-size issue. It
 is not the shared desktop file’s 33 px toolbar: that file is the desktop build,
 not the installed iPhone app. It outranks the My patterns backup dialog: its
 summary is 22 px and export/import are 40 px, but the Studio Backups & recovery
 view already has 44 px backup buttons, so the classic dialog is a secondary
-path. The workspace controls are used on every pattern and have no 44 px
-alternative. The physical iPhone test is a test gap, not a layout defect.  
+path. The main editor controls are used on every pattern and have no 44 px
+alternative. The My patterns entry itself is 40 px, and the library close and
+backup controls are 40 px, 22 px and 40 px; they remain open as the next item
+(Q22), not part of Q21. The physical iPhone test is a test gap, not a layout
+defect.  
 **Change:** In the iPhone build only, give the page-heading buttons, jump chips,
 generator buttons, generator selects and inputs a 44 px minimum. Give every
 generator summary a 44 px minimum row with 12 px vertical padding and its native
-disclosure marker. No copy, colors, order, pattern output, engine behavior or
-desktop layout changes.  
-**Check:** The Studio browser suite opens the iPhone build at 390×844 after Q20,
-opens the “Example ideas” and “Layer colours, hand & scale” sections, and
-measures every visible button, summary, select and non-checkbox input in
-`.page-heading`, `.st-create-jumps` and `#generator`. It found 60 controls at
-44 px or more (summaries at least 44 px), no control outside 390 px, no
-overlaps and no sideways scroll. It runs as “iPhone pattern-studio controls are at least 44 px
-without overflow or overlap” in `tests/studio.cjs`; the suite now has 120
-checks. The old controls measured 34 px for the jump chips, 38–40 px for the
-prompt and quiet actions, 43 px for selects and inputs, and 21–22 px for the
-summaries. The Q20 first-screen heading, primary control and install panel
-checks still pass; the shared desktop file and the frozen output stay unchanged.
+disclosure marker. Give “Hide this guide” a 44 px minimum. Reduce the
+page-heading bottom margin by 17 px (to 7 px) so the taller jump row fits the
+first screen. No copy, colors, order, pattern output, engine behavior or desktop
+layout changes.  
+**Check:** The Studio browser suite opens a fresh first-load iPhone page at
+390×844, opens the “Example ideas” and “Layer colours, hand & scale” sections,
+and measures every visible button, summary, select and non-checkbox input in
+`.page-heading`, `.st-create-jumps` and `#generator`, plus “Hide this guide”. It
+asserts exactly 60 controls in those three roots at 44 px or more (summaries at
+least 44 px), the Hide guide at 44 px (was 19), five jump chips, the lowest
+jump-chip bottom at 843 px (Gauge 799–843, inside the 844 px screen), no control
+outside 390 px, no overlaps and no sideways scroll. Before the spacing fix
+Gauge was 816–860; before Q21 it was 806–840 with 34 px chips. The check runs as
+“iPhone pattern-studio controls are at least 44 px without overflow or overlap”
+in `tests/studio.cjs`; the suite now has 120 checks. The old controls measured
+34 px for the jump chips, 38–40 px for the prompt and quiet actions, 43 px for
+selects and inputs, 21–22 px for the summaries, and 19 px for Hide this guide.
+The Q20 first-screen heading, primary control and install panel checks still
+pass; the shared desktop file and the frozen output stay unchanged.
 
 ## Cleanup
 
