@@ -36,6 +36,8 @@ async function navigate(test,url){
  assert.ok(setup.includes('Apply downloaded update'),'setup guide must explain the in-app update button');
  assert.ok(setup.includes('Backups &amp; recovery'),'setup guide must explain the backup path');
  assert.ok(setup.includes('iOS 16.4'),'setup guide must state the PDF and OCR version');
+ assert.ok(setup.includes('Create or open a project, check a round, and open a photo if you added one'),'setup offline test must work on a fresh install');
+ assert.ok(setup.includes('checks for a new version when it opens online'),'setup guide must describe the update check accurately');
  for(const inset of ['safe-area-inset-top','safe-area-inset-right','safe-area-inset-bottom','safe-area-inset-left'])assert.ok(setup.includes(inset),'setup safe area missing: '+inset);
  assert.match(shell,/viewport-fit=cover/);
  assert.ok(shell.includes('safe-area-inset-top')&&shell.includes('safe-area-inset-bottom'),'classic shell must keep safe-area padding');

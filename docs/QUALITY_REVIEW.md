@@ -238,8 +238,9 @@ Screen, and wait for “Offline ready.” Then explain offline testing, JSON bac
 import and export, the in-app update button, data protection and simple recovery.
 Keep self-hosting as a short optional note for developers. State that PDF import
 and OCR need iOS 16.4 or later.  
-**Check:** `tests/iphone.cjs` asserts the live-first wording, the absent repository
-and ZIP steps, the update button, the backup path and the iOS 16.4 note; the full
+**Check:** `tests/iphone.cjs` asserts the live-first wording, the first-run
+offline test, the absent repository and ZIP steps, the update check and button,
+the backup path and the iOS 16.4 note; the full
 suite and Studio suite pass; the live setup page is fetched with a cache-busting
 query after deployment.
 
