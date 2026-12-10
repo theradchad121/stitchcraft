@@ -9,7 +9,6 @@ const outIndex = process.argv.indexOf('--out');
 const inlineOut = process.argv.find(value => value.startsWith('--out='));
 const out = path.resolve(root, inlineOut ? inlineOut.slice('--out='.length) : outIndex >= 0 ? process.argv[outIndex + 1] : process.env.STITCHCRAFT_IPHONE_OUT || path.join('dist', 'iphone'));
 if (!fs.existsSync(source)) throw Error('dist/StitchCraft.html is missing. Run node scripts/build.cjs first.');
-if (!out) throw Error('No output directory was provided.');
 const read = file => fs.readFileSync(path.join(iphone, file));
 const text = file => read(file).toString('utf8');
 
